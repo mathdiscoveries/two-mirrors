@@ -1,0 +1,401 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Two Mirrors: Pell Gates, Pronic Pairing, and Settled Neighbours for Square and Doubled-Square Block Reversals"
+  description: >-
+    Studies the block-reversal bijection f = A o D on N where A reverses square blocks [s^2, (s+1)^2 - 1] and D reverses doubled-square blocks [2m^2, 2(m+1)^2 - 1]. Proves every cycle length is divisible by 4, establishes the Pell Gate Lemma at every Pell level g = min(s^2, 2m^2) (s, m >= 1, s^2 - 2m^2 = +-1), deduces at most one runaway orbit, gate-level periodicity reduction, pronic-pairing equivalence, universal Pell-level 4-cycles, and settles the triangular, pronic, and quad-square neighbours. Verified pure-kernel Euclidean meander and binary leak engines close all 15 gate orbits g_1..g_15 (every n < 76,069,501,249 periodic), the 450-cycle A o D and 727-cycle A o B censuses on [0, 100,000], and the exact leak profile on [1, 100,000], plus extensions to n < g_25 = 3,441,313,796,169,221,281 and leak on [1, 2,000,000]. Pure-kernel Lean 4.35 + Mathlib covering 11/11 proved main results (80 compared theorems, 0 sorry, 0 native_decide, standard axioms only); global periodicity stays open. Unrefereed. Companion paper and verification archive: https://mathdiscoveries.org/results/two-mirrors
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT", "math.DS", "math.CO"]
+  msc2020: ["11B83", "37E05", "11D09", "05A05"]
+
+sources:
+  - title: "Two Mirrors: Pell Gates, Pronic Pairing, and Settled Neighbours for Square and Doubled-Square Block Reversals"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/two-mirrors"
+    type: paper
+    location: "https://mathdiscoveries.org/results/two-mirrors"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion version 2 preprint. Covers all 11/11 proved main results and all 11/11 abstract
+      claims unconditionally in pure-kernel Lean 4 with zero external certificates (80 compared
+      theorems in this repository; 340/340 audited declarations in the companion verification
+      archive's TwoMirrors.VerifyDraft2), plus pure-kernel extensions to n < g_25 and leak on
+      [1, 2,000,000]. Conjecture 1 (universal periodicity of f = A o D) remains open. Generated
+      and checked by AI research agents built and directed by Tyler B. Hughes. No human
+      mathematician has yet refereed the proof.
+
+status:
+  scope: >-
+    All 80 compared theorems in comparator.json (and all TwoMirrors modules in this repository)
+    compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry, zero native_decide,
+    and only standard axioms [propext, Classical.choice, Quot.sound]; all 340/340 public
+    declarations of the companion manuscript snapshot are axiom-audited in the downloadable
+    verification archive at mathdiscoveries.org. sorry_count does not count the sorry bodies of
+    the statements in Challenge.lean, which Solution.lean proves. Conjecture 1 remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research agents built and directed by Tyler B. Hughes"
+      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization; independent review agents audited statement fidelity (cross-family OpenAI audit against Google formalizer for MaxLean claims and abstract inventory; unrecorded formalizer family for the 10 version 1 baseline structural claims) and the companion manuscript."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel formalization with verified Euclidean meander and binary leak engines."
+  spend_usd: "not tracked"
+  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on any of the 11 proved main results or 11 abstract claims (zero external certificates; Conjecture 1 on global periodicity of f = A o D remains explicitly open)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents directed by Tyler B. Hughes"
+  notes: >-
+    All 11/11 Lean-proved main results passed statement-fidelity audits (cross-family OpenAI
+    blind audit against Google formalizer for Proposition 12, Table 1, bonus extensions, and the
+    full abstract inventory; version 1 baseline audit for the 10 structural claims) and axiom
+    verification across all 80 compared theorems in Palomar CI plus 340/340 declarations in the
+    companion verification archive's VerifyDraft2 receipt. No human mathematician has yet
+    refereed the proof.
+
+alignment:
+  namespace: "TwoMirrors"
+  statements:
+    - source: "mirrorA_involutive"
+      lean: "TwoMirrors.mirrorA_involutive"
+      module: "Solution"
+      status: proved
+    - source: "mirrorD_involutive"
+      lean: "TwoMirrors.mirrorD_involutive"
+      module: "Solution"
+      status: proved
+    - source: "fEquiv_left_inv"
+      lean: "TwoMirrors.fEquiv_left_inv"
+      module: "Solution"
+      status: proved
+    - source: "fEquiv_right_inv"
+      lean: "TwoMirrors.fEquiv_right_inv"
+      module: "Solution"
+      status: proved
+    - source: "mirrorA_fixed_iff_pronic"
+      lean: "TwoMirrors.mirrorA_fixed_iff_pronic"
+      module: "Solution"
+      status: proved
+    - source: "mirrorD_no_fixed"
+      lean: "TwoMirrors.mirrorD_no_fixed"
+      module: "Solution"
+      status: proved
+    - source: "no_exact_walls"
+      lean: "TwoMirrors.no_exact_walls"
+      module: "Solution"
+      status: proved
+    - source: "mirrorA_conj_f"
+      lean: "TwoMirrors.mirrorA_conj_f"
+      module: "Solution"
+      status: proved
+    - source: "mirrorA_zpow"
+      lean: "TwoMirrors.mirrorA_zpow"
+      module: "Solution"
+      status: proved
+    - source: "f_sub_mod_four"
+      lean: "TwoMirrors.f_sub_mod_four"
+      module: "Solution"
+      status: proved
+    - source: "f_no_fixed"
+      lean: "TwoMirrors.f_no_fixed"
+      module: "Solution"
+      status: proved
+    - source: "f_iterate_sub_mod_four"
+      lean: "TwoMirrors.f_iterate_sub_mod_four"
+      module: "Solution"
+      status: proved
+    - source: "cycle_length_dvd_four"
+      lean: "TwoMirrors.cycle_length_dvd_four"
+      module: "Solution"
+      status: proved
+    - source: "periodic_of_bdd_orbit"
+      lean: "TwoMirrors.periodic_of_bdd_orbit"
+      module: "Solution"
+      status: proved
+    - source: "pell_eq"
+      lean: "TwoMirrors.pell_eq"
+      module: "Solution"
+      status: proved
+    - source: "pell_eq_pm_one"
+      lean: "TwoMirrors.pell_eq_pm_one"
+      module: "Solution"
+      status: proved
+    - source: "pellG_strictMono"
+      lean: "TwoMirrors.pellG_strictMono"
+      module: "Solution"
+      status: proved
+    - source: "exists_pellG_gt"
+      lean: "TwoMirrors.exists_pellG_gt"
+      module: "Solution"
+      status: proved
+    - source: "pellG_values"
+      lean: "TwoMirrors.pellG_values"
+      module: "Solution"
+      status: proved
+    - source: "pell_gate_lemma"
+      lean: "TwoMirrors.pell_gate_lemma"
+      module: "Solution"
+      status: proved
+    - source: "orbit_separated_by_pell_gate"
+      lean: "TwoMirrors.orbit_separated_by_pell_gate"
+      module: "Solution"
+      status: proved
+    - source: "at_most_one_infinite_orbit"
+      lean: "TwoMirrors.at_most_one_infinite_orbit"
+      module: "Solution"
+      status: proved
+    - source: "all_below_periodic_iff_gate_periodic"
+      lean: "TwoMirrors.all_below_periodic_iff_gate_periodic"
+      module: "Solution"
+      status: proved
+    - source: "all_periodic_iff_all_pellG_periodic"
+      lean: "TwoMirrors.all_periodic_iff_all_pellG_periodic"
+      module: "Solution"
+      status: proved
+    - source: "pronic_pairs_iff_periodic"
+      lean: "TwoMirrors.pronic_pairs_iff_periodic"
+      module: "Solution"
+      status: proved
+    - source: "infinite_orbit_has_unique_pronic"
+      lean: "TwoMirrors.infinite_orbit_has_unique_pronic"
+      module: "Solution"
+      status: proved
+    - source: "at_most_one_unpaired_pronic"
+      lean: "TwoMirrors.at_most_one_unpaired_pronic"
+      module: "Solution"
+      status: proved
+    - source: "all_periodic_iff_every_pronic_pairs"
+      lean: "TwoMirrors.all_periodic_iff_every_pronic_pairs"
+      module: "Solution"
+      status: proved
+    - source: "all_periodic_lt_1681"
+      lean: "TwoMirrors.all_periodic_lt_1681"
+      module: "Solution"
+      status: proved
+    - source: "pell_product_identity"
+      lean: "TwoMirrors.pell_product_identity"
+      module: "Solution"
+      status: proved
+    - source: "pell_level_four_cycle"
+      lean: "TwoMirrors.pell_level_four_cycle"
+      module: "Solution"
+      status: proved
+    - source: "pellG_four_cycle"
+      lean: "TwoMirrors.pellG_four_cycle"
+      module: "Solution"
+      status: proved
+    - source: "pell_four_cycle_g8"
+      lean: "TwoMirrors.pell_four_cycle_g8"
+      module: "Solution"
+      status: proved
+    - source: "mirrorB_involutive"
+      lean: "TwoMirrors.mirrorB_involutive"
+      module: "Solution"
+      status: proved
+    - source: "fTriEquiv_left_inv"
+      lean: "TwoMirrors.fTriEquiv_left_inv"
+      module: "Solution"
+      status: proved
+    - source: "fTriEquiv_right_inv"
+      lean: "TwoMirrors.fTriEquiv_right_inv"
+      module: "Solution"
+      status: proved
+    - source: "sqTri_eq"
+      lean: "TwoMirrors.sqTri_eq"
+      module: "Solution"
+      status: proved
+    - source: "triangular_all_periodic"
+      lean: "TwoMirrors.triangular_all_periodic"
+      module: "Solution"
+      status: proved
+    - source: "mirrorC_involutive"
+      lean: "TwoMirrors.mirrorC_involutive"
+      module: "Solution"
+      status: proved
+    - source: "mirrorA_mirrorC_formula"
+      lean: "TwoMirrors.mirrorA_mirrorC_formula"
+      module: "Solution"
+      status: proved
+    - source: "pronicPhi_step"
+      lean: "TwoMirrors.pronicPhi_step"
+      module: "Solution"
+      status: proved
+    - source: "pronicPhi_iterate"
+      lean: "TwoMirrors.pronicPhi_iterate"
+      module: "Solution"
+      status: proved
+    - source: "pronic_no_periodic"
+      lean: "TwoMirrors.pronic_no_periodic"
+      module: "Solution"
+      status: proved
+    - source: "mirror4_involutive"
+      lean: "TwoMirrors.mirror4_involutive"
+      module: "Solution"
+      status: proved
+    - source: "quadSquare_all_periodic"
+      lean: "TwoMirrors.quadSquare_all_periodic"
+      module: "Solution"
+      status: proved
+    - source: "compPerm_left_inv"
+      lean: "TwoMirrors.compPerm_left_inv"
+      module: "Solution"
+      status: proved
+    - source: "compPerm_right_inv"
+      lean: "TwoMirrors.compPerm_right_inv"
+      module: "Solution"
+      status: proved
+    - source: "quadSquare_block_confined"
+      lean: "TwoMirrors.quadSquare_block_confined"
+      module: "Solution"
+      status: proved
+    - source: "leak_profile_100000_pellG"
+      lean: "TwoMirrors.leak_profile_100000_pellG"
+      module: "Solution"
+      status: proved
+    - source: "leak_profile_2000000_pellG"
+      lean: "TwoMirrors.leak_profile_2000000_pellG"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_1"
+      lean: "TwoMirrors.gate_orbit_1"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_2"
+      lean: "TwoMirrors.gate_orbit_2"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_3"
+      lean: "TwoMirrors.gate_orbit_3"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_4"
+      lean: "TwoMirrors.gate_orbit_4"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_5"
+      lean: "TwoMirrors.gate_orbit_5"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_6"
+      lean: "TwoMirrors.gate_orbit_6"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_7"
+      lean: "TwoMirrors.gate_orbit_7"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_8"
+      lean: "TwoMirrors.gate_orbit_8"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_9"
+      lean: "TwoMirrors.gate_orbit_9"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_10"
+      lean: "TwoMirrors.gate_orbit_10"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_11"
+      lean: "TwoMirrors.gate_orbit_11"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_12"
+      lean: "TwoMirrors.gate_orbit_12"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_13"
+      lean: "TwoMirrors.gate_orbit_13"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_14"
+      lean: "TwoMirrors.gate_orbit_14"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbit_15"
+      lean: "TwoMirrors.gate_orbit_15"
+      module: "Solution"
+      status: proved
+    - source: "all_periodic_lt_g15"
+      lean: "TwoMirrors.all_periodic_lt_g15"
+      module: "Solution"
+      status: proved
+    - source: "isPeriodic_pellG_24"
+      lean: "TwoMirrors.isPeriodic_pellG_24"
+      module: "Solution"
+      status: proved
+    - source: "all_periodic_lt_g25"
+      lean: "TwoMirrors.all_periodic_lt_g25"
+      module: "Solution"
+      status: proved
+    - source: "gate_orbits_1_to_15"
+      lean: "TwoMirrors.gate_orbits_1_to_15"
+      module: "Solution"
+      status: proved
+    - source: "cycle_of_2_full"
+      lean: "TwoMirrors.cycle_of_2_full"
+      module: "Solution"
+      status: proved
+    - source: "longest_cycle_100000"
+      lean: "TwoMirrors.longest_cycle_100000"
+      module: "Solution"
+      status: proved
+    - source: "census_AD_100000"
+      lean: "TwoMirrors.census_AD_100000"
+      module: "Solution"
+      status: proved
+    - source: "census_AB_100000"
+      lean: "TwoMirrors.census_AB_100000"
+      module: "Solution"
+      status: proved
+    - source: "f_first_25"
+      lean: "TwoMirrors.f_first_25"
+      module: "Solution"
+      status: proved
+    - source: "cycle_of_0"
+      lean: "TwoMirrors.cycle_of_0"
+      module: "Solution"
+      status: proved
+    - source: "neighbour_AC_orbit_10"
+      lean: "TwoMirrors.neighbour_AC_orbit_10"
+      module: "Solution"
+      status: proved
+    - source: "sqTri_walls_first_5"
+      lean: "TwoMirrors.sqTri_walls_first_5"
+      module: "Solution"
+      status: proved
+    - source: "pell_four_cycles_first_6"
+      lean: "TwoMirrors.pell_four_cycles_first_6"
+      module: "Solution"
+      status: proved
+    - source: "prop_compute_checks_complete"
+      lean: "TwoMirrors.prop_compute_checks_complete"
+      module: "Solution"
+      status: proved
+    - source: "two_mirrors_max_lean_extensions"
+      lean: "TwoMirrors.two_mirrors_max_lean_extensions"
+      module: "Solution"
+      status: proved
+
+acknowledgements: "Built on Lean 4 and Mathlib."
