@@ -20,3 +20,13 @@ lake build Challenge Solution
 ```
 
 Conjecture 1 (universal periodicity of $f = A \circ D$ on all of $\mathbb{N}$) remains open. No human mathematician has yet refereed the proof.
+
+## Prior Work and Antecedents
+
+- **[F. Alwani and F. Vivaldi**, *"Nonlinear Rotations on a Lattice"* ([F. Alwani and F. Vivaldi, "Nonlinear Rotations on a Lattice",) — [F. Alwani and F. Vivaldi, "Nonlinear Rotations on a Lattice",
+- **[D. Eppstein**, *"Reflections in an octagonal mirror maze"* ([D. Eppstein, "Reflections in an octagonal mirror maze",) — [D. Eppstein, "Reflections in an octagonal mirror maze",
+- *"[Coll, Giaquinto and Magnant,"* ([Coll, Giaquinto and Magnant,).
+- *"Coll, Magnant and Wang, arXiv:1206.2705"* (`arXiv:1206.2705`).
+- *"M. Lu, arXiv:2610.25547"* (`arXiv:2610.25547`).
+- *"[Curien, Kozma, Sidoravicius and Tournier,"* ([Curien, Kozma, Sidoravicius and Tournier,).
+- *"[OEIS A001108](https://oeis.org/A001108), the Pell levels."* ([OEIS A001108](https://oeis.org/A001108), the Pell levels.).
