@@ -5,6 +5,8 @@ Pure-kernel Lean 4.35 + Mathlib formalization covering **all 11 of 11 proved mai
 - **Companion preprint, interactive Lean 4 Proof Blueprint, and verification archive:** https://mathdiscoveries.org/results/two-mirrors
 - **Author:** Tyler B. Hughes (AI-assisted mathematical research and formalization; unrefereed)
 
+> **Metric transparency note:** Of the `80` entries in `comparator.json`, **74** are substantive compared mathematical theorems and **6** are structure/definition-field proof obligations required by `Challenge.lean` definitions (e.g., symmetry, looplessness, or equivalence inverse fields).
+
 ## Highlights
 
 - **Mod-4 cycle lengths & Pell Gate Lemma (`cycle_length_dvd_four`, `pell_gate_lemma`, `at_most_one_infinite_orbit`, `all_below_periodic_iff_gate_periodic`):** Every cycle of $f = A \circ D$ has length divisible by 4; at every Pell level $g = \min(s^2, 2m^2)$ ($s, m \ge 1$, $s^2 - 2m^2 = \pm 1$), a unique $x < g$ exits and a unique $y \ge g$ enters, both in the $\mathbb{Z}$-orbit of $g$; thus $f$ has at most one runaway orbit and every $n < g$ is periodic if and only if $g$ is periodic.
@@ -23,10 +25,10 @@ Conjecture 1 (universal periodicity of $f = A \circ D$ on all of $\mathbb{N}$) r
 
 ## Prior Work and Antecedents
 
-- **[F. Alwani and F. Vivaldi**, *"Nonlinear Rotations on a Lattice"* ([F. Alwani and F. Vivaldi, "Nonlinear Rotations on a Lattice",) — [F. Alwani and F. Vivaldi, "Nonlinear Rotations on a Lattice",
-- **[D. Eppstein**, *"Reflections in an octagonal mirror maze"* ([D. Eppstein, "Reflections in an octagonal mirror maze",) — [D. Eppstein, "Reflections in an octagonal mirror maze",
-- *"[Coll, Giaquinto and Magnant,"* ([Coll, Giaquinto and Magnant,).
-- *"Coll, Magnant and Wang, arXiv:1206.2705"* (`arXiv:1206.2705`).
-- *"M. Lu, arXiv:2610.25547"* (`arXiv:2610.25547`).
-- *"[Curien, Kozma, Sidoravicius and Tournier,"* ([Curien, Kozma, Sidoravicius and Tournier,).
-- *"[OEIS A001108](https://oeis.org/A001108), the Pell levels."* ([OEIS A001108](https://oeis.org/A001108), the Pell levels.).
+- **F. Alwani, F. Vivaldi**, *"Nonlinear rotations on a lattice"* ([arXiv:1709.08904](https://arxiv.org/abs/1709.08904), [doi:10.1080/10236198.2018.1459592](https://doi.org/10.1080/10236198.2018.1459592)) — Alwani and Vivaldi (2018), J. Difference Equ. Appl. 24(7), 1074-1104 (DOI 10.1080/10236198.2018.1459592; arXiv:1709.08904), study return maps from pairs of block involutions of matching growth rate.
+- **David Eppstein**, *"Reflections in an octagonal mirror maze"* ([arXiv:2206.11413](https://arxiv.org/abs/2206.11413)) — Eppstein (CCCG 2022, arXiv:2206.11413) introduces mirror-maze path-following methods preceding the block-cancelling step used here.
+- **Vincent Coll, Anthony Giaquinto, Colton Magnant**, *"Meander graphs and Frobenius seaweed Lie algebras"* ([arXiv:1011.1294](https://arxiv.org/abs/1011.1294)) — Coll, Giaquinto, and Magnant (2010, arXiv:1011.1294) develop the finite meander permutation formalism for two block systems.
+- **Vincent Coll, Colton Magnant, Hua Wang**, *"The signature of a meander"* ([arXiv:1206.2705](https://arxiv.org/abs/1206.2705)) — Coll, Magnant, and Wang (2012, arXiv:1206.2705) study block-reduction moves on finite meanders.
+- **Nicolas Curien, Gady Kozma, Vladas Sidoravicius, Laurent Tournier**, *"Uniqueness of the infinite noodle"* ([arXiv:1701.01083](https://arxiv.org/abs/1701.01083)) — Curien, Kozma, Sidoravicius, and Tournier (2017, arXiv:1701.01083) prove the random-meander analogue of having at most one infinite path.
+- **M. Lu**, *"Combinatorics of seaweed meanders"* ([arXiv:2610.25547](https://arxiv.org/abs/2610.25547)) — Lu (2026, arXiv:2610.25547) defines infinite meanders for pairs of infinite integer sets in the random setting.
+- **OEIS Foundation Inc.**, *"OEIS A001108: a(n) = 6*a(n-1) - a(n-2) + 2 (Pell levels)"* ([OEIS A001108](https://oeis.org/A001108)) — OEIS A001108 lists the Pell levels 0, 1, 8, 49, 288, 1681, ... governing the Pell gates of the two-mirror map.

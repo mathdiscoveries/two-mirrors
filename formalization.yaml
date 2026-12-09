@@ -30,72 +30,79 @@ sources:
       theorems in this repository; 340/340 audited declarations in the companion verification
       archive's TwoMirrors.VerifyDraft2), plus pure-kernel extensions to n < g_25 and leak on
       [1, 2,000,000]. Conjecture 1 (universal periodicity of f = A o D) remains open. Generated
-      and checked by AI research agents built and directed by Tyler B. Hughes. No human
+      and checked by AI systems built and directed by Tyler B. Hughes. No human
       mathematician has yet refereed the proof.
-  - title: "Nonlinear Rotations on a Lattice"
+  - title: "Nonlinear rotations on a lattice"
     authors:
-      - "[F. Alwani"
+      - "F. Alwani"
       - "F. Vivaldi"
-    id: "[F. Alwani and F. Vivaldi, \"Nonlinear Rotations on a Lattice\","
+    id: "https://doi.org/10.1080/10236198.2018.1459592"
     type: paper
-    location: "[F. Alwani and F. Vivaldi, \"Nonlinear Rotations on a Lattice\","
+    location: "https://doi.org/10.1080/10236198.2018.1459592"
     relationship: background
     author_endorsement: n/a
-    note: "[F. Alwani and F. Vivaldi, \"Nonlinear Rotations on a Lattice\","
+    note: "Alwani and Vivaldi (2018), J. Difference Equ. Appl. 24(7), 1074-1104 (DOI 10.1080/10236198.2018.1459592; arXiv:1709.08904), study return maps from pairs of block involutions of matching growth rate."
   - title: "Reflections in an octagonal mirror maze"
     authors:
-      - "[D. Eppstein"
-    id: "[D. Eppstein, \"Reflections in an octagonal mirror maze\","
+      - "David Eppstein"
+    id: "https://arxiv.org/abs/2206.11413"
     type: paper
-    location: "[D. Eppstein, \"Reflections in an octagonal mirror maze\","
+    location: "https://arxiv.org/abs/2206.11413"
     relationship: background
     author_endorsement: n/a
-    note: "[D. Eppstein, \"Reflections in an octagonal mirror maze\","
-  - title: "[Coll, Giaquinto and Magnant,"
+    note: "Eppstein (CCCG 2022, arXiv:2206.11413) introduces mirror-maze path-following methods preceding the block-cancelling step used here."
+  - title: "Meander graphs and Frobenius seaweed Lie algebras"
     authors:
-      - "Cited author"
-    id: "[Coll, Giaquinto and Magnant,"
+      - "Vincent Coll"
+      - "Anthony Giaquinto"
+      - "Colton Magnant"
+    id: "https://arxiv.org/abs/1011.1294"
     type: paper
-    location: "[Coll, Giaquinto and Magnant,"
+    location: "https://arxiv.org/abs/1011.1294"
     relationship: background
     author_endorsement: n/a
-    note: "[Coll, Giaquinto and Magnant,"
-  - title: "Coll, Magnant and Wang, arXiv:1206.2705"
+    note: "Coll, Giaquinto, and Magnant (2010, arXiv:1011.1294) develop the finite meander permutation formalism for two block systems."
+  - title: "The signature of a meander"
     authors:
-      - "Cited author"
-    id: "arXiv:1206.2705"
+      - "Vincent Coll"
+      - "Colton Magnant"
+      - "Hua Wang"
+    id: "https://arxiv.org/abs/1206.2705"
     type: paper
     location: "https://arxiv.org/abs/1206.2705"
     relationship: background
     author_endorsement: n/a
-    note: "Coll, Magnant and Wang, arXiv:1206.2705"
-  - title: "M. Lu, arXiv:2610.25547"
+    note: "Coll, Magnant, and Wang (2012, arXiv:1206.2705) study block-reduction moves on finite meanders."
+  - title: "Uniqueness of the infinite noodle"
     authors:
-      - "Cited author"
-    id: "arXiv:2610.25547"
+      - "Nicolas Curien"
+      - "Gady Kozma"
+      - "Vladas Sidoravicius"
+      - "Laurent Tournier"
+    id: "https://arxiv.org/abs/1701.01083"
+    type: paper
+    location: "https://arxiv.org/abs/1701.01083"
+    relationship: background
+    author_endorsement: n/a
+    note: "Curien, Kozma, Sidoravicius, and Tournier (2017, arXiv:1701.01083) prove the random-meander analogue of having at most one infinite path."
+  - title: "Combinatorics of seaweed meanders"
+    authors:
+      - "M. Lu"
+    id: "https://arxiv.org/abs/2610.25547"
     type: paper
     location: "https://arxiv.org/abs/2610.25547"
     relationship: background
     author_endorsement: n/a
-    note: "M. Lu, arXiv:2610.25547"
-  - title: "[Curien, Kozma, Sidoravicius and Tournier,"
+    note: "Lu (2026, arXiv:2610.25547) defines infinite meanders for pairs of infinite integer sets in the random setting."
+  - title: "OEIS A001108: a(n) = 6*a(n-1) - a(n-2) + 2 (Pell levels)"
     authors:
-      - "Cited author"
-    id: "[Curien, Kozma, Sidoravicius and Tournier,"
-    type: paper
-    location: "[Curien, Kozma, Sidoravicius and Tournier,"
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A001108"
+    type: other
+    location: "https://oeis.org/A001108"
     relationship: background
     author_endorsement: n/a
-    note: "[Curien, Kozma, Sidoravicius and Tournier,"
-  - title: "[OEIS A001108](https://oeis.org/A001108), the Pell levels."
-    authors:
-      - "Cited author"
-    id: "[OEIS A001108](https://oeis.org/A001108), the Pell levels."
-    type: paper
-    location: "[OEIS A001108](https://oeis.org/A001108), the Pell levels."
-    relationship: background
-    author_endorsement: n/a
-    note: "[OEIS A001108](https://oeis.org/A001108), the Pell levels."
+    note: "OEIS A001108 lists the Pell levels 0, 1, 8, 49, 288, 1681, ... governing the Pell gates of the two-mirror map."
 
 status:
   scope: >-
@@ -113,15 +120,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization; independent review agents audited statement fidelity (cross-family OpenAI audit against Google formalizer for MaxLean claims and abstract inventory; unrecorded formalizer family for the 10 version 1 baseline structural claims) and the companion manuscript."
+      framework: "AI systems built and directed by Tyler B. Hughes"
+      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization; independent review agents audited statement fidelity (cross-family OpenAI audit against Google formalizer for MaxLean claims and abstract inventory; unrecorded formalizer family for the 10 version 1 baseline structural claims) and the companion manuscript."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Statement-first pure-kernel formalization with verified Euclidean meander and binary leak engines."
   spend_usd: "not tracked"
-  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on any of the 11 proved main results or 11 abstract claims (zero external certificates; Conjecture 1 on global periodicity of f = A o D remains explicitly open)."
