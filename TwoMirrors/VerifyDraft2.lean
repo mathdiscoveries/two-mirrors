@@ -5,14 +5,14 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import TwoMirrors.MaxLean
+public import TwoMirrors
 
 /-!
 # Unified Pure-Kernel Axiom Verification Audit for `TwoMirrors` (Draft 2)
 
 Prints the Lean 4 kernel axioms used by every public theorem and lemma across
 the complete Draft 2 import closure (`TwoMirrors` + `TwoMirrors.MaxLean`,
-340/340 declarations). A clean audit must show ONLY Lean 4 standard
+346/346 listed declarations). A clean audit must show ONLY Lean 4 standard
 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axioms — NEVER
 `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or custom axioms.
 -/
@@ -97,10 +97,11 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axioms — NEVER
 #print axioms TwoMirrors.all_periodic_lt_288
 #print axioms TwoMirrors.all_periodic_lt_1681
 
--- TwoMirrors/Neighbours.lean (29 declarations)
+-- TwoMirrors/Neighbours.lean (30 declarations)
 #print axioms TwoMirrors.pell_product_identity
 #print axioms TwoMirrors.pell_level_four_cycle
 #print axioms TwoMirrors.pellG_four_cycle
+#print axioms TwoMirrors.pellG_four_cycle_full
 #print axioms TwoMirrors.pell_four_cycle_g8
 #print axioms TwoMirrors.two_mul_tri
 #print axioms TwoMirrors.tri_succ
@@ -378,3 +379,11 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axioms — NEVER
 #print axioms TwoMirrors.gate_orbits_1_to_15
 #print axioms TwoMirrors.prop_compute_checks_complete
 #print axioms TwoMirrors.two_mirrors_max_lean_extensions
+
+-- Bijection left/right inverse lemmas exposed for Palomar Challenge/Solution (6 declarations)
+#print axioms TwoMirrors.fEquiv_left_inv
+#print axioms TwoMirrors.fEquiv_right_inv
+#print axioms TwoMirrors.fTriEquiv_left_inv
+#print axioms TwoMirrors.fTriEquiv_right_inv
+#print axioms TwoMirrors.compPerm_left_inv
+#print axioms TwoMirrors.compPerm_right_inv

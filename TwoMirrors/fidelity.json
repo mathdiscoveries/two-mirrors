@@ -1,0 +1,1081 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "1ef0c18f6a8f66e3f0557f748febc9517784a3f66acb6f402ad20164170c1c87",
+  "open_problems": [
+    {
+      "lean_def": "TwoMirrors.Conjecture1GlobalPeriodicity",
+      "source_quote": "Every natural number `n in N` is periodic under `f = A o D`; that is, there exists `L >= 1` with `f^L(n) = n` (`Conjecture1GlobalPeriodicity`).",
+      "lean_statement_sha256": "eef871c3daaff89507b25387f3d4d70e59f3a32e0748ef90c1ceaf2020bb461a",
+      "open_citation": "This is Open Conjecture 1 in the informal claim ledger, taken from paper draft3 and labelled 'Universal Periodicity of f = A o D — Unsettled'. Challenge.lean only defines it, as Conjecture1GlobalPeriodicity: Prop:= ∀ n: ℕ, IsPeriodic f n. No theorem in the frozen spec asserts it or its negation. Its body matches the source: IsPeriodic f n means ∃ L, 0 < L ∧ f^[L] n = n, which is the source's 'there exists L >= 1 with f^L(n) = n', quantified over all of ℕ including 0. The same packet records partial results without settling the conjecture: periodicity of every n < 3,441,313,796,169,221,281 (all_periodic_lt_g25), and the equivalent reformulations all_periodic_iff_all_pellG_periodic and all_periodic_iff_every_pronic_pairs. Three spec theorems (at_most_one_infinite_orbit, infinite_orbit_has_unique_pronic, at_most_one_unpaired_pronic) have hypotheses that can be met only if the conjecture fails. This automated assessment does not assess the conjecture's status in the wider literature."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-01-mirrorA-involutive",
+      "lean_theorem": "TwoMirrors.mirrorA_involutive",
+      "lean_statement_sha256": "30e610f8f0187fd24f4e20014592c96341ff7a86c767bf463affa1d36b9ceb1e",
+      "source_quote": "Since A and D are involutions (`mirrorA_involutive`, `mirrorD_involutive`)",
+      "informal_statement": "Since A and D are involutions (`mirrorA_involutive`, `mirrorD_involutive`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-02-mirrorD-involutive",
+      "lean_theorem": "TwoMirrors.mirrorD_involutive",
+      "lean_statement_sha256": "81773e6255dedc5ff2034905e7d7eecc5c56b53b3fac394393a4a798a452cfd4",
+      "source_quote": "Since A and D are involutions (`mirrorA_involutive`, `mirrorD_involutive`)",
+      "informal_statement": "Since A and D are involutions (`mirrorA_involutive`, `mirrorD_involutive`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-03-fEquiv-left-inv",
+      "lean_theorem": "TwoMirrors.fEquiv_left_inv",
+      "lean_statement_sha256": "e98126537651af2ff3892b2dce3d17f5e66574ea60ff017e20809d18bb66e842",
+      "source_quote": "f is a bijection of N (`fEquiv`, with `fEquiv_left_inv`, `fEquiv_right_inv`)",
+      "informal_statement": "f is a bijection of N (`fEquiv`, with `fEquiv_left_inv`, `fEquiv_right_inv`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-04-fEquiv-right-inv",
+      "lean_theorem": "TwoMirrors.fEquiv_right_inv",
+      "lean_statement_sha256": "74a8af543c51e5e9e78477436a78fe805e58750f1730b97d216336b6ea36c273",
+      "source_quote": "f is a bijection of N (`fEquiv`, with `fEquiv_left_inv`, `fEquiv_right_inv`)",
+      "informal_statement": "f is a bijection of N (`fEquiv`, with `fEquiv_left_inv`, `fEquiv_right_inv`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-05-mirrorA-fixed-iff-pronic",
+      "lean_theorem": "TwoMirrors.mirrorA_fixed_iff_pronic",
+      "lean_statement_sha256": "363bfb674100d4b7cf5c12e7a706babbb845c4b44b5c4506e59737a527ce7a52",
+      "source_quote": "A fixes exactly the pronic numbers `s(s + 1)` (`mirrorA_fixed_iff_pronic`)",
+      "informal_statement": "A fixes exactly the pronic numbers `s(s + 1)` (`mirrorA_fixed_iff_pronic`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-06-mirrorD-no-fixed",
+      "lean_theorem": "TwoMirrors.mirrorD_no_fixed",
+      "lean_statement_sha256": "5e8cf6d2840862169b966778b31486c0fef7bebf5a73239a78470c814d717c94",
+      "source_quote": "D has no fixed points (`mirrorD_no_fixed`)",
+      "informal_statement": "D has no fixed points (`mirrorD_no_fixed`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-07-no-exact-walls",
+      "lean_theorem": "TwoMirrors.no_exact_walls",
+      "lean_statement_sha256": "5d96ae66c166cb5775650d859f93bae1d94a93e1dd4f365ecf74e20805694d1e",
+      "source_quote": "No exact common walls exist: `s^2 != 2m^2` for all `s, m in N` with `m >= 1` (`no_exact_walls`)",
+      "informal_statement": "No exact common walls exist: `s^2 != 2m^2` for all `s, m in N` with `m >= 1` (`no_exact_walls`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.no_exact_walls_nonvacuous"
+    },
+    {
+      "claim_id": "claim-08-mirrorA-conj-f",
+      "lean_theorem": "TwoMirrors.mirrorA_conj_f",
+      "lean_statement_sha256": "69d1c71e231e217d385d828ac3a63f242724a7d3397ddfdcd26bbb366feb3303",
+      "source_quote": "Conjugating by A reverses time: `A(f(n)) = f^(-1)(A(n))` (`mirrorA_conj_f`)",
+      "informal_statement": "Conjugating by A reverses time: `A(f(n)) = f^(-1)(A(n))` (`mirrorA_conj_f`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-09-mirrorA-zpow",
+      "lean_theorem": "TwoMirrors.mirrorA_zpow",
+      "lean_statement_sha256": "af1d9a54683f8346d7e0995a33f9710d42ca71d411b7496c0c7c3b3d1d5629ce",
+      "source_quote": "`A(f^z(n)) = f^(-z)(A(n))` for all `z in Z, n in N` (`mirrorA_zpow`)",
+      "informal_statement": "`A(f^z(n)) = f^(-z)(A(n))` for all `z in Z, n in N` (`mirrorA_zpow`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-10-f-sub-mod-four",
+      "lean_theorem": "TwoMirrors.f_sub_mod_four",
+      "lean_statement_sha256": "d349aa56554a832feaefdcf8bc3146aea339694c2c081447c980750499d91cc5",
+      "source_quote": "`f(n) - n = 3 (mod 4)` in Z (`f_sub_mod_four`)",
+      "informal_statement": "`f(n) - n = 3 (mod 4)` in Z (`f_sub_mod_four`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-11-f-no-fixed",
+      "lean_theorem": "TwoMirrors.f_no_fixed",
+      "lean_statement_sha256": "abd3fdf0ab59ebb239ff4001c712362d7fcae75a4b593548fa63b993d8ff3602",
+      "source_quote": "so f has no fixed points (`f_no_fixed`)",
+      "informal_statement": "so f has no fixed points (`f_no_fixed`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-12-f-iterate-sub-mod-four",
+      "lean_theorem": "TwoMirrors.f_iterate_sub_mod_four",
+      "lean_statement_sha256": "1f0123ca1de060d1928254a1f451cce7290786974ce85c47e338a3ab1e35bd58",
+      "source_quote": "`f^L(n) - n = 3L (mod 4)` (`f_iterate_sub_mod_four`)",
+      "informal_statement": "`f^L(n) - n = 3L (mod 4)` (`f_iterate_sub_mod_four`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-13-cycle-length-dvd-four",
+      "lean_theorem": "TwoMirrors.cycle_length_dvd_four",
+      "lean_statement_sha256": "cfc91d825299cdeac28f00c73dd8094a8bd41baf6630e92a0735cf8492775423",
+      "source_quote": "if `f^L(n) = n`, then `4 | L` (`cycle_length_dvd_four`)",
+      "informal_statement": "if `f^L(n) = n`, then `4 | L` (`cycle_length_dvd_four`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.cycle_length_dvd_four_nonvacuous"
+    },
+    {
+      "claim_id": "claim-14-periodic-of-bdd-orbit",
+      "lean_theorem": "TwoMirrors.periodic_of_bdd_orbit",
+      "lean_statement_sha256": "cb9884c045ef7a628c8a25770b1b17c662fe18ae37bc6425bcdb682eef95cffc",
+      "source_quote": "For a permutation of N, any forward orbit contained in a finite interval `[0, B)` is periodic (`periodic_of_bdd_orbit`)",
+      "informal_statement": "For a permutation of N, any forward orbit contained in a finite interval `[0, B)` is periodic (`periodic_of_bdd_orbit`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.periodic_of_bdd_orbit_nonvacuous"
+    },
+    {
+      "claim_id": "claim-15-pell-eq",
+      "lean_theorem": "TwoMirrors.pell_eq",
+      "lean_statement_sha256": "258ebbdd7244295509b7ac8505da272cc139a11c784f5673ba7f69e8b8d65066",
+      "source_quote": "The Pell recurrence `(s_0, m_0) = (1, 1)`, `(s_{k+1}, m_{k+1}) = (s_k + 2m_k, s_k + m_k)` (`pellPair`, `pellS`, `pellM`, 0-indexed in Lean) generates solutions of `s_k^2 - 2m_k^2 = (-1)^(k + 1)` (`pell_eq`)",
+      "informal_statement": "The Pell recurrence `(s_0, m_0) = (1, 1)`, `(s_{k+1}, m_{k+1}) = (s_k + 2m_k, s_k + m_k)` (`pellPair`, `pellS`, `pellM`, 0-indexed in Lean) generates solutions of `s_k^2 - 2m_k^2 = (-1)^(k + 1)` (`pell_eq`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-16-pell-eq-pm-one",
+      "lean_theorem": "TwoMirrors.pell_eq_pm_one",
+      "lean_statement_sha256": "b264e6979927ee68d8166b5552464973bee32f95888761ec914d5a15fa410227",
+      "source_quote": "The Pell recurrence `(s_0, m_0) = (1, 1)`, `(s_{k+1}, m_{k+1}) = (s_k + 2m_k, s_k + m_k)` (`pellPair`, `pellS`, `pellM`, 0-indexed in Lean) generates solutions of `s_k^2 - 2m_k^2 = (-1)^(k + 1)` (`pell_eq`), hence `s_k^2 - 2m_k^2 = +-1` (`pell_eq_pm_one`)",
+      "informal_statement": "The Pell recurrence `(s_0, m_0) = (1, 1)`, `(s_{k+1}, m_{k+1}) = (s_k + 2m_k, s_k + m_k)` (`pellPair`, `pellS`, `pellM`, 0-indexed in Lean) generates solutions of `s_k^2 - 2m_k^2 = (-1)^(k + 1)` (`pell_eq`), hence `s_k^2 - 2m_k^2 = +-1` (`pell_eq_pm_one`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-17-pellG-strictMono",
+      "lean_theorem": "TwoMirrors.pellG_strictMono",
+      "lean_statement_sha256": "ad150f1f9dcdd8de75828d0abc5d7b5a45312975aca655b48fff971f43847848",
+      "source_quote": "The Pell levels `g_k = min(s_k^2, 2m_k^2)` (`pellG`) increase strictly (`pellG_strictMono`)",
+      "informal_statement": "The Pell levels `g_k = min(s_k^2, 2m_k^2)` (`pellG`) increase strictly (`pellG_strictMono`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-18-exists-pellG-gt",
+      "lean_theorem": "TwoMirrors.exists_pellG_gt",
+      "lean_statement_sha256": "92a8e124aef6af57c1c6057654c4c9fa0398989645a9b2a01e9e88d6ce5eeda4",
+      "source_quote": "are unbounded (`exists_pellG_gt`)",
+      "informal_statement": "are unbounded (`exists_pellG_gt`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-19-pellG-values",
+      "lean_theorem": "TwoMirrors.pellG_values",
+      "lean_statement_sha256": "7aa083cff1c403e20ea22d4856537490124bb9b71bf6ccf6ee47594b77446a68",
+      "source_quote": "and begin `1, 8, 49, 288, 1681` (`pellG_values`)",
+      "informal_statement": "and begin `1, 8, 49, 288, 1681` (`pellG_values`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-20-pell-gate-lemma",
+      "lean_theorem": "TwoMirrors.pell_gate_lemma",
+      "lean_statement_sha256": "df1430ece250ccc141b9d09ecf61f2f2011a3b9fb1ec1932e1dd34dff5f9ba1d",
+      "source_quote": "Let `s, m >= 1` satisfy `s^2 - 2m^2 = +-1`, and set `g = min(s^2, 2m^2)`. Then: (1) there is a unique `x < g` such that `f(x) >= g`; (2) there is a unique `y >= g` such that `f(y) < g`; (3) g lies in the Z-orbit of both x and y under f (`pell_gate_lemma`).",
+      "informal_statement": "Let `s, m >= 1` satisfy `s^2 - 2m^2 = +-1`, and set `g = min(s^2, 2m^2)`. Then: (1) there is a unique `x < g` such that `f(x) >= g`; (2) there is a unique `y >= g` such that `f(y) < g`; (3) g lies in the Z-orbit of both x and y under f (`pell_gate_lemma`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.pell_pair_pos_nonvacuous"
+    },
+    {
+      "claim_id": "claim-21-orbit-separated-by-pell-gate",
+      "lean_theorem": "TwoMirrors.orbit_separated_by_pell_gate",
+      "lean_statement_sha256": "0366d04745b937d1f79995842229209689d00b6271b6a46209f399d40456d7b8",
+      "source_quote": "Consequently, any n outside the Z-orbit of g has its entire Z-orbit trapped in `[0, g)` when `n < g` and in `[g, infinity)` when `n >= g` (`orbit_separated_by_pell_gate`)",
+      "informal_statement": "Consequently, any n outside the Z-orbit of g has its entire Z-orbit trapped in `[0, g)` when `n < g` and in `[g, infinity)` when `n >= g` (`orbit_separated_by_pell_gate`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.orbit_separated_by_pell_gate_nonvacuous"
+    },
+    {
+      "claim_id": "claim-24-at-most-one-infinite-orbit",
+      "lean_theorem": "TwoMirrors.at_most_one_infinite_orbit",
+      "lean_statement_sha256": "8de5937300999a21ccc6c33ea6f7a2fac8cc8753357835346b2dad46d7115753",
+      "source_quote": "If `a, b in N` are both non-periodic under f, then `b = f^z(a)` for some `z in Z`. Hence f has at most one infinite orbit (`at_most_one_infinite_orbit`).",
+      "informal_statement": "If `a, b in N` are both non-periodic under f, then `b = f^z(a)` for some `z in Z`. Hence f has at most one infinite orbit (`at_most_one_infinite_orbit`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "open_problem": "TwoMirrors.Conjecture1GlobalPeriodicity",
+      "conditional_witness": "TwoMirrorsSanity.at_most_one_infinite_orbit_cond"
+    },
+    {
+      "claim_id": "claim-23-all-below-periodic-iff-gate-periodic",
+      "lean_theorem": "TwoMirrors.all_below_periodic_iff_gate_periodic",
+      "lean_statement_sha256": "63649bfcd37eca6ab16d0f43c98708cd2f5db3dbcd2f3b68de2fb1ae57c0d54d",
+      "source_quote": "For all `s, m >= 1` with `s^2 - 2m^2 = +-1` and `g = min(s^2, 2m^2)`, every `n < g` is periodic under f if and only if g is periodic under f (`all_below_periodic_iff_gate_periodic`)",
+      "informal_statement": "For all `s, m >= 1` with `s^2 - 2m^2 = +-1` and `g = min(s^2, 2m^2)`, every `n < g` is periodic under f if and only if g is periodic under f (`all_below_periodic_iff_gate_periodic`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.pell_pair_pos_nonvacuous"
+    },
+    {
+      "claim_id": "claim-24-all-periodic-iff-all-pellG-periodic",
+      "lean_theorem": "TwoMirrors.all_periodic_iff_all_pellG_periodic",
+      "lean_statement_sha256": "d47a0ca7e9bca51861e967ae878c081ba56247a397b9d9541225683c45c16894",
+      "source_quote": "Hence every `n in N` is periodic under f if and only if every Pell level `g_k` is periodic under f (`all_periodic_iff_all_pellG_periodic`)",
+      "informal_statement": "Hence every `n in N` is periodic under f if and only if every Pell level `g_k` is periodic under f (`all_periodic_iff_all_pellG_periodic`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-25-pronic-pairs-iff-periodic",
+      "lean_theorem": "TwoMirrors.pronic_pairs_iff_periodic",
+      "lean_statement_sha256": "3f0fed44986a6a9fd34acd59c2e12de6ee2e173d715c203a4008159ffd799651",
+      "source_quote": "A pronic p pairs if and only if p is periodic under f (`pronic_pairs_iff_periodic`)",
+      "informal_statement": "A pronic p pairs if and only if p is periodic under f (`pronic_pairs_iff_periodic`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.pronic_pairs_iff_periodic_nonvacuous"
+    },
+    {
+      "claim_id": "claim-29-infinite-orbit-has-unique-pronic",
+      "lean_theorem": "TwoMirrors.infinite_orbit_has_unique_pronic",
+      "lean_statement_sha256": "354cd9d17a37d12ff457e43eeca1be7d9e36752e97f7765f4438bb0800149f16",
+      "source_quote": "Any infinite orbit contains a unique pronic (`infinite_orbit_has_unique_pronic`, conditional on failure of Conjecture 1)",
+      "informal_statement": "Any infinite orbit contains a unique pronic (`infinite_orbit_has_unique_pronic`, conditional on failure of Conjecture 1)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "open_problem": "TwoMirrors.Conjecture1GlobalPeriodicity",
+      "conditional_witness": "TwoMirrorsSanity.infinite_orbit_has_unique_pronic_cond"
+    },
+    {
+      "claim_id": "claim-30-at-most-one-unpaired-pronic",
+      "lean_theorem": "TwoMirrors.at_most_one_unpaired_pronic",
+      "lean_statement_sha256": "07dba1a4accb5e15b1f51d0906f5e1b9a5a5db2a8d4609e4b366134b37e8e9e5",
+      "source_quote": "so at most one pronic can fail to pair (`at_most_one_unpaired_pronic`, conditional on failure of Conjecture 1)",
+      "informal_statement": "so at most one pronic can fail to pair (`at_most_one_unpaired_pronic`, conditional on failure of Conjecture 1)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "open_problem": "TwoMirrors.Conjecture1GlobalPeriodicity",
+      "conditional_witness": "TwoMirrorsSanity.at_most_one_unpaired_pronic_cond"
+    },
+    {
+      "claim_id": "claim-28-all-periodic-iff-every-pronic-pairs",
+      "lean_theorem": "TwoMirrors.all_periodic_iff_every_pronic_pairs",
+      "lean_statement_sha256": "d31f6ef8616bf2ac2e1c77b9d994b59f546746b868d132d1403471349f40a79e",
+      "source_quote": "Every `n in N` is periodic under f if and only if every pronic number `p = s(s + 1)` pairs with a second distinct pronic number under alternating D, A, D, ... swaps (`all_periodic_iff_every_pronic_pairs`).",
+      "informal_statement": "Every `n in N` is periodic under f if and only if every pronic number `p = s(s + 1)` pairs with a second distinct pronic number under alternating D, A, D, ... swaps (`all_periodic_iff_every_pronic_pairs`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-29-all-periodic-lt-1681",
+      "lean_theorem": "TwoMirrors.all_periodic_lt_1681",
+      "lean_statement_sha256": "d2108068482528327b7e8b3cc0065e4759b570f6d48c2a7471a76671ad61a9d1",
+      "source_quote": "Every natural number `n < 1,681` is periodic under f (`all_periodic_lt_1681`).",
+      "informal_statement": "Every natural number `n < 1,681` is periodic under f (`all_periodic_lt_1681`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.all_periodic_lt_1681_nonvacuous"
+    },
+    {
+      "claim_id": "claim-30-pell-product-identity",
+      "lean_theorem": "TwoMirrors.pell_product_identity",
+      "lean_statement_sha256": "f6b15299ec2531bb939872e06031900a8d321109bfa961c3ff9c534dc7779f6f",
+      "source_quote": "For any `s, m` with `s^2 - 2m^2 = +-1` and `g = min(s^2, 2m^2)`, `2(sm)^2 = g(g + 1)` (`pell_product_identity`).",
+      "informal_statement": "For any `s, m` with `s^2 - 2m^2 = +-1` and `g = min(s^2, 2m^2)`, `2(sm)^2 = g(g + 1)` (`pell_product_identity`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.pell_product_identity_nonvacuous"
+    },
+    {
+      "claim_id": "claim-31-pell-level-four-cycle",
+      "lean_theorem": "TwoMirrors.pell_level_four_cycle",
+      "lean_statement_sha256": "9ef86fced2ae0dec40cb63de27b9e10f0e906400ad3700e51cccb909c1fde3ae",
+      "source_quote": "If `s, m >= 1`, setting `p_0 = (g - 1)g` and `p_1 = (g + 1)(g + 2)`, then `p_0` and `p_1` are pronic, `alpha_3(p_0) = p_1`, `f^2(p_0) = p_1`, `f^4(p_0) = p_0`, and `p_0 < D(p_0) < f(p_0) < p_1` (`pell_level_four_cycle`",
+      "informal_statement": "If `s, m >= 1`, setting `p_0 = (g - 1)g` and `p_1 = (g + 1)(g + 2)`, then `p_0` and `p_1` are pronic, `alpha_3(p_0) = p_1`, `f^2(p_0) = p_1`, `f^4(p_0) = p_0`, and `p_0 < D(p_0) < f(p_0) < p_1` (`pell_level_four_cycle`",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.pell_pair_pos_nonvacuous"
+    },
+    {
+      "claim_id": "claim-32-pellG-four-cycle",
+      "lean_theorem": "TwoMirrors.pellG_four_cycle",
+      "lean_statement_sha256": "5ff9e3dd7b08b6df754d1f92a2ce4e86ae024b1da9aff856faad7946b7ee78b3",
+      "source_quote": "2-conjunct pairing and 4-cycle core `alpha_3(p_0) = p_1` and `f^4(p_0) = p_0` at `pellG k` in `pellG_four_cycle`",
+      "informal_statement": "2-conjunct pairing and 4-cycle core `alpha_3(p_0) = p_1` and `f^4(p_0) = p_0` at `pellG k` in `pellG_four_cycle`",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-33-pell-four-cycle-g8",
+      "lean_theorem": "TwoMirrors.pell_four_cycle_g8",
+      "lean_statement_sha256": "cde5badf5f5f9f51fa8ca610c0ff96bd4d15388c9b3d3ab2f47047e1ced36f17",
+      "source_quote": "at `g_2 = 8` to `56 -> 79 -> 90 -> 65 -> 56` in `pell_four_cycle_g8`",
+      "informal_statement": "at `g_2 = 8` to `56 -> 79 -> 90 -> 65 -> 56` in `pell_four_cycle_g8`",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-34-mirrorB-involutive",
+      "lean_theorem": "TwoMirrors.mirrorB_involutive",
+      "lean_statement_sha256": "c34b10195587685f4f8173d0fdbb996360a9a42b07a168686041e9948cf6c868",
+      "source_quote": "B reverses triangular blocks `[T_t, T_{t+1} - 1]` with `T_t = t(t + 1)/2` (`tri`, `triIdx`, `mirrorB`, `mirrorB_involutive`",
+      "informal_statement": "B reverses triangular blocks `[T_t, T_{t+1} - 1]` with `T_t = t(t + 1)/2` (`tri`, `triIdx`, `mirrorB`, `mirrorB_involutive`",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-35-fTriEquiv-left-inv",
+      "lean_theorem": "TwoMirrors.fTriEquiv_left_inv",
+      "lean_statement_sha256": "9354b701f153628523fd80a3796d96ef5568a0af807be519d399e3dfb5cf041e",
+      "source_quote": "B reverses triangular blocks `[T_t, T_{t+1} - 1]` with `T_t = t(t + 1)/2` (`tri`, `triIdx`, `mirrorB`, `mirrorB_involutive`, `fTriEquiv`, `fTriEquiv_left_inv`",
+      "informal_statement": "B reverses triangular blocks `[T_t, T_{t+1} - 1]` with `T_t = t(t + 1)/2` (`tri`, `triIdx`, `mirrorB`, `mirrorB_involutive`, `fTriEquiv`, `fTriEquiv_left_inv`",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-36-fTriEquiv-right-inv",
+      "lean_theorem": "TwoMirrors.fTriEquiv_right_inv",
+      "lean_statement_sha256": "027136907f9db78b08030d92749a4bda0ce42add8683b9915430e2eae71ad8dc",
+      "source_quote": "B reverses triangular blocks `[T_t, T_{t+1} - 1]` with `T_t = t(t + 1)/2` (`tri`, `triIdx`, `mirrorB`, `mirrorB_involutive`, `fTriEquiv`, `fTriEquiv_left_inv`, `fTriEquiv_right_inv`)",
+      "informal_statement": "B reverses triangular blocks `[T_t, T_{t+1} - 1]` with `T_t = t(t + 1)/2` (`tri`, `triIdx`, `mirrorB`, `mirrorB_involutive`, `fTriEquiv`, `fTriEquiv_left_inv`, `fTriEquiv_right_inv`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-37-sqTri-eq",
+      "lean_theorem": "TwoMirrors.sqTri_eq",
+      "lean_statement_sha256": "eb115303da9d58f7d5a8837a71d675ca3eccea39c3fb1d53fa460669c0ee6c14",
+      "source_quote": "The identity `(s_k m_k)^2 = T_{g_k}` produces unbounded square-triangular walls (`sqTri_eq`)",
+      "informal_statement": "The identity `(s_k m_k)^2 = T_{g_k}` produces unbounded square-triangular walls (`sqTri_eq`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-38-triangular-all-periodic",
+      "lean_theorem": "TwoMirrors.triangular_all_periodic",
+      "lean_statement_sha256": "f96870e0cdcc27a6d4fa3632fb3ca2a15138212091f9060798e3a463059b8f95",
+      "source_quote": "so every `n in N` is periodic under `A o B` (`triangular_all_periodic`)",
+      "informal_statement": "so every `n in N` is periodic under `A o B` (`triangular_all_periodic`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-39-mirrorC-involutive",
+      "lean_theorem": "TwoMirrors.mirrorC_involutive",
+      "lean_statement_sha256": "cdfcaac0dd70d2f40426ed294682bf3f2cbd8a9b8c4554b43f03e6e949023429",
+      "source_quote": "C reverses pronic blocks `[s(s + 1), (s + 1)(s + 2) - 1]` (`pronic`, `pronicIdx`, `mirrorC`, `mirrorC_involutive`)",
+      "informal_statement": "C reverses pronic blocks `[s(s + 1), (s + 1)(s + 2) - 1]` (`pronic`, `pronicIdx`, `mirrorC`, `mirrorC_involutive`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-40-mirrorA-mirrorC-formula",
+      "lean_theorem": "TwoMirrors.mirrorA_mirrorC_formula",
+      "lean_statement_sha256": "0032fd82d98510333f1e9a0e663462957b0fa6257d54597aeea4837bb549a4ec",
+      "source_quote": "Writing `n = s^2 + d` with `s = floor(sqrt(n))`, `(A o C)(n) = (s + 1)^2 + (d + 2)` if `s <= d` and `(s - 1)^2 + d` if `d < s` (`mirrorA_mirrorC_formula`).",
+      "informal_statement": "Writing `n = s^2 + d` with `s = floor(sqrt(n))`, `(A o C)(n) = (s + 1)^2 + (d + 2)` if `s <= d` and `(s - 1)^2 + d` if `d < s` (`mirrorA_mirrorC_formula`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-41-pronicPhi-step",
+      "lean_theorem": "TwoMirrors.pronicPhi_step",
+      "lean_statement_sha256": "399b7da2c61581bbf577cf4089a981084af2a4b003c0aad488976d4fc01d4191",
+      "source_quote": "The integer invariant `Phi(n) = d - s` (`pronicPhi`) satisfies `Phi((A o C)(n)) = Phi(n) + 1` (`pronicPhi_step`)",
+      "informal_statement": "The integer invariant `Phi(n) = d - s` (`pronicPhi`) satisfies `Phi((A o C)(n)) = Phi(n) + 1` (`pronicPhi_step`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-42-pronicPhi-iterate",
+      "lean_theorem": "TwoMirrors.pronicPhi_iterate",
+      "lean_statement_sha256": "ecf0f3b6bf03e8a2441818684852df5036212f77de8d9eca405caab766a5c28a",
+      "source_quote": "`Phi((A o C)^L(n)) = Phi(n) + L` (`pronicPhi_iterate`)",
+      "informal_statement": "`Phi((A o C)^L(n)) = Phi(n) + L` (`pronicPhi_iterate`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-43-pronic-no-periodic",
+      "lean_theorem": "TwoMirrors.pronic_no_periodic",
+      "lean_statement_sha256": "4b100e14bcf2a1b3c63a5aa88200660926ad0bbf5b0874e894606d84931e00a3",
+      "source_quote": "so no `n in N` is periodic under `A o C` (`pronic_no_periodic`)",
+      "informal_statement": "so no `n in N` is periodic under `A o C` (`pronic_no_periodic`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-44-mirror4-involutive",
+      "lean_theorem": "TwoMirrors.mirror4_involutive",
+      "lean_statement_sha256": "b5075bbbf1100c94918dfc511b5ca584adcb816b88ffd4a9d85467d66b56dc5a",
+      "source_quote": "M_4 reverses quad-square blocks `[4m^2, 4(m + 1)^2 - 1]` (`mirror4`, `mirror4_involutive`)",
+      "informal_statement": "M_4 reverses quad-square blocks `[4m^2, 4(m + 1)^2 - 1]` (`mirror4`, `mirror4_involutive`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-45-quadSquare-all-periodic",
+      "lean_theorem": "TwoMirrors.quadSquare_all_periodic",
+      "lean_statement_sha256": "99874333b117345c3544aa6007841a13ad138df3501e7e9ed0053b20764e97f9",
+      "source_quote": "so every `n in N` is periodic under `A o M_4` (`quadSquare_all_periodic`)",
+      "informal_statement": "so every `n in N` is periodic under `A o M_4` (`quadSquare_all_periodic`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-46-compPerm-left-inv",
+      "lean_theorem": "TwoMirrors.compPerm_left_inv",
+      "lean_statement_sha256": "20fa14b825411b1bc03ba3969b7d2f50ec5fe828d7b0a892dd74d20e0c6c4042",
+      "source_quote": "in general the composition `tau_0 o tau_1` of two involutions on N is a bijection (`compPerm`, with `compPerm_left_inv`, `compPerm_right_inv`)",
+      "informal_statement": "in general the composition `tau_0 o tau_1` of two involutions on N is a bijection (`compPerm`, with `compPerm_left_inv`, `compPerm_right_inv`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.compPerm_inv_nonvacuous"
+    },
+    {
+      "claim_id": "claim-47-compPerm-right-inv",
+      "lean_theorem": "TwoMirrors.compPerm_right_inv",
+      "lean_statement_sha256": "22ae962440330dcc2de7ca47d0af376225dadc3eeb649e6178d8ea02c0fcdc1b",
+      "source_quote": "in general the composition `tau_0 o tau_1` of two involutions on N is a bijection (`compPerm`, with `compPerm_left_inv`, `compPerm_right_inv`)",
+      "informal_statement": "in general the composition `tau_0 o tau_1` of two involutions on N is a bijection (`compPerm`, with `compPerm_left_inv`, `compPerm_right_inv`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.compPerm_inv_nonvacuous"
+    },
+    {
+      "claim_id": "claim-48-quadSquare-block-confined",
+      "lean_theorem": "TwoMirrors.quadSquare_block_confined",
+      "lean_statement_sha256": "8d8b3d071a114dfa266fa42f9287752c5e03b3ee3d3993da23ef49b3b507b267",
+      "source_quote": "Each quad-square block `[4m^2, 4(m + 1)^2 - 1]` is invariant under `A o M_4` (`quadSquare_block_confined`)",
+      "informal_statement": "Each quad-square block `[4m^2, 4(m + 1)^2 - 1]` is invariant under `A o M_4` (`quadSquare_block_confined`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-49-leak-profile-100000-pellG",
+      "lean_theorem": "TwoMirrors.leak_profile_100000_pellG",
+      "lean_statement_sha256": "f536fd5a30299d1f532e5b57ed4e70aab66e527d45225a8556b9ea9cf5176712",
+      "source_quote": "Exact leak profile on `[1, 100,000]` (`leak_profile_100000_pellG`): `1 <= leak(x) <= 496` everywhere, attaining 496 at `x = 99,954`, and `leak(x) = 1` occurs at exactly 14 integers, namely `g_k` and `g_k + 1` for `k = 1, ..., 7` (`pellG 0` .. `pellG 6`).",
+      "informal_statement": "Exact leak profile on `[1, 100,000]` (`leak_profile_100000_pellG`): `1 <= leak(x) <= 496` everywhere, attaining 496 at `x = 99,954`, and `leak(x) = 1` occurs at exactly 14 integers, namely `g_k` and `g_k + 1` for `k = 1, ..., 7` (`pellG 0` .. `pellG 6`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-50-leak-profile-2000000-pellG",
+      "lean_theorem": "TwoMirrors.leak_profile_2000000_pellG",
+      "lean_statement_sha256": "31e18f5c2349430868fb50669bd0042b7b41eb3e6efeb5fcdeebabe5b75a07b7",
+      "source_quote": "On `[1, 2,000,000]`, `1 <= leak(x) <= 2,258`, attained at `x = 1,994,266`, and `leak(x) = 1` occurs at exactly 18 integers, namely `g_k` and `g_k + 1` for `k = 1, ..., 9` (`pellG 0` .. `pellG 8`) (`leak_profile_2000000_pellG`).",
+      "informal_statement": "On `[1, 2,000,000]`, `1 <= leak(x) <= 2,258`, attained at `x = 1,994,266`, and `leak(x) = 1` occurs at exactly 18 integers, namely `g_k` and `g_k + 1` for `k = 1, ..., 9` (`pellG 0` .. `pellG 8`) (`leak_profile_2000000_pellG`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-51-gate-orbit-1",
+      "lean_theorem": "TwoMirrors.gate_orbit_1",
+      "lean_statement_sha256": "5eeb1eabbadacc415857f80e271061a177aff52d28bb8b4f6b9dd1bc96006fd2",
+      "source_quote": "`g_1 = pellG 0 = 1`: period 4, range `[0, 6]`, pronics `(0, 6)`.",
+      "informal_statement": "`g_1 = pellG 0 = 1`: period 4, range `[0, 6]`, pronics `(0, 6)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-52-gate-orbit-2",
+      "lean_theorem": "TwoMirrors.gate_orbit_2",
+      "lean_statement_sha256": "3b1eadc154a1e9d7cfa4c53af86e3ef3b965a62852e12307ea4dacf71d2a156e",
+      "source_quote": "`g_2 = pellG 1 = 8`: period 28, range `[2, 47]`, pronics `(2, 12)`.",
+      "informal_statement": "`g_2 = pellG 1 = 8`: period 28, range `[2, 47]`, pronics `(2, 12)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-53-gate-orbit-3",
+      "lean_theorem": "TwoMirrors.gate_orbit_3",
+      "lean_statement_sha256": "1c92b957cfe7cf97c977a2e49143d0388542e7b46c5945a7275894a11f85e96c",
+      "source_quote": "`g_3 = pellG 2 = 49`: period 28, range `[19, 161]`, pronics `(30, 132)`.",
+      "informal_statement": "`g_3 = pellG 2 = 49`: period 28, range `[19, 161]`, pronics `(30, 132)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-54-gate-orbit-4",
+      "lean_theorem": "TwoMirrors.gate_orbit_4",
+      "lean_statement_sha256": "167be62f8d05f262cc7eb91a5480ccca123421f7cc1f8e4c4a80d3642f73fa0b",
+      "source_quote": "`g_4 = pellG 3 = 288`: period 128, range `[204, 390]`, pronics `(210, 342)`.",
+      "informal_statement": "`g_4 = pellG 3 = 288`: period 128, range `[204, 390]`, pronics `(210, 342)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-55-gate-orbit-5",
+      "lean_theorem": "TwoMirrors.gate_orbit_5",
+      "lean_statement_sha256": "891159265d4723249e7ba33fe8c93cae09b35d472e3df94038cacf3f17ba1102",
+      "source_quote": "`g_5 = pellG 4 = 1681`: period 92, range `[1473, 1905]`, pronics `(1640, 1722)`.",
+      "informal_statement": "`g_5 = pellG 4 = 1681`: period 92, range `[1473, 1905]`, pronics `(1640, 1722)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-56-gate-orbit-6",
+      "lean_theorem": "TwoMirrors.gate_orbit_6",
+      "lean_statement_sha256": "5c393783f627e7dedc1b499fd6a2e28ae29b6ac6e395b9eeb6ddbe29e509034d",
+      "source_quote": "`g_6 = pellG 5 = 9800`: period 472, range `[8507, 10812]`, pronics `(8556, 10100)`.",
+      "informal_statement": "`g_6 = pellG 5 = 9800`: period 472, range `[8507, 10812]`, pronics `(8556, 10100)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-57-gate-orbit-7",
+      "lean_theorem": "TwoMirrors.gate_orbit_7",
+      "lean_statement_sha256": "69145972950a487d3b8bf74212e90f8ff23b20d1d2cb1ef62d4291190510af62",
+      "source_quote": "`g_7 = pellG 6 = 57121`: period 548, range `[55809, 59528]`, pronics `(56406, 57360)`.",
+      "informal_statement": "`g_7 = pellG 6 = 57121`: period 548, range `[55809, 59528]`, pronics `(56406, 57360)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-58-gate-orbit-8",
+      "lean_theorem": "TwoMirrors.gate_orbit_8",
+      "lean_statement_sha256": "53c1002aa7acda56d3ce79bb3d3760a360f5f2ccff3476e97c15b30fa258a820",
+      "source_quote": "`g_8 = pellG 7 = 332928`: period 1272, range `[327200, 347763]`, pronics `(331200, 335820)`.",
+      "informal_statement": "`g_8 = pellG 7 = 332928`: period 1272, range `[327200, 347763]`, pronics `(331200, 335820)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-59-gate-orbit-9",
+      "lean_theorem": "TwoMirrors.gate_orbit_9",
+      "lean_statement_sha256": "a6d3ca8559092263d98bb56f30d37e77a752cd54642937cfc0c9204bb58b86bc",
+      "source_quote": "`g_9 = pellG 8 = 1940449`: period 8588, range `[1905161, 1948134]`, pronics `(1908542, 1947420)`.",
+      "informal_statement": "`g_9 = pellG 8 = 1940449`: period 8588, range `[1905161, 1948134]`, pronics `(1908542, 1947420)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-60-gate-orbit-10",
+      "lean_theorem": "TwoMirrors.gate_orbit_10",
+      "lean_statement_sha256": "05f510650d97342259b18a5ba72f9b79fcf3ac2c0149948482d682e6b15ac0af",
+      "source_quote": "`g_10 = pellG 9 = 11309768`: period 6788, range `[11262869, 11356760]`, pronics `(11286240, 11333322)`.",
+      "informal_statement": "`g_10 = pellG 9 = 11309768`: period 6788, range `[11262869, 11356760]`, pronics `(11286240, 11333322)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-61-gate-orbit-11",
+      "lean_theorem": "TwoMirrors.gate_orbit_11",
+      "lean_statement_sha256": "709d0103b863e3282b414a6b5e042b19032409c4f2bdcdb1dd2dc46a0afcf509",
+      "source_quote": "`g_11 = pellG 10 = 65918161`: period 99556, range `[65762890, 66238781]`, pronics `(65877572, 66235182)`.",
+      "informal_statement": "`g_11 = pellG 10 = 65918161`: period 99556, range `[65762890, 66238781]`, pronics `(65877572, 66235182)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-62-gate-orbit-12",
+      "lean_theorem": "TwoMirrors.gate_orbit_12",
+      "lean_statement_sha256": "a863e1728e2720081145f29c921136aff2af66ca1277d4eec78b6cb1ea6baaf6",
+      "source_quote": "`g_12 = pellG 11 = 384199200`: period 11048, range `[383824187, 384472463]`, pronics `(383905242, 384258006)`.",
+      "informal_statement": "`g_12 = pellG 11 = 384199200`: period 11048, range `[383824187, 384472463]`, pronics `(383905242, 384258006)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-63-gate-orbit-13",
+      "lean_theorem": "TwoMirrors.gate_orbit_13",
+      "lean_statement_sha256": "b6a4d645980acd8bd25f115acc0425efda602d18eafc9d3cf0a39b76829b90c8",
+      "source_quote": "`g_13 = pellG 12 = 2239277041`: period 862132, range `[2237008528, 2241544865]`, pronics `(2238188790, 2239986912)`.",
+      "informal_statement": "`g_13 = pellG 12 = 2239277041`: period 862132, range `[2237008528, 2241544865]`, pronics `(2238188790, 2239986912)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-64-gate-orbit-14",
+      "lean_theorem": "TwoMirrors.gate_orbit_14",
+      "lean_statement_sha256": "06ea0daaf456068362d29de3234228fbeccf762580c19f2ab05f296f2067830d",
+      "source_quote": "`g_14 = pellG 13 = 13051463048`: period 169552, range `[13049278148, 13054368031]`, pronics `(13050891840, 13053633756)`.",
+      "informal_statement": "`g_14 = pellG 13 = 13051463048`: period 169552, range `[13049278148, 13054368031]`, pronics `(13050891840, 13053633756)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-65-gate-orbit-15",
+      "lean_theorem": "TwoMirrors.gate_orbit_15",
+      "lean_statement_sha256": "84967543d0f33e372adf2be835dc3b3005dd0493f237e6c7adf6de73c86c16ee",
+      "source_quote": "`g_15 = pellG 14 = 76069501249`: period 399692, range `[76064224545, 76078849198]`, pronics `(76065915800, 76073086782)`.",
+      "informal_statement": "`g_15 = pellG 14 = 76069501249`: period 399692, range `[76064224545, 76078849198]`, pronics `(76065915800, 76073086782)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-66-all-periodic-lt-g15",
+      "lean_theorem": "TwoMirrors.all_periodic_lt_g15",
+      "lean_statement_sha256": "9a1d2dcffab592aefc6271f0be5b574261269ed6d37090d6fd4b2d79428edf40",
+      "source_quote": "Combined with Corollary 4 at `g_15 = 76,069,501,249`, every `n < 76,069,501,249` is periodic under f (`all_periodic_lt_g15`).",
+      "informal_statement": "Combined with Corollary 4 at `g_15 = 76,069,501,249`, every `n < 76,069,501,249` is periodic under f (`all_periodic_lt_g15`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.all_periodic_lt_g15_nonvacuous"
+    },
+    {
+      "claim_id": "claim-67-isPeriodic-pellG-24",
+      "lean_theorem": "TwoMirrors.isPeriodic_pellG_24",
+      "lean_statement_sha256": "cbfed44930dc3d52ca59c681124b310cc15ddffb8ca4bb69f1e27cc60288a951",
+      "source_quote": "`g_25 = pellG 24 = 3,441,313,796,169,221,281` is periodic (`isPeriodic_pellG_24`)",
+      "informal_statement": "`g_25 = pellG 24 = 3,441,313,796,169,221,281` is periodic (`isPeriodic_pellG_24`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-68-all-periodic-lt-g25",
+      "lean_theorem": "TwoMirrors.all_periodic_lt_g25",
+      "lean_statement_sha256": "f594d53dd8e3077fa17080cf392fe8e80d462ff036a15cbb6ccc5c805f01bb3d",
+      "source_quote": "so every `n < 3,441,313,796,169,221,281` is periodic under f (`all_periodic_lt_g25`)",
+      "informal_statement": "so every `n < 3,441,313,796,169,221,281` is periodic under f (`all_periodic_lt_g25`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.all_periodic_lt_g25_nonvacuous"
+    },
+    {
+      "claim_id": "claim-69-gate-orbits-1-to-15",
+      "lean_theorem": "TwoMirrors.gate_orbits_1_to_15",
+      "lean_statement_sha256": "b30ddb1cee456108252636af31c9488aefbfd004c378918660e680af2eb51b24",
+      "source_quote": "Exact closure of every Pell-level gate orbit `g_1, ..., g_15` (`gate_orbit_1` .. `gate_orbit_15`, bundled with `all_periodic_lt_g15` in `gate_orbits_1_to_15`), satisfying `PellGateOrbitSpec g L lo hi p q`",
+      "informal_statement": "Exact closure of every Pell-level gate orbit `g_1, ..., g_15` (`gate_orbit_1` .. `gate_orbit_15`, bundled with `all_periodic_lt_g15` in `gate_orbits_1_to_15`), satisfying `PellGateOrbitSpec g L lo hi p q`",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-70-cycle-of-2-full",
+      "lean_theorem": "TwoMirrors.cycle_of_2_full",
+      "lean_statement_sha256": "ad43db6ac5703410a4195aefdaaaa032cf6b1d5c461e96d588bfe8fcfac822ae",
+      "source_quote": "the 28-cycle of 2 spanning `[2, 47]` pairing pronics 2 and 12 at step 14 (`cycle_of_2_full`)",
+      "informal_statement": "the 28-cycle of 2 spanning `[2, 47]` pairing pronics 2 and 12 at step 14 (`cycle_of_2_full`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-71-longest-cycle-100000",
+      "lean_theorem": "TwoMirrors.longest_cycle_100000",
+      "lean_statement_sha256": "50ae575fb6081ed11467c0752f5dd1584f1c0446671676aba8659294efc9eafd",
+      "source_quote": "a longest cycle has minimal period 4,392 spanning `[65,537, 77,256]` (`longest_cycle_100000`)",
+      "informal_statement": "a longest cycle has minimal period 4,392 spanning `[65,537, 77,256]` (`longest_cycle_100000`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-72-census-AD-100000",
+      "lean_theorem": "TwoMirrors.census_AD_100000",
+      "lean_statement_sha256": "4a8f1521c009f472269caca987d88e44102dbf6a641bb12e15e916597387783d",
+      "source_quote": "Full `A o D` cycle census on `[0, 100,000]` (`census_AD_100000`): exactly 450 distinct cycles meet `[0, 100,000]`, every length is divisible by 4 and `<= 4,392`",
+      "informal_statement": "Full `A o D` cycle census on `[0, 100,000]` (`census_AD_100000`): exactly 450 distinct cycles meet `[0, 100,000]`, every length is divisible by 4 and `<= 4,392`",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-73-census-AB-100000",
+      "lean_theorem": "TwoMirrors.census_AB_100000",
+      "lean_statement_sha256": "ad0dc15852c27ebdf01112c28a61050d409c1d6dda2cc6d7be950831cd154e7f",
+      "source_quote": "Full `A o B` census of 727 distinct cycles meeting `[0, 100,000]` (`census_AB_100000`)",
+      "informal_statement": "Full `A o B` census of 727 distinct cycles meeting `[0, 100,000]` (`census_AB_100000`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-74-f-first-25",
+      "lean_theorem": "TwoMirrors.f_first_25",
+      "lean_statement_sha256": "7a1eb29b57efde7f4e9ba04ac306f491397298e2eca91963fd2526828958627a",
+      "source_quote": "concrete cross-checks: `f(0..24)` (`f_first_25`)",
+      "informal_statement": "concrete cross-checks: `f(0..24)` (`f_first_25`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-75-cycle-of-0",
+      "lean_theorem": "TwoMirrors.cycle_of_0",
+      "lean_statement_sha256": "4ab75849e3b6b19a5db690a676bb06414f0fa13d00d07ef5ba59e16573b3df12",
+      "source_quote": "the 4-cycle `0 -> 3 -> 6 -> 1 -> 0` (`cycle_of_0`)",
+      "informal_statement": "the 4-cycle `0 -> 3 -> 6 -> 1 -> 0` (`cycle_of_0`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-76-neighbour-AC-orbit-10",
+      "lean_theorem": "TwoMirrors.neighbour_AC_orbit_10",
+      "lean_statement_sha256": "9fc91cc948edaccf6b828f020bab9f8f76371f63226772297086850b77158d7e",
+      "source_quote": "the `A o C` orbit `10 -> 5 -> 2 -> 7 -> 14 -> 23` (`neighbour_AC_orbit_10`)",
+      "informal_statement": "the `A o C` orbit `10 -> 5 -> 2 -> 7 -> 14 -> 23` (`neighbour_AC_orbit_10`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-77-sqTri-walls-first-5",
+      "lean_theorem": "TwoMirrors.sqTri_walls_first_5",
+      "lean_statement_sha256": "21ff7d14c8c90b17dc66b643673197a10a5888735e90f8c38aa9d0d30e2189a0",
+      "source_quote": "the first 5 Pell-generated square-triangular walls `1, 36, 1225, 41616, 1413721` (`sqTri_walls_first_5`)",
+      "informal_statement": "the first 5 Pell-generated square-triangular walls `1, 36, 1225, 41616, 1413721` (`sqTri_walls_first_5`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-78-pell-four-cycles-first-6",
+      "lean_theorem": "TwoMirrors.pell_four_cycles_first_6",
+      "lean_statement_sha256": "05513ce00497d575c9be86744b6e3902b0efcc065fc295afcc75ad3e0c9f9b32",
+      "source_quote": "the first 6 Pell-level 4-cycles (`pell_four_cycles_first_6`)",
+      "informal_statement": "the first 6 Pell-level 4-cycles (`pell_four_cycles_first_6`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TwoMirrorsSanity.pell_four_cycles_first_6_nonvacuous"
+    },
+    {
+      "claim_id": "claim-79-prop-compute-checks-complete",
+      "lean_theorem": "TwoMirrors.prop_compute_checks_complete",
+      "lean_statement_sha256": "195c02170418d0be01efc19cfae1b140eeeee271129234fcd254b27baf0a6144",
+      "source_quote": "Pure-Kernel Computational Closure Through g_15 — `prop_compute_checks_complete`",
+      "informal_statement": "Pure-Kernel Computational Closure Through g_15 — `prop_compute_checks_complete`",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-80-two-mirrors-max-lean-extensions",
+      "lean_theorem": "TwoMirrors.two_mirrors_max_lean_extensions",
+      "lean_statement_sha256": "961f18af6d2e2994b6646f2fa4e5d3aaeb46da8c83b05ded88ddba738d6252bc",
+      "source_quote": "Pure-Kernel Extensions (Section 4 — `two_mirrors_max_lean_extensions`)",
+      "informal_statement": "Pure-Kernel Extensions (Section 4 — `two_mirrors_max_lean_extensions`)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-81-pellG-four-cycle-full",
+      "lean_theorem": "TwoMirrors.pellG_four_cycle_full",
+      "lean_statement_sha256": "6e62d72b444f361870999b1f2b134caed3cb90367bdcb437ec2030237a4b874e",
+      "source_quote": "setting `p_0 = (g - 1)g` and `p_1 = (g + 1)(g + 2)`, then `p_0` and `p_1` are pronic, `alpha_3(p_0) = p_1`, `f^2(p_0) = p_1`, `f^4(p_0) = p_0`, and `p_0 < D(p_0) < f(p_0) < p_1` (`pell_level_four_cycle`, full 8-conjunct specialization to `pellG k` in `pellG_four_cycle_full`",
+      "informal_statement": "setting `p_0 = (g - 1)g` and `p_1 = (g + 1)(g + 2)`, then `p_0` and `p_1` are pronic, `alpha_3(p_0) = p_1`, `f^2(p_0) = p_1`, `f^4(p_0) = p_0`, and `p_0 < D(p_0) < f(p_0) < p_1` (`pell_level_four_cycle`, full 8-conjunct specialization to `pellG k` in `pellG_four_cycle_full`",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "TwoMirrors.all_below_periodic_iff_gate_periodic",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The flagged subtraction is in hpell and acts on ℤ casts ((s : ℤ)^2 − 2(m : ℤ)^2), so it is Int.sub and cannot truncate. g := min (s^2) (2m^2) has no subtraction. The ±1 Pell condition is stated faithfully."
+    },
+    {
+      "declaration": "TwoMirrors.f_iterate_sub_mod_four",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "Both sides use Lean 4's Int % (Int.emod) with the positive divisor 4. Results lie in {0, 1, 2, 3}, so the equality says exactly f^L(n) − n ≡ 3L (mod 4), as in the source. This holds even when the left side is negative."
+    },
+    {
+      "declaration": "TwoMirrors.f_iterate_sub_mod_four",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The subtraction is (f^[L] n : ℤ) − (n : ℤ). Both operands are cast to ℤ first, so it is an exact integer difference with no Nat truncation."
+    },
+    {
+      "declaration": "TwoMirrors.f_sub_mod_four",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "Int.emod by 4 gives the nonnegative residue, so the value 3 means f(n) − n ≡ 3 (mod 4) in ℤ. That is correct even when f(n) < n: f(1) = 0 gives (−1) % 4 = 3, and f(6) = 1 gives (−5) % 4 = 3. A truncating (Int.rem) reading would fail exactly there, and Int.emod avoids it."
+    },
+    {
+      "declaration": "TwoMirrors.f_sub_mod_four",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "(f n : ℤ) − (n : ℤ) is an integer subtraction of casts, so it is exact and can be negative. No Nat truncation occurs."
+    },
+    {
+      "declaration": "TwoMirrors.mirror4",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "n / 4 is Nat floor division, as intended. For m ∈ ℕ, 4m² ≤ n ⇔ m² ≤ ⌊n/4⌋, so m = Nat.sqrt(n / 4) is exactly the largest m with 4m² ≤ n. That picks the source's quad-square block [4m², 4(m+1)² − 1]."
+    },
+    {
+      "declaration": "TwoMirrors.mirror4",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Nat.sqrt is total and equals ⌊√x⌋ for every x (sqrt_le' and lt_succ_sqrt), so there is no junk input. At n = 0 it gives m = 0 and block [0, 3], which is correct."
+    },
+    {
+      "declaration": "TwoMirrors.mirror4",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "Inner: 4(m+1)² − 1 ≥ 3, so it does not truncate. Outer: ⌊n/4⌋ < (m+1)² gives n ≤ 4(m+1)² − 1, so 4m² + (4(m+1)² − 1) − n ≥ 4m² ≥ 0 and never truncates. The result is the reflection of n within [4m², 4(m+1)² − 1]."
+    },
+    {
+      "declaration": "TwoMirrors.mirrorA",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "s = Nat.sqrt n is the exact floor square root, matching the source's s = floor(sqrt(n)). It is total with no junk value, and s² ≤ n < (s+1)²."
+    },
+    {
+      "declaration": "TwoMirrors.mirrorA",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "n ≤ s² + 2s ≤ 2s² + 2s = 2s(s+1), so 2s(s+1) − n never truncates. Equality holds only at s = n = 0, which gives 0, the correct fixed pronic. The value lies in [s², s² + 2s], so this is the true block reflection A(n) = 2s(s+1) − n."
+    },
+    {
+      "declaration": "TwoMirrors.mirrorA_mirrorC_formula",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "s := Nat.sqrt n is the floor square root, exactly as in the source ('s = floor(sqrt(n))'). It is total with no junk value."
+    },
+    {
+      "declaration": "TwoMirrors.mirrorA_mirrorC_formula",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "d := n − s² does not truncate because s² ≤ n. It gives d ∈ [0, 2s], matching the source's n = s² + d. The other Nat subtraction, (s − 1)² in the else-branch, is used only when d < s, which forces s ≥ 1, so it is exact too."
+    },
+    {
+      "declaration": "TwoMirrors.mirrorB",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "Inner: tri(t+1) ≥ 1, so tri(t+1) − 1 is exact. Outer: triIdx gives T_t ≤ n ≤ T_{t+1} − 1, so T_t + (T_{t+1} − 1) − n ≥ T_t ≥ 0. Neither truncates, and the map is the reflection within the triangular block [T_t, T_{t+1} − 1]."
+    },
+    {
+      "declaration": "TwoMirrors.mirrorC",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "Inner: pronic(s+1) ≥ 2, so the − 1 is exact. Outer: pronicIdx gives s(s+1) ≤ n ≤ (s+1)(s+2) − 1, so the result is ≥ s(s+1) ≥ 0. No truncation occurs, and C reflects within the pronic block as the source states."
+    },
+    {
+      "declaration": "TwoMirrors.mirrorD",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "n / 2 is Nat floor division, matching the source's m = floor(sqrt(floor(n / 2))). For m ∈ ℕ, 2m² ≤ n ⇔ m² ≤ ⌊n/2⌋, so m is the index of the doubled-square block [2m², 2(m+1)² − 1]."
+    },
+    {
+      "declaration": "TwoMirrors.mirrorD",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Nat.sqrt(n / 2) is the exact floor square root of a natural number. It is total with no junk value. At n ∈ {0, 1} it gives m = 0 and block [0, 1], which is correct."
+    },
+    {
+      "declaration": "TwoMirrors.mirrorD",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "⌊n/2⌋ < (m+1)² gives n ≤ 2(m+1)² − 1 = 2m² + 4m + 1 ≤ (2m+1)², so (2m+1)² − n never truncates. Equality holds only at m = 0, n = 1, giving D(1) = 0, which is correct. The value equals 2m² + (2(m+1)² − 1) − n, the source's block reflection."
+    },
+    {
+      "declaration": "TwoMirrors.orbit_separated_by_pell_gate",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The only subtraction is in hpell on ℤ casts, which is exact integer arithmetic. The gate g and the orbit comparisons involve no Nat subtraction."
+    },
+    {
+      "declaration": "TwoMirrors.pellG_four_cycle",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "g − 1 with g = pellG k: pellS k ≥ 1 and pellM k ≥ 1, so pellG k = min(S², 2M²) ≥ 1, and g − 1 is exact. At k = 0, g = 1 gives p₀ = 0 = 0·1, the intended pronic."
+    },
+    {
+      "declaration": "TwoMirrors.pellG_four_cycle_full",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "p₀ := (g − 1)·g with g = pellG k ≥ 1 (both Pell components ≥ 1), so the subtraction never truncates and p₀ is the source's (g − 1)g. That holds for every k, including k = 0, where p₀ = 0."
+    },
+    {
+      "declaration": "TwoMirrors.pell_eq",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "(pellS k : ℤ)^2 − 2(pellM k : ℤ)^2 is computed in ℤ after casting, and the right side (−1 : ℤ)^(k+1) is in ℤ too. This is exact signed arithmetic, so the −1 case is representable."
+    },
+    {
+      "declaration": "TwoMirrors.pell_eq_pm_one",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "Both disjuncts subtract in ℤ after casting, so the −1 alternative is expressible and nothing truncates."
+    },
+    {
+      "declaration": "TwoMirrors.pell_four_cycles_first_6",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The Nat subtraction is g − 1 with g = pellG k for k < 6, i.e. g ∈ {1, 8, 49, 288, 1681, 9800}, all ≥ 1. It is exact, so (g − 1)g is the intended pronic."
+    },
+    {
+      "declaration": "TwoMirrors.pell_gate_lemma",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The subtraction is in hpell on ℤ casts, which is exact. The rest of the statement (g = min(s², 2m²), x < g, g ≤ f x, and so on) has no Nat subtraction."
+    },
+    {
+      "declaration": "TwoMirrors.pell_level_four_cycle",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "hpell subtracts in ℤ. The Nat subtraction is g − 1 in p₀ := (g − 1)·g, and hs : 1 ≤ s and hm : 1 ≤ m give g = min(s², 2m²) ≥ 1. It never truncates, matching the source's p_0 = (g − 1)g under s, m ≥ 1."
+    },
+    {
+      "declaration": "TwoMirrors.pell_product_identity",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The only subtraction is in hpell on ℤ casts, and the conclusion 2(sm)² = g(g+1) is subtraction-free in ℕ. Since the source states the identity without s, m ≥ 1, the boundary (s, m) = (1, 0) is allowed. It gives g = 0 and 0 = 0, so truncation is impossible."
+    },
+    {
+      "declaration": "TwoMirrors.pronicIdx",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Floor division by 2 is intended. s(s+1) ≤ n ⇔ (2s+1)² ≤ 4n+1 ⇔ 2s+1 ≤ ⌊√(4n+1)⌋ ⇔ s ≤ ⌊(⌊√(4n+1)⌋ − 1)/2⌋. So the floor is exactly the largest s with s(s+1) ≤ n."
+    },
+    {
+      "declaration": "TwoMirrors.pronicIdx",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Nat.sqrt(4n + 1) is the exact floor square root of a positive argument, so there is no junk value. It is ≥ 1 for all n."
+    },
+    {
+      "declaration": "TwoMirrors.pronicIdx",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "4n + 1 ≥ 1 gives ⌊√(4n+1)⌋ ≥ 1, so ⌊√(4n+1)⌋ − 1 never truncates."
+    },
+    {
+      "declaration": "TwoMirrors.pronicPhi",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Nat.sqrt n is the floor square root, matching the source's s = floor(sqrt(n)). It is total with no junk value."
+    },
+    {
+      "declaration": "TwoMirrors.pronicPhi",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "n − (Nat.sqrt n)² is exact because (Nat.sqrt n)² ≤ n, giving d ∈ [0, 2s]. It is then cast to ℤ, and the subtraction of s happens in ℤ, so Phi(n) = d − s may be negative, as the source's integer invariant requires."
+    },
+    {
+      "declaration": "TwoMirrors.prop_compute_checks_complete",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "n / 4 appears only in the block-confinement clause (m := Nat.sqrt(n / 4)), identical to quadSquare_block_confined. Floor division gives the largest m with 4m² ≤ n, i.e. the source's block [4m², 4(m+1)² − 1]."
+    },
+    {
+      "declaration": "TwoMirrors.prop_compute_checks_complete",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Nat.sqrt(n / 4) in the block-confinement clause is the total floor square root, with no junk value. The clause is exactly the source's invariant-block statement."
+    },
+    {
+      "declaration": "TwoMirrors.prop_compute_checks_complete",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "The clause (∀ n, ((f n : ℤ) − (n : ℤ)) % 4 = 3) uses Int.emod with a positive divisor, giving the nonnegative residue. It is exactly the source's f(n) − n ≡ 3 (mod 4) in ℤ, including when f n < n."
+    },
+    {
+      "declaration": "TwoMirrors.prop_compute_checks_complete",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The flagged mod-4 subtraction is on ℤ casts and is exact. The remaining Nat subtraction, g − 1 in the four-cycle clause, has g = pellG k ≥ 1 for k < 6, so it is exact. The other subterms involve no truncating Nat subtraction."
+    },
+    {
+      "declaration": "TwoMirrors.quadSquare_block_confined",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "m := Nat.sqrt(n / 4) uses floor division, so m is the largest natural number with 4m² ≤ n. The conclusion 4m² ≤ (A∘M4)(n) < 4(m+1)² is then exactly 'the block containing n is invariant'."
+    },
+    {
+      "declaration": "TwoMirrors.quadSquare_block_confined",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Nat.sqrt is the total floor square root, so m names the correct quad-square block for every n, with no junk value."
+    },
+    {
+      "declaration": "TwoMirrors.tri",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "t(t+1) is always even, so t(t+1)/2 is exact. tri t equals the source's T_t = t(t+1)/2 for every t."
+    },
+    {
+      "declaration": "TwoMirrors.triIdx",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Floor division by 2 is intended. T_t ≤ n ⇔ (2t+1)² ≤ 8n+1 ⇔ 2t+1 ≤ ⌊√(8n+1)⌋ ⇔ t ≤ ⌊(⌊√(8n+1)⌋ − 1)/2⌋. So triIdx is exactly the largest t with T_t ≤ n."
+    },
+    {
+      "declaration": "TwoMirrors.triIdx",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Nat.sqrt(8n + 1) is the exact floor square root of a positive argument, with no junk value. It is ≥ 1 for all n."
+    },
+    {
+      "declaration": "TwoMirrors.triIdx",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "8n + 1 ≥ 1 gives ⌊√(8n+1)⌋ ≥ 1, so the − 1 never truncates."
+    }
+  ]
+}

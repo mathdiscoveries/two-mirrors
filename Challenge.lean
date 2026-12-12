@@ -28,6 +28,9 @@ def fInv (n : ℕ) : ℕ :=
 def IsPeriodic (g : ℕ → ℕ) (n : ℕ) : Prop :=
   ∃ L : ℕ, 0 < L ∧ g^[L] n = n
 
+def Conjecture1GlobalPeriodicity : Prop :=
+  ∀ n : ℕ, IsPeriodic f n
+
 def IsPronic (n : ℕ) : Prop :=
   ∃ s : ℕ, n = s * (s + 1)
 
@@ -489,5 +492,15 @@ theorem two_mirrors_max_lean_extensions :
      (∀ x, 1 ≤ x → x ≤ 2000000 → leak x ≤ 2258) ∧
      (1 ≤ 1994266 ∧ 1994266 ≤ 2000000 ∧ leak 1994266 = 2258) ∧
      (∀ x, 1 ≤ x → x ≤ 2000000 → (leak x = 1 ↔ x ∈ L))) := by sorry
+
+theorem pellG_four_cycle_full (k : ℕ) :
+    let g := pellG k
+    let p₀ := (g - 1) * g
+    let p₁ := (g + 1) * (g + 2)
+    IsPronic p₀ ∧ IsPronic p₁ ∧
+    altStep 3 p₀ = p₁ ∧
+    f^[2] p₀ = p₁ ∧
+    f^[4] p₀ = p₀ ∧
+    p₀ < mirrorD p₀ ∧ mirrorD p₀ < f p₀ ∧ f p₀ < p₁ := by sorry
 
 end TwoMirrors

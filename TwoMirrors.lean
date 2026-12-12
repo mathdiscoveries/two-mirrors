@@ -8,3 +8,4 @@ module
 public import TwoMirrors.Defs
 public import TwoMirrors.PellGate
 public import TwoMirrors.Neighbours
+public import TwoMirrors.MaxLean

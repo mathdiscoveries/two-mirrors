@@ -1,0 +1,897 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "TwoMirrors.Conjecture1GlobalPeriodicity",
+      "type": "Prop",
+      "value": "∀ (n : ℕ), TwoMirrors.IsPeriodic TwoMirrors.f n"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.IsCycleMax",
+      "type": "{τ₀ τ₁ : ℕ → ℕ} → Function.Involutive τ₀ → Function.Involutive τ₁ → ℕ → Prop",
+      "value": "fun {τ₀ τ₁ : ℕ → ℕ} (h₀ : Function.Involutive τ₀) (h₁ : Function.Involutive τ₁) (m : ℕ) =>\n  TwoMirrors.IsPeriodic (τ₀ ∘ τ₁) m ∧ ∀ (z : ℤ), (TwoMirrors.compPerm h₀ h₁ ^ z) m ≤ m",
+      "value_typed": "fun {τ₀ τ₁ : ℕ → ℕ} (h₀ : Function.Involutive τ₀) (h₁ : Function.Involutive τ₁) (m : ℕ) =>\n  TwoMirrors.IsPeriodic (τ₀ ∘ τ₁) m ∧ ∀ (z : ℤ), (TwoMirrors.compPerm h₀ h₁ ^ z : ℕ → ℕ) m ≤ m"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.IsPeriodic",
+      "type": "(ℕ → ℕ) → ℕ → Prop",
+      "value": "fun (g : ℕ → ℕ) (n : ℕ) => ∃ (L : ℕ), 0 < L ∧ g^[L] n = n"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.IsPronic",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => ∃ (s : ℕ), n = s * (s + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.PellGateOrbitSpec",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop",
+      "value": "fun (g L lo hi p q : ℕ) =>\n  TwoMirrors.f^[L] g = g ∧\n    (∀ (j : ℕ), 0 < j → j < L → TwoMirrors.f^[j] g ≠ g) ∧\n      TwoMirrors.IsPeriodic TwoMirrors.f g ∧\n        (∀ (z : ℤ), lo ≤ (TwoMirrors.fEquiv ^ z) g) ∧\n          (∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) g = lo) ∧\n            (∀ (z : ℤ), (TwoMirrors.fEquiv ^ z) g ≤ hi) ∧\n              (∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) g = hi) ∧\n                TwoMirrors.IsPronic p ∧\n                  TwoMirrors.IsPronic q ∧\n                    p < g ∧\n                      g ≤ q ∧ (∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) g = p) ∧ ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) g = q",
+      "value_typed": "fun (g L lo hi p q : ℕ) =>\n  TwoMirrors.f^[L] g = g ∧\n    (∀ (j : ℕ), 0 < j → j < L → TwoMirrors.f^[j] g ≠ g) ∧\n      TwoMirrors.IsPeriodic TwoMirrors.f g ∧\n        (∀ (z : ℤ), lo ≤ (TwoMirrors.fEquiv ^ z : ℕ → ℕ) g) ∧\n          (∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) g = lo) ∧\n            (∀ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) g ≤ hi) ∧\n              (∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) g = hi) ∧\n                TwoMirrors.IsPronic p ∧\n                  TwoMirrors.IsPronic q ∧\n                    p < g ∧\n                      g ≤ q ∧\n                        (∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) g = p) ∧\n                          ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) g = q"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.PronicPairs",
+      "type": "ℕ → Prop",
+      "value": "fun (p : ℕ) => ∃ (k : ℕ), 0 < k ∧ TwoMirrors.IsPronic (TwoMirrors.altStep k p) ∧ TwoMirrors.altStep k p ≠ p"
+    },
+    {
+      "equations": [
+        {
+          "name": "TwoMirrors.altStep.eq_1",
+          "statement": "∀ (x : ℕ), TwoMirrors.altStep 0 x = x"
+        },
+        {
+          "name": "TwoMirrors.altStep.eq_2",
+          "statement": "∀ (x k : ℕ), TwoMirrors.altStep k.succ x = if k % 2 = 0 then TwoMirrors.mirrorD (TwoMirrors.altStep k x) else TwoMirrors.mirrorA (TwoMirrors.altStep k x)"
+        }
+      ],
+      "kind": "def",
+      "name": "TwoMirrors.altStep",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (x x_1 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ) x TwoMirrors.altStep._f x_1"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.compPerm",
+      "type": "{τ₀ τ₁ : ℕ → ℕ} → Function.Involutive τ₀ → Function.Involutive τ₁ → Equiv.Perm ℕ",
+      "value": "fun {τ₀ τ₁ : ℕ → ℕ} (h₀ : Function.Involutive τ₀) (h₁ : Function.Involutive τ₁) =>\n  { toFun := τ₀ ∘ τ₁, invFun := τ₁ ∘ τ₀, left_inv := ⋯, right_inv := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.f",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => TwoMirrors.mirrorA (TwoMirrors.mirrorD n)"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.fEquiv",
+      "type": "Equiv.Perm ℕ",
+      "value": "{ toFun := TwoMirrors.f, invFun := TwoMirrors.fInv, left_inv := TwoMirrors.fEquiv_left_inv,\n  right_inv := TwoMirrors.fEquiv_right_inv }"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.fInv",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => TwoMirrors.mirrorD (TwoMirrors.mirrorA n)"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.fTriEquiv",
+      "type": "Equiv.Perm ℕ",
+      "value": "{ toFun := TwoMirrors.mirrorA ∘ TwoMirrors.mirrorB, invFun := TwoMirrors.mirrorB ∘ TwoMirrors.mirrorA,\n  left_inv := TwoMirrors.fTriEquiv_left_inv, right_inv := TwoMirrors.fTriEquiv_right_inv }"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.leak",
+      "type": "ℕ → ℕ",
+      "value": "fun (x : ℕ) => {n ∈ Finset.range x | x ≤ TwoMirrors.f n}.card"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.mirror4",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) =>\n  have m := (n / 4).sqrt;\n  4 * m ^ 2 + (4 * (m + 1) ^ 2 - 1) - n"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.mirrorA",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) =>\n  have s := n.sqrt;\n  2 * s * (s + 1) - n"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.mirrorB",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) =>\n  have t := TwoMirrors.triIdx n;\n  TwoMirrors.tri t + (TwoMirrors.tri (t + 1) - 1) - n"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.mirrorC",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) =>\n  have s := TwoMirrors.pronicIdx n;\n  TwoMirrors.pronic s + (TwoMirrors.pronic (s + 1) - 1) - n"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.mirrorD",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) =>\n  have m := (n / 2).sqrt;\n  (2 * m + 1) ^ 2 - n"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.pellG",
+      "type": "ℕ → ℕ",
+      "value": "fun (k : ℕ) => min (TwoMirrors.pellS k ^ 2) (2 * TwoMirrors.pellM k ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.pellM",
+      "type": "ℕ → ℕ",
+      "value": "fun (k : ℕ) => (TwoMirrors.pellPair k).2"
+    },
+    {
+      "equations": [
+        {
+          "name": "TwoMirrors.pellPair.eq_1",
+          "statement": "TwoMirrors.pellPair 0 = (1, 1)"
+        },
+        {
+          "name": "TwoMirrors.pellPair.eq_2",
+          "statement": "∀ (k : ℕ), TwoMirrors.pellPair k.succ = ((TwoMirrors.pellPair k).1 + 2 * (TwoMirrors.pellPair k).2, (TwoMirrors.pellPair k).1 + (TwoMirrors.pellPair k).2)"
+        }
+      ],
+      "kind": "def",
+      "name": "TwoMirrors.pellPair",
+      "type": "ℕ → ℕ × ℕ",
+      "value": "fun (x : ℕ) => Nat.brecOn x TwoMirrors.pellPair._f"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.pellS",
+      "type": "ℕ → ℕ",
+      "value": "fun (k : ℕ) => (TwoMirrors.pellPair k).1"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.pronic",
+      "type": "ℕ → ℕ",
+      "value": "fun (s : ℕ) => s * (s + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.pronicIdx",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => ((4 * n + 1).sqrt - 1) / 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "TwoMirrors.pronicPhi",
+      "type": "ℕ → ℤ",
+      "value": "fun (n : ℕ) => ↑(n - n.sqrt ^ 2) - ↑n.sqrt",
+      "value_typed": "fun (n : ℕ) => (↑(n - n.sqrt ^ 2) : ℤ) - (↑n.sqrt : ℤ)"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.tri",
+      "type": "ℕ → ℕ",
+      "value": "fun (t : ℕ) => t * (t + 1) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "TwoMirrors.triIdx",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => ((8 * n + 1).sqrt - 1) / 2"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "TwoMirrors.f_iterate_sub_mod_four",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "TwoMirrors.f_sub_mod_four",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "TwoMirrors.mirror4",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TwoMirrors.mirror4",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "TwoMirrors.mirror4",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TwoMirrors.mirrorA",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "TwoMirrors.mirrorA",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TwoMirrors.mirrorA_mirrorC_formula",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "TwoMirrors.mirrorA_mirrorC_formula",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TwoMirrors.mirrorB",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TwoMirrors.mirrorC",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TwoMirrors.mirrorD",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TwoMirrors.mirrorD",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "TwoMirrors.mirrorD",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TwoMirrors.pellG_four_cycle",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TwoMirrors.pellG_four_cycle_full",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TwoMirrors.pell_four_cycles_first_6",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TwoMirrors.pell_level_four_cycle",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TwoMirrors.pronicIdx",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TwoMirrors.pronicIdx",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "TwoMirrors.pronicIdx",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TwoMirrors.pronicPhi",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "TwoMirrors.pronicPhi",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TwoMirrors.prop_compute_checks_complete",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TwoMirrors.prop_compute_checks_complete",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "TwoMirrors.prop_compute_checks_complete",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "TwoMirrors.prop_compute_checks_complete",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "TwoMirrors.quadSquare_block_confined",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TwoMirrors.quadSquare_block_confined",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "TwoMirrors.tri",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TwoMirrors.triIdx",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TwoMirrors.triIdx",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "TwoMirrors.triIdx",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TwoMirrors.all_below_periodic_iff_gate_periodic",
+      "statement": "∀ {s m : ℕ},\n  1 ≤ s →\n    1 ≤ m →\n      ↑s ^ 2 - 2 * ↑m ^ 2 = 1 ∨ ↑s ^ 2 - 2 * ↑m ^ 2 = -1 →\n        have g := min (s ^ 2) (2 * m ^ 2);\n        (∀ n < g, TwoMirrors.IsPeriodic TwoMirrors.f n) ↔ TwoMirrors.IsPeriodic TwoMirrors.f g",
+      "statement_sha256": "63649bfcd37eca6ab16d0f43c98708cd2f5db3dbcd2f3b68de2fb1ae57c0d54d",
+      "statement_typed": "∀ {s m : ℕ},\n  1 ≤ s →\n    1 ≤ m →\n      (↑s : ℤ) ^ 2 - 2 * (↑m : ℤ) ^ 2 = 1 ∨ (↑s : ℤ) ^ 2 - 2 * (↑m : ℤ) ^ 2 = -1 →\n        have g := min (s ^ 2) (2 * m ^ 2);\n        (∀ n < g, TwoMirrors.IsPeriodic TwoMirrors.f n) ↔ TwoMirrors.IsPeriodic TwoMirrors.f g"
+    },
+    {
+      "name": "TwoMirrors.all_periodic_iff_all_pellG_periodic",
+      "statement": "(∀ (n : ℕ), TwoMirrors.IsPeriodic TwoMirrors.f n) ↔ ∀ (k : ℕ), TwoMirrors.IsPeriodic TwoMirrors.f (TwoMirrors.pellG k)",
+      "statement_sha256": "d47a0ca7e9bca51861e967ae878c081ba56247a397b9d9541225683c45c16894"
+    },
+    {
+      "name": "TwoMirrors.all_periodic_iff_every_pronic_pairs",
+      "statement": "(∀ (n : ℕ), TwoMirrors.IsPeriodic TwoMirrors.f n) ↔ ∀ (p : ℕ), TwoMirrors.IsPronic p → TwoMirrors.PronicPairs p",
+      "statement_sha256": "d31f6ef8616bf2ac2e1c77b9d994b59f546746b868d132d1403471349f40a79e"
+    },
+    {
+      "name": "TwoMirrors.all_periodic_lt_1681",
+      "statement": "∀ n < 1681, TwoMirrors.IsPeriodic TwoMirrors.f n",
+      "statement_sha256": "d2108068482528327b7e8b3cc0065e4759b570f6d48c2a7471a76671ad61a9d1"
+    },
+    {
+      "name": "TwoMirrors.all_periodic_lt_g15",
+      "statement": "∀ n < 76069501249, TwoMirrors.IsPeriodic TwoMirrors.f n",
+      "statement_sha256": "9a1d2dcffab592aefc6271f0be5b574261269ed6d37090d6fd4b2d79428edf40"
+    },
+    {
+      "name": "TwoMirrors.all_periodic_lt_g25",
+      "statement": "∀ n < 3441313796169221281, TwoMirrors.IsPeriodic TwoMirrors.f n",
+      "statement_sha256": "f594d53dd8e3077fa17080cf392fe8e80d462ff036a15cbb6ccc5c805f01bb3d"
+    },
+    {
+      "name": "TwoMirrors.at_most_one_infinite_orbit",
+      "statement": "∀ {a b : ℕ}, ¬TwoMirrors.IsPeriodic TwoMirrors.f a → ¬TwoMirrors.IsPeriodic TwoMirrors.f b → ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) a = b",
+      "statement_sha256": "8de5937300999a21ccc6c33ea6f7a2fac8cc8753357835346b2dad46d7115753",
+      "statement_typed": "∀ {a b : ℕ}, ¬TwoMirrors.IsPeriodic TwoMirrors.f a → ¬TwoMirrors.IsPeriodic TwoMirrors.f b → ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) a = b"
+    },
+    {
+      "name": "TwoMirrors.at_most_one_unpaired_pronic",
+      "statement": "∀ {p₁ p₂ : ℕ}, TwoMirrors.IsPronic p₁ → TwoMirrors.IsPronic p₂ → ¬TwoMirrors.PronicPairs p₁ → ¬TwoMirrors.PronicPairs p₂ → p₁ = p₂",
+      "statement_sha256": "07dba1a4accb5e15b1f51d0906f5e1b9a5a5db2a8d4609e4b366134b37e8e9e5"
+    },
+    {
+      "name": "TwoMirrors.census_AB_100000",
+      "statement": "∃ (S : Finset ℕ), S.card = 727 ∧ (∀ m ∈ S, TwoMirrors.IsCycleMax TwoMirrors.mirrorA_involutive TwoMirrors.mirrorB_involutive m) ∧ (∀ m₁ ∈ S, ∀ m₂ ∈ S, (∃ (z : ℤ), (TwoMirrors.fTriEquiv ^ z) m₁ = m₂) → m₁ = m₂) ∧ (∀ m ∈ S, ∃ (z : ℤ), (TwoMirrors.fTriEquiv ^ z) m ≤ 100000) ∧ ∀ v ≤ 100000, ∃! m : ℕ, m ∈ S ∧ ∃ (z : ℤ), (TwoMirrors.fTriEquiv ^ z) m = v",
+      "statement_sha256": "ad0dc15852c27ebdf01112c28a61050d409c1d6dda2cc6d7be950831cd154e7f",
+      "statement_typed": "∃ (S : Finset ℕ), S.card = 727 ∧ (∀ m ∈ S, TwoMirrors.IsCycleMax TwoMirrors.mirrorA_involutive TwoMirrors.mirrorB_involutive m) ∧ (∀ m₁ ∈ S, ∀ m₂ ∈ S, (∃ (z : ℤ), (TwoMirrors.fTriEquiv ^ z : ℕ → ℕ) m₁ = m₂) → m₁ = m₂) ∧ (∀ m ∈ S, ∃ (z : ℤ), (TwoMirrors.fTriEquiv ^ z : ℕ → ℕ) m ≤ 100000) ∧ ∀ v ≤ 100000, ∃! m : ℕ, m ∈ S ∧ ∃ (z : ℤ), (TwoMirrors.fTriEquiv ^ z : ℕ → ℕ) m = v"
+    },
+    {
+      "name": "TwoMirrors.census_AD_100000",
+      "statement": "∃ (S : Finset ℕ), S.card = 450 ∧ (∀ m ∈ S, TwoMirrors.IsCycleMax TwoMirrors.mirrorA_involutive TwoMirrors.mirrorD_involutive m) ∧ (∀ m₁ ∈ S, ∀ m₂ ∈ S, (∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) m₁ = m₂) → m₁ = m₂) ∧ (∀ m ∈ S, ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) m ≤ 100000) ∧ (∀ v ≤ 100000, ∃! m : ℕ, m ∈ S ∧ ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) m = v) ∧ (∀ m ∈ S, ∃ (L : ℕ), 0 < L ∧ 4 ∣ L ∧ L ≤ 4392 ∧ TwoMirrors.f^[L] m = m) ∧ ∀ m ∈ S, (∀ (z : ℤ), 0 < (TwoMirrors.fEquiv ^ z) m) → m = 47 ∨ ∀ (z : ℤ), 2 * m < 47 * (TwoMirrors.fEquiv ^ z) m",
+      "statement_sha256": "4a8f1521c009f472269caca987d88e44102dbf6a641bb12e15e916597387783d",
+      "statement_typed": "∃ (S : Finset ℕ), S.card = 450 ∧ (∀ m ∈ S, TwoMirrors.IsCycleMax TwoMirrors.mirrorA_involutive TwoMirrors.mirrorD_involutive m) ∧ (∀ m₁ ∈ S, ∀ m₂ ∈ S, (∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) m₁ = m₂) → m₁ = m₂) ∧ (∀ m ∈ S, ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) m ≤ 100000) ∧ (∀ v ≤ 100000, ∃! m : ℕ, m ∈ S ∧ ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) m = v) ∧ (∀ m ∈ S, ∃ (L : ℕ), 0 < L ∧ 4 ∣ L ∧ L ≤ 4392 ∧ TwoMirrors.f^[L] m = m) ∧ ∀ m ∈ S, (∀ (z : ℤ), 0 < (TwoMirrors.fEquiv ^ z : ℕ → ℕ) m) → m = 47 ∨ ∀ (z : ℤ), 2 * m < 47 * (TwoMirrors.fEquiv ^ z : ℕ → ℕ) m"
+    },
+    {
+      "name": "TwoMirrors.compPerm_left_inv",
+      "statement": "∀ {τ₀ τ₁ : ℕ → ℕ}, Function.Involutive τ₀ → Function.Involutive τ₁ → Function.LeftInverse (τ₁ ∘ τ₀) (τ₀ ∘ τ₁)",
+      "statement_sha256": "20fa14b825411b1bc03ba3969b7d2f50ec5fe828d7b0a892dd74d20e0c6c4042"
+    },
+    {
+      "name": "TwoMirrors.compPerm_right_inv",
+      "statement": "∀ {τ₀ τ₁ : ℕ → ℕ}, Function.Involutive τ₀ → Function.Involutive τ₁ → Function.RightInverse (τ₁ ∘ τ₀) (τ₀ ∘ τ₁)",
+      "statement_sha256": "22ae962440330dcc2de7ca47d0af376225dadc3eeb649e6178d8ea02c0fcdc1b"
+    },
+    {
+      "name": "TwoMirrors.cycle_length_dvd_four",
+      "statement": "∀ (n L : ℕ), TwoMirrors.f^[L] n = n → 4 ∣ L",
+      "statement_sha256": "cfc91d825299cdeac28f00c73dd8094a8bd41baf6630e92a0735cf8492775423"
+    },
+    {
+      "name": "TwoMirrors.cycle_of_0",
+      "statement": "TwoMirrors.f 0 = 3 ∧ TwoMirrors.f 3 = 6 ∧ TwoMirrors.f 6 = 1 ∧ TwoMirrors.f 1 = 0 ∧ TwoMirrors.f^[4] 0 = 0",
+      "statement_sha256": "4ab75849e3b6b19a5db690a676bb06414f0fa13d00d07ef5ba59e16573b3df12"
+    },
+    {
+      "name": "TwoMirrors.cycle_of_2_full",
+      "statement": "TwoMirrors.f^[28] 2 = 2 ∧ (∀ (j : ℕ), 0 < j → j < 28 → TwoMirrors.f^[j] 2 ≠ 2) ∧ (∀ (z : ℤ), 2 ≤ (TwoMirrors.fEquiv ^ z) 2 ∧ (TwoMirrors.fEquiv ^ z) 2 ≤ 47) ∧ (∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) 2 = 47) ∧ TwoMirrors.f^[14] 2 = 12 ∧ TwoMirrors.IsPronic 2 ∧ TwoMirrors.IsPronic 12",
+      "statement_sha256": "ad43db6ac5703410a4195aefdaaaa032cf6b1d5c461e96d588bfe8fcfac822ae",
+      "statement_typed": "TwoMirrors.f^[28] 2 = 2 ∧ (∀ (j : ℕ), 0 < j → j < 28 → TwoMirrors.f^[j] 2 ≠ 2) ∧ (∀ (z : ℤ), 2 ≤ (TwoMirrors.fEquiv ^ z : ℕ → ℕ) 2 ∧ (TwoMirrors.fEquiv ^ z : ℕ → ℕ) 2 ≤ 47) ∧ (∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) 2 = 47) ∧ TwoMirrors.f^[14] 2 = 12 ∧ TwoMirrors.IsPronic 2 ∧ TwoMirrors.IsPronic 12"
+    },
+    {
+      "name": "TwoMirrors.exists_pellG_gt",
+      "statement": "∀ (N : ℕ), ∃ (k : ℕ), N < TwoMirrors.pellG k",
+      "statement_sha256": "92a8e124aef6af57c1c6057654c4c9fa0398989645a9b2a01e9e88d6ce5eeda4"
+    },
+    {
+      "name": "TwoMirrors.fEquiv_left_inv",
+      "statement": "Function.LeftInverse TwoMirrors.fInv TwoMirrors.f",
+      "statement_sha256": "e98126537651af2ff3892b2dce3d17f5e66574ea60ff017e20809d18bb66e842"
+    },
+    {
+      "name": "TwoMirrors.fEquiv_right_inv",
+      "statement": "Function.RightInverse TwoMirrors.fInv TwoMirrors.f",
+      "statement_sha256": "74a8af543c51e5e9e78477436a78fe805e58750f1730b97d216336b6ea36c273"
+    },
+    {
+      "name": "TwoMirrors.fTriEquiv_left_inv",
+      "statement": "Function.LeftInverse (TwoMirrors.mirrorB ∘ TwoMirrors.mirrorA) (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorB)",
+      "statement_sha256": "9354b701f153628523fd80a3796d96ef5568a0af807be519d399e3dfb5cf041e"
+    },
+    {
+      "name": "TwoMirrors.fTriEquiv_right_inv",
+      "statement": "Function.RightInverse (TwoMirrors.mirrorB ∘ TwoMirrors.mirrorA) (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorB)",
+      "statement_sha256": "027136907f9db78b08030d92749a4bda0ce42add8683b9915430e2eae71ad8dc"
+    },
+    {
+      "name": "TwoMirrors.f_first_25",
+      "statement": "List.map TwoMirrors.f (List.range 25) = [3, 0, 5, 6, 7, 8, 1, 2, 23, 24, 9, 10, 11, 12, 13, 14, 15, 4, 29, 30, 31, 32, 33, 34, 35]",
+      "statement_sha256": "7a1eb29b57efde7f4e9ba04ac306f491397298e2eca91963fd2526828958627a"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TwoMirrors.f_iterate_sub_mod_four",
+      "statement": "∀ (n L : ℕ), (↑(TwoMirrors.f^[L] n) - ↑n) % 4 = 3 * ↑L % 4",
+      "statement_sha256": "1f0123ca1de060d1928254a1f451cce7290786974ce85c47e338a3ab1e35bd58",
+      "statement_typed": "∀ (n L : ℕ), ((↑(TwoMirrors.f^[L] n) : ℤ) - (↑n : ℤ)) % 4 = 3 * (↑L : ℤ) % 4"
+    },
+    {
+      "name": "TwoMirrors.f_no_fixed",
+      "statement": "∀ (n : ℕ), TwoMirrors.f n ≠ n",
+      "statement_sha256": "abd3fdf0ab59ebb239ff4001c712362d7fcae75a4b593548fa63b993d8ff3602"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TwoMirrors.f_sub_mod_four",
+      "statement": "∀ (n : ℕ), (↑(TwoMirrors.f n) - ↑n) % 4 = 3",
+      "statement_sha256": "d349aa56554a832feaefdcf8bc3146aea339694c2c081447c980750499d91cc5",
+      "statement_typed": "∀ (n : ℕ), ((↑(TwoMirrors.f n) : ℤ) - (↑n : ℤ)) % 4 = 3"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_1",
+      "statement": "TwoMirrors.pellG 0 = 1 ∧ TwoMirrors.PellGateOrbitSpec 1 4 0 6 0 6",
+      "statement_sha256": "5eeb1eabbadacc415857f80e271061a177aff52d28bb8b4f6b9dd1bc96006fd2"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_10",
+      "statement": "TwoMirrors.pellG 9 = 11309768 ∧ TwoMirrors.PellGateOrbitSpec 11309768 6788 11262869 11356760 11286240 11333322",
+      "statement_sha256": "05f510650d97342259b18a5ba72f9b79fcf3ac2c0149948482d682e6b15ac0af"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_11",
+      "statement": "TwoMirrors.pellG 10 = 65918161 ∧ TwoMirrors.PellGateOrbitSpec 65918161 99556 65762890 66238781 65877572 66235182",
+      "statement_sha256": "709d0103b863e3282b414a6b5e042b19032409c4f2bdcdb1dd2dc46a0afcf509"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_12",
+      "statement": "TwoMirrors.pellG 11 = 384199200 ∧ TwoMirrors.PellGateOrbitSpec 384199200 11048 383824187 384472463 383905242 384258006",
+      "statement_sha256": "a863e1728e2720081145f29c921136aff2af66ca1277d4eec78b6cb1ea6baaf6"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_13",
+      "statement": "TwoMirrors.pellG 12 = 2239277041 ∧ TwoMirrors.PellGateOrbitSpec 2239277041 862132 2237008528 2241544865 2238188790 2239986912",
+      "statement_sha256": "b6a4d645980acd8bd25f115acc0425efda602d18eafc9d3cf0a39b76829b90c8"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_14",
+      "statement": "TwoMirrors.pellG 13 = 13051463048 ∧ TwoMirrors.PellGateOrbitSpec 13051463048 169552 13049278148 13054368031 13050891840 13053633756",
+      "statement_sha256": "06ea0daaf456068362d29de3234228fbeccf762580c19f2ab05f296f2067830d"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_15",
+      "statement": "TwoMirrors.pellG 14 = 76069501249 ∧ TwoMirrors.PellGateOrbitSpec 76069501249 399692 76064224545 76078849198 76065915800 76073086782",
+      "statement_sha256": "84967543d0f33e372adf2be835dc3b3005dd0493f237e6c7adf6de73c86c16ee"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_2",
+      "statement": "TwoMirrors.pellG 1 = 8 ∧ TwoMirrors.PellGateOrbitSpec 8 28 2 47 2 12",
+      "statement_sha256": "3b1eadc154a1e9d7cfa4c53af86e3ef3b965a62852e12307ea4dacf71d2a156e"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_3",
+      "statement": "TwoMirrors.pellG 2 = 49 ∧ TwoMirrors.PellGateOrbitSpec 49 28 19 161 30 132",
+      "statement_sha256": "1c92b957cfe7cf97c977a2e49143d0388542e7b46c5945a7275894a11f85e96c"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_4",
+      "statement": "TwoMirrors.pellG 3 = 288 ∧ TwoMirrors.PellGateOrbitSpec 288 128 204 390 210 342",
+      "statement_sha256": "167be62f8d05f262cc7eb91a5480ccca123421f7cc1f8e4c4a80d3642f73fa0b"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_5",
+      "statement": "TwoMirrors.pellG 4 = 1681 ∧ TwoMirrors.PellGateOrbitSpec 1681 92 1473 1905 1640 1722",
+      "statement_sha256": "891159265d4723249e7ba33fe8c93cae09b35d472e3df94038cacf3f17ba1102"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_6",
+      "statement": "TwoMirrors.pellG 5 = 9800 ∧ TwoMirrors.PellGateOrbitSpec 9800 472 8507 10812 8556 10100",
+      "statement_sha256": "5c393783f627e7dedc1b499fd6a2e28ae29b6ac6e395b9eeb6ddbe29e509034d"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_7",
+      "statement": "TwoMirrors.pellG 6 = 57121 ∧ TwoMirrors.PellGateOrbitSpec 57121 548 55809 59528 56406 57360",
+      "statement_sha256": "69145972950a487d3b8bf74212e90f8ff23b20d1d2cb1ef62d4291190510af62"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_8",
+      "statement": "TwoMirrors.pellG 7 = 332928 ∧ TwoMirrors.PellGateOrbitSpec 332928 1272 327200 347763 331200 335820",
+      "statement_sha256": "53c1002aa7acda56d3ce79bb3d3760a360f5f2ccff3476e97c15b30fa258a820"
+    },
+    {
+      "name": "TwoMirrors.gate_orbit_9",
+      "statement": "TwoMirrors.pellG 8 = 1940449 ∧ TwoMirrors.PellGateOrbitSpec 1940449 8588 1905161 1948134 1908542 1947420",
+      "statement_sha256": "a6d3ca8559092263d98bb56f30d37e77a752cd54642937cfc0c9204bb58b86bc"
+    },
+    {
+      "name": "TwoMirrors.gate_orbits_1_to_15",
+      "statement": "(TwoMirrors.pellG 0 = 1 ∧ TwoMirrors.PellGateOrbitSpec 1 4 0 6 0 6) ∧ (TwoMirrors.pellG 1 = 8 ∧ TwoMirrors.PellGateOrbitSpec 8 28 2 47 2 12) ∧ (TwoMirrors.pellG 2 = 49 ∧ TwoMirrors.PellGateOrbitSpec 49 28 19 161 30 132) ∧ (TwoMirrors.pellG 3 = 288 ∧ TwoMirrors.PellGateOrbitSpec 288 128 204 390 210 342) ∧ (TwoMirrors.pellG 4 = 1681 ∧ TwoMirrors.PellGateOrbitSpec 1681 92 1473 1905 1640 1722) ∧ (TwoMirrors.pellG 5 = 9800 ∧ TwoMirrors.PellGateOrbitSpec 9800 472 8507 10812 8556 10100) ∧ (TwoMirrors.pellG 6 = 57121 ∧ TwoMirrors.PellGateOrbitSpec 57121 548 55809 59528 56406 57360) ∧ (TwoMirrors.pellG 7 = 332928 ∧ TwoMirrors.PellGateOrbitSpec 332928 1272 327200 347763 331200 335820) ∧ (TwoMirrors.pellG 8 = 1940449 ∧ TwoMirrors.PellGateOrbitSpec 1940449 8588 1905161 1948134 1908542 1947420) ∧ (TwoMirrors.pellG 9 = 11309768 ∧ TwoMirrors.PellGateOrbitSpec 11309768 6788 11262869 11356760 11286240 11333322) ∧ (TwoMirrors.pellG 10 = 65918161 ∧ TwoMirrors.PellGateOrbitSpec 65918161 99556 65762890 66238781 65877572 66235182) ∧ (TwoMirrors.pellG 11 = 384199200 ∧ TwoMirrors.PellGateOrbitSpec 384199200 11048 383824187 384472463 383905242 384258006) ∧ (TwoMirrors.pellG 12 = 2239277041 ∧ TwoMirrors.PellGateOrbitSpec 2239277041 862132 2237008528 2241544865 2238188790 2239986912) ∧ (TwoMirrors.pellG 13 = 13051463048 ∧ TwoMirrors.PellGateOrbitSpec 13051463048 169552 13049278148 13054368031 13050891840 13053633756) ∧ (TwoMirrors.pellG 14 = 76069501249 ∧ TwoMirrors.PellGateOrbitSpec 76069501249 399692 76064224545 76078849198 76065915800 76073086782) ∧ ∀ n < 76069501249, TwoMirrors.IsPeriodic TwoMirrors.f n",
+      "statement_sha256": "b30ddb1cee456108252636af31c9488aefbfd004c378918660e680af2eb51b24"
+    },
+    {
+      "name": "TwoMirrors.infinite_orbit_has_unique_pronic",
+      "statement": "∀ {a : ℕ}, ¬TwoMirrors.IsPeriodic TwoMirrors.f a → ∃! p : ℕ, TwoMirrors.IsPronic p ∧ ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) a = p",
+      "statement_sha256": "354cd9d17a37d12ff457e43eeca1be7d9e36752e97f7765f4438bb0800149f16",
+      "statement_typed": "∀ {a : ℕ}, ¬TwoMirrors.IsPeriodic TwoMirrors.f a → ∃! p : ℕ, TwoMirrors.IsPronic p ∧ ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) a = p"
+    },
+    {
+      "name": "TwoMirrors.isPeriodic_pellG_24",
+      "statement": "TwoMirrors.pellG 24 = 3441313796169221281 ∧ TwoMirrors.IsPeriodic TwoMirrors.f 3441313796169221281",
+      "statement_sha256": "cbfed44930dc3d52ca59c681124b310cc15ddffb8ca4bb69f1e27cc60288a951"
+    },
+    {
+      "name": "TwoMirrors.leak_profile_100000_pellG",
+      "statement": "have L := [TwoMirrors.pellG 0, TwoMirrors.pellG 0 + 1, TwoMirrors.pellG 1, TwoMirrors.pellG 1 + 1, TwoMirrors.pellG 2, TwoMirrors.pellG 2 + 1, TwoMirrors.pellG 3, TwoMirrors.pellG 3 + 1, TwoMirrors.pellG 4, TwoMirrors.pellG 4 + 1, TwoMirrors.pellG 5, TwoMirrors.pellG 5 + 1, TwoMirrors.pellG 6, TwoMirrors.pellG 6 + 1];\nL.length = 14 ∧ L.Nodup ∧ (∀ (x : ℕ), 1 ≤ x → x ≤ 100000 → 1 ≤ TwoMirrors.leak x) ∧ (∀ (x : ℕ), 1 ≤ x → x ≤ 100000 → TwoMirrors.leak x ≤ 496) ∧ (1 ≤ 99954 ∧ 99954 ≤ 100000 ∧ TwoMirrors.leak 99954 = 496) ∧ ∀ (x : ℕ), 1 ≤ x → x ≤ 100000 → (TwoMirrors.leak x = 1 ↔ x ∈ L)",
+      "statement_sha256": "f536fd5a30299d1f532e5b57ed4e70aab66e527d45225a8556b9ea9cf5176712"
+    },
+    {
+      "name": "TwoMirrors.leak_profile_2000000_pellG",
+      "statement": "have L := [TwoMirrors.pellG 0, TwoMirrors.pellG 0 + 1, TwoMirrors.pellG 1, TwoMirrors.pellG 1 + 1, TwoMirrors.pellG 2, TwoMirrors.pellG 2 + 1, TwoMirrors.pellG 3, TwoMirrors.pellG 3 + 1, TwoMirrors.pellG 4, TwoMirrors.pellG 4 + 1, TwoMirrors.pellG 5, TwoMirrors.pellG 5 + 1, TwoMirrors.pellG 6, TwoMirrors.pellG 6 + 1, TwoMirrors.pellG 7, TwoMirrors.pellG 7 + 1, TwoMirrors.pellG 8, TwoMirrors.pellG 8 + 1];\nL.length = 18 ∧ L.Nodup ∧ (∀ (x : ℕ), 1 ≤ x → x ≤ 2000000 → 1 ≤ TwoMirrors.leak x) ∧ (∀ (x : ℕ), 1 ≤ x → x ≤ 2000000 → TwoMirrors.leak x ≤ 2258) ∧ (1 ≤ 1994266 ∧ 1994266 ≤ 2000000 ∧ TwoMirrors.leak 1994266 = 2258) ∧ ∀ (x : ℕ), 1 ≤ x → x ≤ 2000000 → (TwoMirrors.leak x = 1 ↔ x ∈ L)",
+      "statement_sha256": "31e18f5c2349430868fb50669bd0042b7b41eb3e6efeb5fcdeebabe5b75a07b7"
+    },
+    {
+      "name": "TwoMirrors.longest_cycle_100000",
+      "statement": "TwoMirrors.f^[4392] 65537 = 65537 ∧ (∀ (j : ℕ), 0 < j → j < 4392 → TwoMirrors.f^[j] 65537 ≠ 65537) ∧ (∀ (z : ℤ), 65537 ≤ (TwoMirrors.fEquiv ^ z) 65537 ∧ (TwoMirrors.fEquiv ^ z) 65537 ≤ 77256) ∧ ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) 65537 = 77256",
+      "statement_sha256": "50ae575fb6081ed11467c0752f5dd1584f1c0446671676aba8659294efc9eafd",
+      "statement_typed": "TwoMirrors.f^[4392] 65537 = 65537 ∧ (∀ (j : ℕ), 0 < j → j < 4392 → TwoMirrors.f^[j] 65537 ≠ 65537) ∧ (∀ (z : ℤ), 65537 ≤ (TwoMirrors.fEquiv ^ z : ℕ → ℕ) 65537 ∧ (TwoMirrors.fEquiv ^ z : ℕ → ℕ) 65537 ≤ 77256) ∧ ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) 65537 = 77256"
+    },
+    {
+      "name": "TwoMirrors.mirror4_involutive",
+      "statement": "Function.Involutive TwoMirrors.mirror4",
+      "statement_sha256": "b5075bbbf1100c94918dfc511b5ca584adcb816b88ffd4a9d85467d66b56dc5a"
+    },
+    {
+      "name": "TwoMirrors.mirrorA_conj_f",
+      "statement": "∀ (n : ℕ), TwoMirrors.mirrorA (TwoMirrors.f n) = TwoMirrors.fInv (TwoMirrors.mirrorA n)",
+      "statement_sha256": "69d1c71e231e217d385d828ac3a63f242724a7d3397ddfdcd26bbb366feb3303"
+    },
+    {
+      "name": "TwoMirrors.mirrorA_fixed_iff_pronic",
+      "statement": "∀ (n : ℕ), TwoMirrors.mirrorA n = n ↔ TwoMirrors.IsPronic n",
+      "statement_sha256": "363bfb674100d4b7cf5c12e7a706babbb845c4b44b5c4506e59737a527ce7a52"
+    },
+    {
+      "name": "TwoMirrors.mirrorA_involutive",
+      "statement": "Function.Involutive TwoMirrors.mirrorA",
+      "statement_sha256": "30e610f8f0187fd24f4e20014592c96341ff7a86c767bf463affa1d36b9ceb1e"
+    },
+    {
+      "name": "TwoMirrors.mirrorA_mirrorC_formula",
+      "statement": "∀ (n : ℕ),\n  have s := n.sqrt;\n  have d := n - s ^ 2;\n  (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) n = if s ≤ d then (s + 1) ^ 2 + (d + 2) else (s - 1) ^ 2 + d",
+      "statement_sha256": "0032fd82d98510333f1e9a0e663462957b0fa6257d54597aeea4837bb549a4ec"
+    },
+    {
+      "name": "TwoMirrors.mirrorA_zpow",
+      "statement": "∀ (z : ℤ) (n : ℕ), TwoMirrors.mirrorA ((TwoMirrors.fEquiv ^ z) n) = (TwoMirrors.fEquiv ^ (-z)) (TwoMirrors.mirrorA n)",
+      "statement_sha256": "af1d9a54683f8346d7e0995a33f9710d42ca71d411b7496c0c7c3b3d1d5629ce",
+      "statement_typed": "∀ (z : ℤ) (n : ℕ), TwoMirrors.mirrorA ((TwoMirrors.fEquiv ^ z : ℕ → ℕ) n) = (TwoMirrors.fEquiv ^ (-z) : ℕ → ℕ) (TwoMirrors.mirrorA n)"
+    },
+    {
+      "name": "TwoMirrors.mirrorB_involutive",
+      "statement": "Function.Involutive TwoMirrors.mirrorB",
+      "statement_sha256": "c34b10195587685f4f8173d0fdbb996360a9a42b07a168686041e9948cf6c868"
+    },
+    {
+      "name": "TwoMirrors.mirrorC_involutive",
+      "statement": "Function.Involutive TwoMirrors.mirrorC",
+      "statement_sha256": "cdfcaac0dd70d2f40426ed294682bf3f2cbd8a9b8c4554b43f03e6e949023429"
+    },
+    {
+      "name": "TwoMirrors.mirrorD_involutive",
+      "statement": "Function.Involutive TwoMirrors.mirrorD",
+      "statement_sha256": "81773e6255dedc5ff2034905e7d7eecc5c56b53b3fac394393a4a798a452cfd4"
+    },
+    {
+      "name": "TwoMirrors.mirrorD_no_fixed",
+      "statement": "∀ (n : ℕ), TwoMirrors.mirrorD n ≠ n",
+      "statement_sha256": "5e8cf6d2840862169b966778b31486c0fef7bebf5a73239a78470c814d717c94"
+    },
+    {
+      "name": "TwoMirrors.neighbour_AC_orbit_10",
+      "statement": "(TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 10 = 5 ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 5 = 2 ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 2 = 7 ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 7 = 14 ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 14 = 23",
+      "statement_sha256": "9fc91cc948edaccf6b828f020bab9f8f76371f63226772297086850b77158d7e"
+    },
+    {
+      "name": "TwoMirrors.no_exact_walls",
+      "statement": "∀ (s m : ℕ), 0 < m → s ^ 2 ≠ 2 * m ^ 2",
+      "statement_sha256": "5d96ae66c166cb5775650d859f93bae1d94a93e1dd4f365ecf74e20805694d1e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TwoMirrors.orbit_separated_by_pell_gate",
+      "statement": "∀ {s m : ℕ},\n  1 ≤ s →\n    1 ≤ m →\n      ↑s ^ 2 - 2 * ↑m ^ 2 = 1 ∨ ↑s ^ 2 - 2 * ↑m ^ 2 = -1 →\n        ∀ {n : ℕ},\n          (∀ (z : ℤ), (TwoMirrors.fEquiv ^ z) (min (s ^ 2) (2 * m ^ 2)) ≠ n) →\n            have g := min (s ^ 2) (2 * m ^ 2);\n            (n < g → ∀ (z : ℤ), (TwoMirrors.fEquiv ^ z) n < g) ∧ (g ≤ n → ∀ (z : ℤ), g ≤ (TwoMirrors.fEquiv ^ z) n)",
+      "statement_sha256": "0366d04745b937d1f79995842229209689d00b6271b6a46209f399d40456d7b8",
+      "statement_typed": "∀ {s m : ℕ},\n  1 ≤ s →\n    1 ≤ m →\n      (↑s : ℤ) ^ 2 - 2 * (↑m : ℤ) ^ 2 = 1 ∨ (↑s : ℤ) ^ 2 - 2 * (↑m : ℤ) ^ 2 = -1 →\n        ∀ {n : ℕ},\n          (∀ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) (min (s ^ 2) (2 * m ^ 2)) ≠ n) →\n            have g := min (s ^ 2) (2 * m ^ 2);\n            (n < g → ∀ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) n < g) ∧ (g ≤ n → ∀ (z : ℤ), g ≤ (TwoMirrors.fEquiv ^ z : ℕ → ℕ) n)"
+    },
+    {
+      "name": "TwoMirrors.pellG_four_cycle",
+      "statement": "∀ (k : ℕ),\n  have g := TwoMirrors.pellG k;\n  TwoMirrors.altStep 3 ((g - 1) * g) = (g + 1) * (g + 2) ∧ TwoMirrors.f^[4] ((g - 1) * g) = (g - 1) * g",
+      "statement_sha256": "5ff9e3dd7b08b6df754d1f92a2ce4e86ae024b1da9aff856faad7946b7ee78b3"
+    },
+    {
+      "name": "TwoMirrors.pellG_four_cycle_full",
+      "statement": "∀ (k : ℕ),\n  have g := TwoMirrors.pellG k;\n  have p₀ := (g - 1) * g;\n  have p₁ := (g + 1) * (g + 2);\n  TwoMirrors.IsPronic p₀ ∧ TwoMirrors.IsPronic p₁ ∧ TwoMirrors.altStep 3 p₀ = p₁ ∧ TwoMirrors.f^[2] p₀ = p₁ ∧ TwoMirrors.f^[4] p₀ = p₀ ∧ p₀ < TwoMirrors.mirrorD p₀ ∧ TwoMirrors.mirrorD p₀ < TwoMirrors.f p₀ ∧ TwoMirrors.f p₀ < p₁",
+      "statement_sha256": "6e62d72b444f361870999b1f2b134caed3cb90367bdcb437ec2030237a4b874e"
+    },
+    {
+      "name": "TwoMirrors.pellG_strictMono",
+      "statement": "StrictMono TwoMirrors.pellG",
+      "statement_sha256": "ad150f1f9dcdd8de75828d0abc5d7b5a45312975aca655b48fff971f43847848"
+    },
+    {
+      "name": "TwoMirrors.pellG_values",
+      "statement": "TwoMirrors.pellG 0 = 1 ∧ TwoMirrors.pellG 1 = 8 ∧ TwoMirrors.pellG 2 = 49 ∧ TwoMirrors.pellG 3 = 288 ∧ TwoMirrors.pellG 4 = 1681",
+      "statement_sha256": "7aa083cff1c403e20ea22d4856537490124bb9b71bf6ccf6ee47594b77446a68"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TwoMirrors.pell_eq",
+      "statement": "∀ (k : ℕ), ↑(TwoMirrors.pellS k) ^ 2 - 2 * ↑(TwoMirrors.pellM k) ^ 2 = (-1) ^ (k + 1)",
+      "statement_sha256": "258ebbdd7244295509b7ac8505da272cc139a11c784f5673ba7f69e8b8d65066",
+      "statement_typed": "∀ (k : ℕ), (↑(TwoMirrors.pellS k) : ℤ) ^ 2 - 2 * (↑(TwoMirrors.pellM k) : ℤ) ^ 2 = (-1) ^ (k + 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TwoMirrors.pell_eq_pm_one",
+      "statement": "∀ (k : ℕ), ↑(TwoMirrors.pellS k) ^ 2 - 2 * ↑(TwoMirrors.pellM k) ^ 2 = 1 ∨ ↑(TwoMirrors.pellS k) ^ 2 - 2 * ↑(TwoMirrors.pellM k) ^ 2 = -1",
+      "statement_sha256": "b264e6979927ee68d8166b5552464973bee32f95888761ec914d5a15fa410227",
+      "statement_typed": "∀ (k : ℕ), (↑(TwoMirrors.pellS k) : ℤ) ^ 2 - 2 * (↑(TwoMirrors.pellM k) : ℤ) ^ 2 = 1 ∨ (↑(TwoMirrors.pellS k) : ℤ) ^ 2 - 2 * (↑(TwoMirrors.pellM k) : ℤ) ^ 2 = -1"
+    },
+    {
+      "name": "TwoMirrors.pell_four_cycle_g8",
+      "statement": "TwoMirrors.f 56 = 79 ∧ TwoMirrors.f 79 = 90 ∧ TwoMirrors.f 90 = 65 ∧ TwoMirrors.f 65 = 56 ∧ TwoMirrors.f^[4] 56 = 56",
+      "statement_sha256": "cde5badf5f5f9f51fa8ca610c0ff96bd4d15388c9b3d3ab2f47047e1ced36f17"
+    },
+    {
+      "name": "TwoMirrors.pell_four_cycles_first_6",
+      "statement": "∀ k < 6,\n  have g := TwoMirrors.pellG k;\n  TwoMirrors.altStep 3 ((g - 1) * g) = (g + 1) * (g + 2) ∧ TwoMirrors.f^[4] ((g - 1) * g) = (g - 1) * g",
+      "statement_sha256": "05513ce00497d575c9be86744b6e3902b0efcc065fc295afcc75ad3e0c9f9b32"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TwoMirrors.pell_gate_lemma",
+      "statement": "∀ {s m : ℕ},\n  1 ≤ s →\n    1 ≤ m →\n      ↑s ^ 2 - 2 * ↑m ^ 2 = 1 ∨ ↑s ^ 2 - 2 * ↑m ^ 2 = -1 →\n        have g := min (s ^ 2) (2 * m ^ 2);\n        (∃! x : ℕ, x < g ∧ g ≤ TwoMirrors.f x) ∧ (∃! y : ℕ, g ≤ y ∧ TwoMirrors.f y < g) ∧ (∀ x < g, g ≤ TwoMirrors.f x → ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) x = g) ∧ ∀ (y : ℕ), g ≤ y → TwoMirrors.f y < g → ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) y = g",
+      "statement_sha256": "df1430ece250ccc141b9d09ecf61f2f2011a3b9fb1ec1932e1dd34dff5f9ba1d",
+      "statement_typed": "∀ {s m : ℕ},\n  1 ≤ s →\n    1 ≤ m →\n      (↑s : ℤ) ^ 2 - 2 * (↑m : ℤ) ^ 2 = 1 ∨ (↑s : ℤ) ^ 2 - 2 * (↑m : ℤ) ^ 2 = -1 →\n        have g := min (s ^ 2) (2 * m ^ 2);\n        (∃! x : ℕ, x < g ∧ g ≤ TwoMirrors.f x) ∧ (∃! y : ℕ, g ≤ y ∧ TwoMirrors.f y < g) ∧ (∀ x < g, g ≤ TwoMirrors.f x → ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) x = g) ∧ ∀ (y : ℕ), g ≤ y → TwoMirrors.f y < g → ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) y = g"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TwoMirrors.pell_level_four_cycle",
+      "statement": "∀ {s m : ℕ},\n  1 ≤ s →\n    1 ≤ m →\n      ↑s ^ 2 - 2 * ↑m ^ 2 = 1 ∨ ↑s ^ 2 - 2 * ↑m ^ 2 = -1 →\n        have g := min (s ^ 2) (2 * m ^ 2);\n        have p₀ := (g - 1) * g;\n        have p₁ := (g + 1) * (g + 2);\n        TwoMirrors.IsPronic p₀ ∧ TwoMirrors.IsPronic p₁ ∧ TwoMirrors.altStep 3 p₀ = p₁ ∧ TwoMirrors.f^[2] p₀ = p₁ ∧ TwoMirrors.f^[4] p₀ = p₀ ∧ p₀ < TwoMirrors.mirrorD p₀ ∧ TwoMirrors.mirrorD p₀ < TwoMirrors.f p₀ ∧ TwoMirrors.f p₀ < p₁",
+      "statement_sha256": "9ef86fced2ae0dec40cb63de27b9e10f0e906400ad3700e51cccb909c1fde3ae",
+      "statement_typed": "∀ {s m : ℕ},\n  1 ≤ s →\n    1 ≤ m →\n      (↑s : ℤ) ^ 2 - 2 * (↑m : ℤ) ^ 2 = 1 ∨ (↑s : ℤ) ^ 2 - 2 * (↑m : ℤ) ^ 2 = -1 →\n        have g := min (s ^ 2) (2 * m ^ 2);\n        have p₀ := (g - 1) * g;\n        have p₁ := (g + 1) * (g + 2);\n        TwoMirrors.IsPronic p₀ ∧ TwoMirrors.IsPronic p₁ ∧ TwoMirrors.altStep 3 p₀ = p₁ ∧ TwoMirrors.f^[2] p₀ = p₁ ∧ TwoMirrors.f^[4] p₀ = p₀ ∧ p₀ < TwoMirrors.mirrorD p₀ ∧ TwoMirrors.mirrorD p₀ < TwoMirrors.f p₀ ∧ TwoMirrors.f p₀ < p₁"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TwoMirrors.pell_product_identity",
+      "statement": "∀ {s m : ℕ},\n  ↑s ^ 2 - 2 * ↑m ^ 2 = 1 ∨ ↑s ^ 2 - 2 * ↑m ^ 2 = -1 →\n    have g := min (s ^ 2) (2 * m ^ 2);\n    2 * (s * m) ^ 2 = g * (g + 1)",
+      "statement_sha256": "f6b15299ec2531bb939872e06031900a8d321109bfa961c3ff9c534dc7779f6f",
+      "statement_typed": "∀ {s m : ℕ},\n  (↑s : ℤ) ^ 2 - 2 * (↑m : ℤ) ^ 2 = 1 ∨ (↑s : ℤ) ^ 2 - 2 * (↑m : ℤ) ^ 2 = -1 →\n    have g := min (s ^ 2) (2 * m ^ 2);\n    2 * (s * m) ^ 2 = g * (g + 1)"
+    },
+    {
+      "name": "TwoMirrors.periodic_of_bdd_orbit",
+      "statement": "∀ {e : Equiv.Perm ℕ} {n B : ℕ}, (∀ (k : ℕ), (e ^ k) n < B) → TwoMirrors.IsPeriodic (⇑e) n",
+      "statement_sha256": "cb9884c045ef7a628c8a25770b1b17c662fe18ae37bc6425bcdb682eef95cffc",
+      "statement_typed": "∀ {e : Equiv.Perm ℕ} {n B : ℕ}, (∀ (k : ℕ), (e ^ k : ℕ → ℕ) n < B) → TwoMirrors.IsPeriodic (⇑e : ℕ → ℕ) n"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TwoMirrors.pronicPhi_iterate",
+      "statement": "∀ (n L : ℕ), TwoMirrors.pronicPhi ((TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC)^[L] n) = TwoMirrors.pronicPhi n + ↑L",
+      "statement_sha256": "ecf0f3b6bf03e8a2441818684852df5036212f77de8d9eca405caab766a5c28a",
+      "statement_typed": "∀ (n L : ℕ), TwoMirrors.pronicPhi ((TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC)^[L] n) = TwoMirrors.pronicPhi n + (↑L : ℤ)"
+    },
+    {
+      "name": "TwoMirrors.pronicPhi_step",
+      "statement": "∀ (n : ℕ), TwoMirrors.pronicPhi ((TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) n) = TwoMirrors.pronicPhi n + 1",
+      "statement_sha256": "399b7da2c61581bbf577cf4089a981084af2a4b003c0aad488976d4fc01d4191"
+    },
+    {
+      "name": "TwoMirrors.pronic_no_periodic",
+      "statement": "∀ (n : ℕ), ¬TwoMirrors.IsPeriodic (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) n",
+      "statement_sha256": "4b100e14bcf2a1b3c63a5aa88200660926ad0bbf5b0874e894606d84931e00a3"
+    },
+    {
+      "name": "TwoMirrors.pronic_pairs_iff_periodic",
+      "statement": "∀ {p : ℕ}, TwoMirrors.IsPronic p → (TwoMirrors.PronicPairs p ↔ TwoMirrors.IsPeriodic TwoMirrors.f p)",
+      "statement_sha256": "3f0fed44986a6a9fd34acd59c2e12de6ee2e173d715c203a4008159ffd799651"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TwoMirrors.prop_compute_checks_complete",
+      "statement": "((TwoMirrors.pellG 0 = 1 ∧ TwoMirrors.PellGateOrbitSpec 1 4 0 6 0 6) ∧ (TwoMirrors.pellG 1 = 8 ∧ TwoMirrors.PellGateOrbitSpec 8 28 2 47 2 12) ∧ (TwoMirrors.pellG 2 = 49 ∧ TwoMirrors.PellGateOrbitSpec 49 28 19 161 30 132) ∧ (TwoMirrors.pellG 3 = 288 ∧ TwoMirrors.PellGateOrbitSpec 288 128 204 390 210 342) ∧ (TwoMirrors.pellG 4 = 1681 ∧ TwoMirrors.PellGateOrbitSpec 1681 92 1473 1905 1640 1722) ∧ (TwoMirrors.pellG 5 = 9800 ∧ TwoMirrors.PellGateOrbitSpec 9800 472 8507 10812 8556 10100) ∧ (TwoMirrors.pellG 6 = 57121 ∧ TwoMirrors.PellGateOrbitSpec 57121 548 55809 59528 56406 57360) ∧ (TwoMirrors.pellG 7 = 332928 ∧ TwoMirrors.PellGateOrbitSpec 332928 1272 327200 347763 331200 335820) ∧ (TwoMirrors.pellG 8 = 1940449 ∧ TwoMirrors.PellGateOrbitSpec 1940449 8588 1905161 1948134 1908542 1947420) ∧ (TwoMirrors.pellG 9 = 11309768 ∧ TwoMirrors.PellGateOrbitSpec 11309768 6788 11262869 11356760 11286240 11333322) ∧ (TwoMirrors.pellG 10 = 65918161 ∧ TwoMirrors.PellGateOrbitSpec 65918161 99556 65762890 66238781 65877572 66235182) ∧ (TwoMirrors.pellG 11 = 384199200 ∧ TwoMirrors.PellGateOrbitSpec 384199200 11048 383824187 384472463 383905242 384258006) ∧ (TwoMirrors.pellG 12 = 2239277041 ∧ TwoMirrors.PellGateOrbitSpec 2239277041 862132 2237008528 2241544865 2238188790 2239986912) ∧ (TwoMirrors.pellG 13 = 13051463048 ∧ TwoMirrors.PellGateOrbitSpec 13051463048 169552 13049278148 13054368031 13050891840 13053633756) ∧ (TwoMirrors.pellG 14 = 76069501249 ∧ TwoMirrors.PellGateOrbitSpec 76069501249 399692 76064224545 76078849198 76065915800 76073086782) ∧ ∀ n < 76069501249, TwoMirrors.IsPeriodic TwoMirrors.f n) ∧\n  ((∃ (S : Finset ℕ), S.card = 450 ∧ (∀ m ∈ S, TwoMirrors.IsCycleMax TwoMirrors.mirrorA_involutive TwoMirrors.mirrorD_involutive m) ∧ (∀ m₁ ∈ S, ∀ m₂ ∈ S, (∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) m₁ = m₂) → m₁ = m₂) ∧ (∀ m ∈ S, ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) m ≤ 100000) ∧ (∀ v ≤ 100000, ∃! m : ℕ, m ∈ S ∧ ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) m = v) ∧ (∀ m ∈ S, ∃ (L : ℕ), 0 < L ∧ 4 ∣ L ∧ L ≤ 4392 ∧ TwoMirrors.f^[L] m = m) ∧ ∀ m ∈ S, (∀ (z : ℤ), 0 < (TwoMirrors.fEquiv ^ z) m) → m = 47 ∨ ∀ (z : ℤ), 2 * m < 47 * (TwoMirrors.fEquiv ^ z) m) ∧ (TwoMirrors.f^[4392] 65537 = 65537 ∧ (∀ (j : ℕ), 0 < j → j < 4392 → TwoMirrors.f^[j] 65537 ≠ 65537) ∧ (∀ (z : ℤ), 65537 ≤ (TwoMirrors.fEquiv ^ z) 65537 ∧ (TwoMirrors.fEquiv ^ z) 65537 ≤ 77256) ∧ ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) 65537 = 77256) ∧ TwoMirrors.f^[28] 2 = 2 ∧ (∀ (j : ℕ), 0 < j → j < 28 → TwoMirrors.f^[j] 2 ≠ 2) ∧ (∀ (z : ℤ), 2 ≤ (TwoMirrors.fEquiv ^ z) 2 ∧ (TwoMirrors.fEquiv ^ z) 2 ≤ 47) ∧ (∃ (z : ℤ), (TwoMirrors.fEquiv ^ z) 2 = 47) ∧ TwoMirrors.f^[14] 2 = 12 ∧ TwoMirrors.IsPronic 2 ∧ TwoMirrors.IsPronic 12) ∧\n    (have L := [TwoMirrors.pellG 0, TwoMirrors.pellG 0 + 1, TwoMirrors.pellG 1, TwoMirrors.pellG 1 + 1, TwoMirrors.pellG 2, TwoMirrors.pellG 2 + 1, TwoMirrors.pellG 3, TwoMirrors.pellG 3 + 1, TwoMirrors.pellG 4, TwoMirrors.pellG 4 + 1, TwoMirrors.pellG 5, TwoMirrors.pellG 5 + 1, TwoMirrors.pellG 6, TwoMirrors.pellG 6 + 1];\n      L.length = 14 ∧ L.Nodup ∧ (∀ (x : ℕ), 1 ≤ x → x ≤ 100000 → 1 ≤ TwoMirrors.leak x) ∧ (∀ (x : ℕ), 1 ≤ x → x ≤ 100000 → TwoMirrors.leak x ≤ 496) ∧ (1 ≤ 99954 ∧ 99954 ≤ 100000 ∧ TwoMirrors.leak 99954 = 496) ∧ ∀ (x : ℕ), 1 ≤ x → x ≤ 100000 → (TwoMirrors.leak x = 1 ↔ x ∈ L)) ∧\n      (Function.Involutive TwoMirrors.mirrorA ∧ Function.Involutive TwoMirrors.mirrorD ∧ (∀ (n : ℕ), TwoMirrors.mirrorA n = n ↔ TwoMirrors.IsPronic n) ∧ (∀ (n : ℕ), TwoMirrors.mirrorD n ≠ n) ∧ ∀ (n : ℕ), (↑(TwoMirrors.f n) - ↑n) % 4 = 3) ∧\n        (∃ (S : Finset ℕ), S.card = 727 ∧ (∀ m ∈ S, TwoMirrors.IsCycleMax TwoMirrors.mirrorA_involutive TwoMirrors.mirrorB_involutive m) ∧ (∀ m₁ ∈ S, ∀ m₂ ∈ S, (∃ (z : ℤ), (TwoMirrors.fTriEquiv ^ z) m₁ = m₂) → m₁ = m₂) ∧ (∀ m ∈ S, ∃ (z : ℤ), (TwoMirrors.fTriEquiv ^ z) m ≤ 100000) ∧ ∀ v ≤ 100000, ∃! m : ℕ, m ∈ S ∧ ∃ (z : ℤ), (TwoMirrors.fTriEquiv ^ z) m = v) ∧\n          (∀ (n : ℕ), TwoMirrors.pronicPhi ((TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) n) = TwoMirrors.pronicPhi n + 1) ∧\n            (∀ (n : ℕ),\n                have m := (n / 4).sqrt;\n                4 * m ^ 2 ≤ (TwoMirrors.mirrorA ∘ TwoMirrors.mirror4) n ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirror4) n < 4 * (m + 1) ^ 2) ∧\n              List.map TwoMirrors.f (List.range 25) = [3, 0, 5, 6, 7, 8, 1, 2, 23, 24, 9, 10, 11, 12, 13, 14, 15, 4, 29, 30, 31, 32, 33, 34, 35] ∧\n                (TwoMirrors.f 0 = 3 ∧ TwoMirrors.f 3 = 6 ∧ TwoMirrors.f 6 = 1 ∧ TwoMirrors.f 1 = 0 ∧ TwoMirrors.f^[4] 0 = 0) ∧\n                  ((TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 10 = 5 ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 5 = 2 ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 2 = 7 ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 7 = 14 ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 14 = 23) ∧\n                    (List.map (fun (k : ℕ) => (TwoMirrors.pellS k * TwoMirrors.pellM k) ^ 2) (List.range 5) = [1, 36, 1225, 41616, 1413721] ∧ ∀ k < 5, (TwoMirrors.pellS k * TwoMirrors.pellM k) ^ 2 = TwoMirrors.tri (TwoMirrors.pellG k)) ∧\n                      ∀ k < 6,\n                        have g := TwoMirrors.pellG k;\n                        TwoMirrors.altStep 3 ((g - 1) * g) = (g + 1) * (g + 2) ∧ TwoMirrors.f^[4] ((g - 1) * g) = (g - 1) * g",
+      "statement_sha256": "195c02170418d0be01efc19cfae1b140eeeee271129234fcd254b27baf0a6144",
+      "statement_typed": "((TwoMirrors.pellG 0 = 1 ∧ TwoMirrors.PellGateOrbitSpec 1 4 0 6 0 6) ∧ (TwoMirrors.pellG 1 = 8 ∧ TwoMirrors.PellGateOrbitSpec 8 28 2 47 2 12) ∧ (TwoMirrors.pellG 2 = 49 ∧ TwoMirrors.PellGateOrbitSpec 49 28 19 161 30 132) ∧ (TwoMirrors.pellG 3 = 288 ∧ TwoMirrors.PellGateOrbitSpec 288 128 204 390 210 342) ∧ (TwoMirrors.pellG 4 = 1681 ∧ TwoMirrors.PellGateOrbitSpec 1681 92 1473 1905 1640 1722) ∧ (TwoMirrors.pellG 5 = 9800 ∧ TwoMirrors.PellGateOrbitSpec 9800 472 8507 10812 8556 10100) ∧ (TwoMirrors.pellG 6 = 57121 ∧ TwoMirrors.PellGateOrbitSpec 57121 548 55809 59528 56406 57360) ∧ (TwoMirrors.pellG 7 = 332928 ∧ TwoMirrors.PellGateOrbitSpec 332928 1272 327200 347763 331200 335820) ∧ (TwoMirrors.pellG 8 = 1940449 ∧ TwoMirrors.PellGateOrbitSpec 1940449 8588 1905161 1948134 1908542 1947420) ∧ (TwoMirrors.pellG 9 = 11309768 ∧ TwoMirrors.PellGateOrbitSpec 11309768 6788 11262869 11356760 11286240 11333322) ∧ (TwoMirrors.pellG 10 = 65918161 ∧ TwoMirrors.PellGateOrbitSpec 65918161 99556 65762890 66238781 65877572 66235182) ∧ (TwoMirrors.pellG 11 = 384199200 ∧ TwoMirrors.PellGateOrbitSpec 384199200 11048 383824187 384472463 383905242 384258006) ∧ (TwoMirrors.pellG 12 = 2239277041 ∧ TwoMirrors.PellGateOrbitSpec 2239277041 862132 2237008528 2241544865 2238188790 2239986912) ∧ (TwoMirrors.pellG 13 = 13051463048 ∧ TwoMirrors.PellGateOrbitSpec 13051463048 169552 13049278148 13054368031 13050891840 13053633756) ∧ (TwoMirrors.pellG 14 = 76069501249 ∧ TwoMirrors.PellGateOrbitSpec 76069501249 399692 76064224545 76078849198 76065915800 76073086782) ∧ ∀ n < 76069501249, TwoMirrors.IsPeriodic TwoMirrors.f n) ∧\n  ((∃ (S : Finset ℕ), S.card = 450 ∧ (∀ m ∈ S, TwoMirrors.IsCycleMax TwoMirrors.mirrorA_involutive TwoMirrors.mirrorD_involutive m) ∧ (∀ m₁ ∈ S, ∀ m₂ ∈ S, (∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) m₁ = m₂) → m₁ = m₂) ∧ (∀ m ∈ S, ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) m ≤ 100000) ∧ (∀ v ≤ 100000, ∃! m : ℕ, m ∈ S ∧ ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) m = v) ∧ (∀ m ∈ S, ∃ (L : ℕ), 0 < L ∧ 4 ∣ L ∧ L ≤ 4392 ∧ TwoMirrors.f^[L] m = m) ∧ ∀ m ∈ S, (∀ (z : ℤ), 0 < (TwoMirrors.fEquiv ^ z : ℕ → ℕ) m) → m = 47 ∨ ∀ (z : ℤ), 2 * m < 47 * (TwoMirrors.fEquiv ^ z : ℕ → ℕ) m) ∧ (TwoMirrors.f^[4392] 65537 = 65537 ∧ (∀ (j : ℕ), 0 < j → j < 4392 → TwoMirrors.f^[j] 65537 ≠ 65537) ∧ (∀ (z : ℤ), 65537 ≤ (TwoMirrors.fEquiv ^ z : ℕ → ℕ) 65537 ∧ (TwoMirrors.fEquiv ^ z : ℕ → ℕ) 65537 ≤ 77256) ∧ ∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) 65537 = 77256) ∧ TwoMirrors.f^[28] 2 = 2 ∧ (∀ (j : ℕ), 0 < j → j < 28 → TwoMirrors.f^[j] 2 ≠ 2) ∧ (∀ (z : ℤ), 2 ≤ (TwoMirrors.fEquiv ^ z : ℕ → ℕ) 2 ∧ (TwoMirrors.fEquiv ^ z : ℕ → ℕ) 2 ≤ 47) ∧ (∃ (z : ℤ), (TwoMirrors.fEquiv ^ z : ℕ → ℕ) 2 = 47) ∧ TwoMirrors.f^[14] 2 = 12 ∧ TwoMirrors.IsPronic 2 ∧ TwoMirrors.IsPronic 12) ∧\n    (have L := [TwoMirrors.pellG 0, TwoMirrors.pellG 0 + 1, TwoMirrors.pellG 1, TwoMirrors.pellG 1 + 1, TwoMirrors.pellG 2, TwoMirrors.pellG 2 + 1, TwoMirrors.pellG 3, TwoMirrors.pellG 3 + 1, TwoMirrors.pellG 4, TwoMirrors.pellG 4 + 1, TwoMirrors.pellG 5, TwoMirrors.pellG 5 + 1, TwoMirrors.pellG 6, TwoMirrors.pellG 6 + 1];\n      L.length = 14 ∧ L.Nodup ∧ (∀ (x : ℕ), 1 ≤ x → x ≤ 100000 → 1 ≤ TwoMirrors.leak x) ∧ (∀ (x : ℕ), 1 ≤ x → x ≤ 100000 → TwoMirrors.leak x ≤ 496) ∧ (1 ≤ 99954 ∧ 99954 ≤ 100000 ∧ TwoMirrors.leak 99954 = 496) ∧ ∀ (x : ℕ), 1 ≤ x → x ≤ 100000 → (TwoMirrors.leak x = 1 ↔ x ∈ L)) ∧\n      (Function.Involutive TwoMirrors.mirrorA ∧ Function.Involutive TwoMirrors.mirrorD ∧ (∀ (n : ℕ), TwoMirrors.mirrorA n = n ↔ TwoMirrors.IsPronic n) ∧ (∀ (n : ℕ), TwoMirrors.mirrorD n ≠ n) ∧ ∀ (n : ℕ), ((↑(TwoMirrors.f n) : ℤ) - (↑n : ℤ)) % 4 = 3) ∧\n        (∃ (S : Finset ℕ), S.card = 727 ∧ (∀ m ∈ S, TwoMirrors.IsCycleMax TwoMirrors.mirrorA_involutive TwoMirrors.mirrorB_involutive m) ∧ (∀ m₁ ∈ S, ∀ m₂ ∈ S, (∃ (z : ℤ), (TwoMirrors.fTriEquiv ^ z : ℕ → ℕ) m₁ = m₂) → m₁ = m₂) ∧ (∀ m ∈ S, ∃ (z : ℤ), (TwoMirrors.fTriEquiv ^ z : ℕ → ℕ) m ≤ 100000) ∧ ∀ v ≤ 100000, ∃! m : ℕ, m ∈ S ∧ ∃ (z : ℤ), (TwoMirrors.fTriEquiv ^ z : ℕ → ℕ) m = v) ∧\n          (∀ (n : ℕ), TwoMirrors.pronicPhi ((TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) n) = TwoMirrors.pronicPhi n + 1) ∧\n            (∀ (n : ℕ),\n                have m := (n / 4).sqrt;\n                4 * m ^ 2 ≤ (TwoMirrors.mirrorA ∘ TwoMirrors.mirror4) n ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirror4) n < 4 * (m + 1) ^ 2) ∧\n              List.map TwoMirrors.f (List.range 25) = [3, 0, 5, 6, 7, 8, 1, 2, 23, 24, 9, 10, 11, 12, 13, 14, 15, 4, 29, 30, 31, 32, 33, 34, 35] ∧\n                (TwoMirrors.f 0 = 3 ∧ TwoMirrors.f 3 = 6 ∧ TwoMirrors.f 6 = 1 ∧ TwoMirrors.f 1 = 0 ∧ TwoMirrors.f^[4] 0 = 0) ∧\n                  ((TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 10 = 5 ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 5 = 2 ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 2 = 7 ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 7 = 14 ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorC) 14 = 23) ∧\n                    (List.map (fun (k : ℕ) => (TwoMirrors.pellS k * TwoMirrors.pellM k) ^ 2) (List.range 5) = [1, 36, 1225, 41616, 1413721] ∧ ∀ k < 5, (TwoMirrors.pellS k * TwoMirrors.pellM k) ^ 2 = TwoMirrors.tri (TwoMirrors.pellG k)) ∧\n                      ∀ k < 6,\n                        have g := TwoMirrors.pellG k;\n                        TwoMirrors.altStep 3 ((g - 1) * g) = (g + 1) * (g + 2) ∧ TwoMirrors.f^[4] ((g - 1) * g) = (g - 1) * g"
+    },
+    {
+      "name": "TwoMirrors.quadSquare_all_periodic",
+      "statement": "∀ (n : ℕ), TwoMirrors.IsPeriodic (TwoMirrors.mirrorA ∘ TwoMirrors.mirror4) n",
+      "statement_sha256": "99874333b117345c3544aa6007841a13ad138df3501e7e9ed0053b20764e97f9"
+    },
+    {
+      "name": "TwoMirrors.quadSquare_block_confined",
+      "statement": "∀ (n : ℕ),\n  have m := (n / 4).sqrt;\n  4 * m ^ 2 ≤ (TwoMirrors.mirrorA ∘ TwoMirrors.mirror4) n ∧ (TwoMirrors.mirrorA ∘ TwoMirrors.mirror4) n < 4 * (m + 1) ^ 2",
+      "statement_sha256": "8d8b3d071a114dfa266fa42f9287752c5e03b3ee3d3993da23ef49b3b507b267"
+    },
+    {
+      "name": "TwoMirrors.sqTri_eq",
+      "statement": "∀ (k : ℕ), (TwoMirrors.pellS k * TwoMirrors.pellM k) ^ 2 = TwoMirrors.tri (TwoMirrors.pellG k)",
+      "statement_sha256": "eb115303da9d58f7d5a8837a71d675ca3eccea39c3fb1d53fa460669c0ee6c14"
+    },
+    {
+      "name": "TwoMirrors.sqTri_walls_first_5",
+      "statement": "List.map (fun (k : ℕ) => (TwoMirrors.pellS k * TwoMirrors.pellM k) ^ 2) (List.range 5) = [1, 36, 1225, 41616, 1413721] ∧ ∀ k < 5, (TwoMirrors.pellS k * TwoMirrors.pellM k) ^ 2 = TwoMirrors.tri (TwoMirrors.pellG k)",
+      "statement_sha256": "21ff7d14c8c90b17dc66b643673197a10a5888735e90f8c38aa9d0d30e2189a0"
+    },
+    {
+      "name": "TwoMirrors.triangular_all_periodic",
+      "statement": "∀ (n : ℕ), TwoMirrors.IsPeriodic (TwoMirrors.mirrorA ∘ TwoMirrors.mirrorB) n",
+      "statement_sha256": "f96870e0cdcc27a6d4fa3632fb3ca2a15138212091f9060798e3a463059b8f95"
+    },
+    {
+      "name": "TwoMirrors.two_mirrors_max_lean_extensions",
+      "statement": "(TwoMirrors.pellG 24 = 3441313796169221281 ∧ ∀ n < 3441313796169221281, TwoMirrors.IsPeriodic TwoMirrors.f n) ∧\n  have L := [TwoMirrors.pellG 0, TwoMirrors.pellG 0 + 1, TwoMirrors.pellG 1, TwoMirrors.pellG 1 + 1, TwoMirrors.pellG 2, TwoMirrors.pellG 2 + 1, TwoMirrors.pellG 3, TwoMirrors.pellG 3 + 1, TwoMirrors.pellG 4, TwoMirrors.pellG 4 + 1, TwoMirrors.pellG 5, TwoMirrors.pellG 5 + 1, TwoMirrors.pellG 6, TwoMirrors.pellG 6 + 1, TwoMirrors.pellG 7, TwoMirrors.pellG 7 + 1, TwoMirrors.pellG 8, TwoMirrors.pellG 8 + 1];\n  L.length = 18 ∧ L.Nodup ∧ (∀ (x : ℕ), 1 ≤ x → x ≤ 2000000 → 1 ≤ TwoMirrors.leak x) ∧ (∀ (x : ℕ), 1 ≤ x → x ≤ 2000000 → TwoMirrors.leak x ≤ 2258) ∧ (1 ≤ 1994266 ∧ 1994266 ≤ 2000000 ∧ TwoMirrors.leak 1994266 = 2258) ∧ ∀ (x : ℕ), 1 ≤ x → x ≤ 2000000 → (TwoMirrors.leak x = 1 ↔ x ∈ L)",
+      "statement_sha256": "961f18af6d2e2994b6646f2fa4e5d3aaeb46da8c83b05ded88ddba738d6252bc"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "5efdb55a3e152dc70e06652fbeda545b408f2089f7a1b0a8566332f4f160db02",
+      "source_lines": 35,
+      "reader_sha256": "4911a27ac628b3126caaff6b2c04547b8a775740962b053cea623e3249513409",
+      "reader_lines": 40,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "2862819e9717c31108bbbff0d274137196a50159796730d563cf46d7e99f36f6",
+      "source_lines": 34,
+      "reader_sha256": "930a056cbe4ec0a8daa82abed684807441dcd8026fa9cd6fc4e6e1ebae6b49c6",
+      "reader_lines": 36,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "TwoMirrors/MaxLean.lean",
+      "source_sha256": "e24a48a7dc3e99a4e5d68e10566eafeedb90ddd61f9e49176c4ac6b2aa572fea",
+      "source_lines": 252,
+      "reader_sha256": "e24a48a7dc3e99a4e5d68e10566eafeedb90ddd61f9e49176c4ac6b2aa572fea",
+      "reader_lines": 252,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "cb24a49348776b3003a8e5e7daf78540770f252f699dcc5a8f55c4026a3e9fdc",
+      "dossier_code_sha256": "ffe2a1426227335e1d7b07ccc2df20e82e0ee4cb6dcff5c11f8feb2f654ba982"
+    },
+    {
+      "path": "TwoMirrors/PellGate.lean",
+      "source_sha256": "3cd4cde95b2740b08f99f6c390f3e8ccaa67a964240773f5529d3c230750e31a",
+      "source_lines": 760,
+      "reader_sha256": "3cd4cde95b2740b08f99f6c390f3e8ccaa67a964240773f5529d3c230750e31a",
+      "reader_lines": 760,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "0e2401552193a7930ab2b0526afdbd0ad3f8e79366bbc867dc4d2b42c400f1e3",
+      "dossier_code_sha256": "58e8ad89363dcc1522a5ca681d012673db22ae7ebe5b852647d00605f9006812"
+    },
+    {
+      "path": "TwoMirrors/Sanity.lean",
+      "source_sha256": "c2d5c26da815fa89c2de9802e11dfc08a6ecc74032d3a83c9a2d4ea2f355e260",
+      "source_lines": 431,
+      "reader_sha256": "c2d5c26da815fa89c2de9802e11dfc08a6ecc74032d3a83c9a2d4ea2f355e260",
+      "reader_lines": 431,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "07c4917f6f2c13167ab427b2497347aa471c922b3ac055eb723745ca5e76d997",
+      "dossier_code_sha256": "7f48febdd9a4f453c6643d276116315a9bd57615b009506a5d117d108eff643f"
+    },
+    {
+      "path": "TwoMirrors/fidelity.json",
+      "source_sha256": "15bc6f4dfec9898f2415b98f3e9fc7e02ebddea834c945b05911226efd5a1670",
+      "source_lines": 1556,
+      "reader_sha256": "2e69188761d54c80f9bb4afb46653bc4a9321550cf981c175f3ba17643bb13c0",
+      "reader_lines": 1081,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "TwoMirrors/receipt.json",
+      "source_sha256": "f530c66b465990c7080df86fb0e043879ff37deea85be75a4b7a9b9b90379da3",
+      "source_lines": 5100,
+      "reader_sha256": "bb18024ee8121cf315818c432d0101119767ad5afe4de5bb3b4ccf4f93c3bdc3",
+      "reader_lines": 5069,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "6b2d859d39e8bb1af77908a730ea5ad9306c6c402056a14efba65bcd50d18ee1",
+      "source_lines": 492,
+      "reader_sha256": "514ec521b78871088ed73e8a5dc4ccb92254237bfb6320888c33b29b7aeee1e7",
+      "reader_lines": 492,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

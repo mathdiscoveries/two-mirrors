@@ -187,6 +187,20 @@ theorem pellG_four_cycle (k : ℕ) :
   have h := pell_level_four_cycle (pellS_pos k) (pellM_pos k) (pell_eq_pm_one k)
   exact ⟨h.2.2.1, h.2.2.2.2.1⟩
 
+/-- Full Theorem 6 specialization at every indexed Pell level `pellG k`
+(all 8 conjuncts: pronicity of `p₀` and `p₁`, 3-swap pairing, `f^[2]` and `f^[4]`,
+and the strict ordering `p₀ < mirrorD p₀ < f p₀ < p₁`). -/
+theorem pellG_four_cycle_full (k : ℕ) :
+    let g := pellG k
+    let p₀ := (g - 1) * g
+    let p₁ := (g + 1) * (g + 2)
+    IsPronic p₀ ∧ IsPronic p₁ ∧
+    altStep 3 p₀ = p₁ ∧
+    f^[2] p₀ = p₁ ∧
+    f^[4] p₀ = p₀ ∧
+    p₀ < mirrorD p₀ ∧ mirrorD p₀ < f p₀ ∧ f p₀ < p₁ :=
+  pell_level_four_cycle (pellS_pos k) (pellM_pos k) (pell_eq_pm_one k)
+
 /-- Concrete Lemma 6 check at `g = 8`: `56 → 79 → 90 → 65 → 56` (exact 4-cycle). -/
 theorem pell_four_cycle_g8 :
     f 56 = 79 ∧ f 79 = 90 ∧ f 90 = 65 ∧ f 65 = 56 ∧ f^[4] 56 = 56 := by

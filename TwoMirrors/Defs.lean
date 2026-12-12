@@ -61,6 +61,10 @@ def fInv (n : ℕ) : ℕ :=
 def IsPeriodic (g : ℕ → ℕ) (n : ℕ) : Prop :=
   ∃ L : ℕ, 0 < L ∧ g^[L] n = n
 
+/-- Open Conjecture 1 (universal periodicity): every `n : ℕ` is periodic under `f`. -/
+def Conjecture1GlobalPeriodicity : Prop :=
+  ∀ n : ℕ, IsPeriodic f n
+
 /-- Pronic numbers: `n = s * (s + 1)` for some `s : ℕ`. -/
 def IsPronic (n : ℕ) : Prop :=
   ∃ s : ℕ, n = s * (s + 1)

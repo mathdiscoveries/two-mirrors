@@ -5,7 +5,9 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import TwoMirrors
+public import TwoMirrors.Defs
+public import TwoMirrors.PellGate
+public import TwoMirrors.Neighbours
 public import TwoMirrors.MaxLeanMeanderEngine
 public import TwoMirrors.MaxLeanMeander
 public import TwoMirrors.MaxLeanLeakEngine
@@ -145,8 +147,10 @@ inside Lean 4's pure kernel (`0 sorry`, `0 native_decide`, standard 3 axioms onl
    the 28-cycle `[2, 47]`).
 3. Exact leak profile on `[1, 100,000]` (`1 ≤ leak x ≤ 496`, max `496` at `99,954`, and
    `leak x = 1` at precisely the 14 integers `pellG k, pellG k + 1` for `k = 0..6`).
-4. Full `A ∘ B` cycle census on `[0, 100,000]` (`727` cycles), universal `A ∘ C` formula and
-   `pronicPhi` step `+1`, universal `A ∘ M_4` quad-square block confinement, and all concrete
+4. Full `A ∘ B` cycle census on `[0, 100,000]` (`727` cycles), the universal `pronicPhi` step
+   `+1` for the `A ∘ C` neighbour (this bundle states only the `pronicPhi` increment; the full
+   universal `A ∘ C` formula is the separately compared theorem `mirrorA_mirrorC_formula`),
+   universal `A ∘ M_4` quad-square block confinement, and all concrete
    cross-checks (`f(0..24)`, 4-cycle of `0`, `A ∘ C` orbit of `10`, first 5 square-triangular
    walls, and first 6 Pell-level 4-cycles). -/
 theorem prop_compute_checks_complete :
