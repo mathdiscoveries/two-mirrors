@@ -1,0 +1,19 @@
+g_25 = 3441313796169221281
+g_1000 = 889837459705... (765 digits), about 8.9 x 10^764
+s_1000 = 298301434744... (383 digits); s_1000 > 2.98e382: True
+
+attack gates3.py, both sides: q-s 207, p-s -19, steps right 926391256, steps left 920869224
+attack gatec.c, right side: q-s 207, p-s -, steps right 926391256, steps left -
+checker xgate.c, right side: q-s 207, p-s -, steps right 926391256, steps left -
+checker xgate.c, left side: q-s -, p-s -19, steps right -, steps left 920869224
+cycle through g_1000: length 221106145638... (384 digits), a multiple of 4: True
+all programs agree on q-s = 207 and its step count: True
+both left-side programs agree on p-s = -19 and its step count: True
+
+Lemma 6, the pronics (g-1)g and (g+1)(g+2):
+  g = 1: 0 -D- 1 -A- 3 -D- 6; D block of 0 is [0, 1], A block of 1 is [1, 3], D block of 3 is [2, 7]; f-cycle 0 -> 3 -> 6 -> 1 -> 0
+  g = 8: 56 -D- 65 -A- 79 -D- 90; D block of 56 is [50, 71], A block of 65 is [64, 80], D block of 79 is [72, 97]; f-cycle 56 -> 79 -> 90 -> 65 -> 56
+  g = 49: 2352 -D- 2409 -A- 2491 -D- 2550; D block of 2352 is [2312, 2449], A block of 2409 is [2401, 2499], D block of 2491 is [2450, 2591]; f-cycle 2352 -> 2491 -> 2550 -> 2409 -> 2352
+  g = 288: 82656 -D- 82993 -A- 83471 -D- 83810; D block of 82656 is [82418, 83231], A block of 82993 is [82944, 83520], D block of 83471 is [83232, 84049]; f-cycle 82656 -> 83471 -> 83810 -> 82993 -> 82656
+  g = 1681: 2824080 -D- 2826049 -A- 2828835 -D- 2830806; D block of 2824080 is [2822688, 2827441], A block of 2826049 is [2825761, 2829123], D block of 2828835 is [2827442, 2832199]; f-cycle 2824080 -> 2828835 -> 2830806 -> 2826049 -> 2824080
+  g = 9800: 96030200 -D- 96041681 -A- 96057919 -D- 96069402; D block of 96030200 is [96022082, 96049799], A block of 96041681 is [96040000, 96059600], D block of 96057919 is [96049800, 96077521]; f-cycle 96030200 -> 96057919 -> 96069402 -> 96041681 -> 96030200

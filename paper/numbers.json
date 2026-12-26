@@ -1,0 +1,1535 @@
+{
+  "checks": [
+    {
+      "detail": "0 failures",
+      "name": "involutions_fixed_points_mod4",
+      "ok": true
+    },
+    {
+      "detail": "[0, 3, 6, 1]",
+      "name": "cycle_of_0",
+      "ok": true
+    },
+    {
+      "detail": "[12]",
+      "name": "cycle_of_2_pronics",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "partner_at_half_cycle",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box1_gate_g2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_18",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_22",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_23",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_25",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_sign_26",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "g5_is_square",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_ratio_limit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_lemma_k1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_lemma_k2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_lemma_k3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_lemma_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_lemma_k5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_lemma_k6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_lemma_k7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_far_sign",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_orbit_mod4_k15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_complete",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_row_15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_18",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_22",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_23",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_level_25",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_next_level",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_18",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_22",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_23",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_mod4_25",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gate_log_ratio_line",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "g25_gap_matches_log",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_mod4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_longest_unique",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_ratio_unique",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "widest_is_cycle_of_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "leak_ones_are_gates",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "leak_long_ones_are_gates",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "meander_log_g1000",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "meander_log_s1000",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "four_cycle_g1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "four_cycle_g8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "four_cycle_g49",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "four_cycle_g288",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "four_cycle_g1681",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "four_cycle_g9800",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "four_cycles_match_log",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "meander_log_agree",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sq_tri_wall_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sq_tri_wall_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sq_tri_wall_49",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sq_tri_wall_288",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sq_tri_wall_1681",
+      "ok": true
+    },
+    {
+      "detail": "0 failures",
+      "name": "neighbour_formulas",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ac_orbit_of_10",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "census_n",
+      "note": "input_param: census and leak range",
+      "raw": "100000"
+    },
+    {
+      "key": "far_k",
+      "note": "input_param: far Pell index",
+      "raw": "1000"
+    },
+    {
+      "key": "first_log_k",
+      "note": "input_param: first level taken only from the log",
+      "raw": "16"
+    },
+    {
+      "key": "four_cycle_kmax",
+      "note": "input_param: Pell-level 4-cycles checked",
+      "raw": "6"
+    },
+    {
+      "key": "gate_check_kmax",
+      "note": "input_param: levels with a direct gate-lemma check",
+      "raw": "7"
+    },
+    {
+      "key": "gate_kmax",
+      "note": "input_param: gate orbits followed",
+      "raw": "15"
+    },
+    {
+      "key": "leak_long_n",
+      "note": "input_param: long leak range",
+      "raw": "2000000"
+    },
+    {
+      "key": "log_kmax",
+      "note": "input_param: gate orbits in the log",
+      "raw": "25"
+    },
+    {
+      "key": "rv_k",
+      "note": "input_param: Rauzy-Veech range in the log",
+      "raw": "136"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "gates_table": "1 & $1$ & $4$ & $5.0$ & $7.0$ \\\\\n2 & $8$ & $28$ & $13.8$ & $14.5$ \\\\\n3 & $49$ & $28$ & $16.0$ & $34.1$ \\\\\n4 & $288$ & $128$ & $6.0$ & $82.1$ \\\\\n5 & $1{,}681$ & $92$ & $5.5$ & $198.0$ \\\\\n6 & $9{,}800$ & $472$ & $13.1$ & $478.0$ \\\\\n7 & $57{,}121$ & $548$ & $10.1$ & $1{,}154.0$ \\\\\n8 & $332{,}928$ & $1{,}272$ & $25.7$ & $2{,}786.0$ \\\\\n9 & $1{,}940{,}449$ & $8{,}588$ & $25.3$ & $6{,}726.0$ \\\\\n10 & $11{,}309{,}768$ & $6{,}788$ & $14.0$ & $16{,}238.0$ \\\\\n11 & $65{,}918{,}161$ & $99{,}556$ & $39.5$ & $39{,}202.0$ \\\\\n12 & $384{,}199{,}200$ & $11{,}048$ & $19.1$ & $94{,}642.0$ \\\\\n13 & $2{,}239{,}277{,}041$ & $862{,}132$ & $47.9$ & $228{,}486.0$ \\\\\n14 & $13{,}051{,}463{,}048$ & $169{,}552$ & $25.4$ & $551{,}614.0$ \\\\\n15 & $76{,}069{,}501{,}249$ & $399{,}692$ & $33.9$ & $1{,}331{,}714.0$ \\\\"
+  },
+  "values": {
+    "ab_cycles": {
+      "auxiliary": true,
+      "key": "ab_cycles",
+      "note": "Cross-check of a value printed verbatim in Proposition 12: A o B cycles meeting [0, 100000]",
+      "ratio": null,
+      "raw": "727",
+      "tex": "727",
+      "word": "seven hundred twenty-seven"
+    },
+    "census_cycles": {
+      "auxiliary": false,
+      "key": "census_cycles",
+      "note": "A o D cycles meeting range",
+      "ratio": null,
+      "raw": "450",
+      "tex": "450",
+      "word": "four hundred fifty"
+    },
+    "census_n": {
+      "auxiliary": false,
+      "key": "census_n",
+      "note": "input_param: census and leak range",
+      "ratio": null,
+      "raw": "100000",
+      "tex": "100{,}000",
+      "word": "one hundred thousand"
+    },
+    "cyc0_b": {
+      "auxiliary": false,
+      "key": "cyc0_b",
+      "note": "f(0)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "cyc0_c": {
+      "auxiliary": false,
+      "key": "cyc0_c",
+      "note": "f^2(0)",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "cyc0_len": {
+      "auxiliary": false,
+      "key": "cyc0_len",
+      "note": "Length of the cycle of 0",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "cyc2_len": {
+      "auxiliary": false,
+      "key": "cyc2_len",
+      "note": "Length of the cycle of 2",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "cyc2_max": {
+      "auxiliary": false,
+      "key": "cyc2_max",
+      "note": "Maximum of the cycle of 2",
+      "ratio": null,
+      "raw": "47",
+      "tex": "47",
+      "word": "forty-seven"
+    },
+    "cyc2_min": {
+      "auxiliary": false,
+      "key": "cyc2_min",
+      "note": "Minimum of the cycle of 2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "cyc2_partner": {
+      "auxiliary": false,
+      "key": "cyc2_partner",
+      "note": "Pronic partner of 2",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "cyc2_partner_step": {
+      "auxiliary": false,
+      "key": "cyc2_partner_step",
+      "note": "Step at which the cycle of 2 meets its partner",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "d_of_0": {
+      "auxiliary": false,
+      "key": "d_of_0",
+      "note": "D(0)",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "far_cycle_digits": {
+      "auxiliary": false,
+      "key": "far_cycle_digits",
+      "note": "Digits of the cycle",
+      "ratio": null,
+      "raw": "384",
+      "tex": "384",
+      "word": "three hundred eighty-four"
+    },
+    "far_k": {
+      "auxiliary": false,
+      "key": "far_k",
+      "note": "input_param: far Pell index",
+      "ratio": null,
+      "raw": "1000",
+      "tex": "1000",
+      "word": "one thousand"
+    },
+    "far_p_off": {
+      "auxiliary": false,
+      "key": "far_p_off",
+      "note": "s_1000 - p at g_1000",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "far_q_off": {
+      "auxiliary": false,
+      "key": "far_q_off",
+      "note": "q - s_1000 at g_1000",
+      "ratio": null,
+      "raw": "207",
+      "tex": "207",
+      "word": "two hundred seven"
+    },
+    "far_steps_left": {
+      "auxiliary": false,
+      "key": "far_steps_left",
+      "note": "Reduced left steps",
+      "ratio": null,
+      "raw": "920869224",
+      "tex": "920{,}869{,}224",
+      "word": null
+    },
+    "far_steps_right": {
+      "auxiliary": false,
+      "key": "far_steps_right",
+      "note": "Reduced right steps",
+      "ratio": null,
+      "raw": "926391256",
+      "tex": "926{,}391{,}256",
+      "word": null
+    },
+    "fc2_p0": {
+      "auxiliary": false,
+      "key": "fc2_p0",
+      "note": "p_0 at g_2",
+      "ratio": null,
+      "raw": "56",
+      "tex": "56",
+      "word": "fifty-six"
+    },
+    "fc2_p1": {
+      "auxiliary": false,
+      "key": "fc2_p1",
+      "note": "p_1 at g_2",
+      "ratio": null,
+      "raw": "90",
+      "tex": "90",
+      "word": "ninety"
+    },
+    "fc2_x": {
+      "auxiliary": false,
+      "key": "fc2_x",
+      "note": "f(p_1) at g_2",
+      "ratio": null,
+      "raw": "65",
+      "tex": "65",
+      "word": "sixty-five"
+    },
+    "fc2_y": {
+      "auxiliary": false,
+      "key": "fc2_y",
+      "note": "f(p_0) at g_2",
+      "ratio": null,
+      "raw": "79",
+      "tex": "79",
+      "word": "seventy-nine"
+    },
+    "first_log_k": {
+      "auxiliary": false,
+      "key": "first_log_k",
+      "note": "input_param: first level taken only from the log",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "four_cycle_kmax": {
+      "auxiliary": true,
+      "key": "four_cycle_kmax",
+      "note": "input_param: Pell-level 4-cycles checked",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "g1000_digits": {
+      "auxiliary": false,
+      "key": "g1000_digits",
+      "note": "Digits of g_1000",
+      "ratio": null,
+      "raw": "765",
+      "tex": "765",
+      "word": "seven hundred sixty-five"
+    },
+    "g1000_sci": {
+      "auxiliary": false,
+      "key": "g1000_sci",
+      "note": "g_1000",
+      "ratio": null,
+      "raw": "889837459705812414340126035842422004260075749103338768043858026808541875623290206385540950487970808884004725049439053890259333604348299282731855942098018717199020075980443620945422618978582340492713302530962242317174165008139254353905275318216638196787572777126290261536565151948784676899586688286311987166661151921078661678657277885497894943029915112098716372974711444045383066609752467388720088100030956691899238874125812943975332655924238578089664369048793171222349495038277854287421625319275209949715646931444208303867698551016090532561900467387403401676241665667921912329241201088763923042824135060325307564750850179486513682012473696630426104747626254376384784025997968160095445692411810730222883601979660018621573544265115983019923217380289716371526845347968",
+      "tex": "8.9 \\times 10^{764}",
+      "word": null
+    },
+    "g136_sci": {
+      "auxiliary": false,
+      "key": "g136_sci",
+      "note": "g_136",
+      "ratio": null,
+      "raw": "32578150148039212964022115749440874812272667098519543414792708649903382121999194653973551681057257170048",
+      "tex": "3.26 \\times 10^{103}",
+      "word": null
+    },
+    "g25_gap_sci": {
+      "auxiliary": false,
+      "key": "g25_gap_sci",
+      "note": "Gap to g_26 over sqrt(g_25), from the exact levels",
+      "ratio": null,
+      "raw": "8957108166.0",
+      "tex": "8.96 \\times 10^{9}",
+      "word": null
+    },
+    "g25_len": {
+      "auxiliary": false,
+      "key": "g25_len",
+      "note": "Cycle length at g_25",
+      "ratio": null,
+      "raw": "13652206968",
+      "tex": "13{,}652{,}206{,}968",
+      "word": null
+    },
+    "g2_entrance": {
+      "auxiliary": false,
+      "key": "g2_entrance",
+      "note": "Unique entrance at g_2",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "g2_entrance_d": {
+      "auxiliary": false,
+      "key": "g2_entrance_d",
+      "note": "D of the entrance at g_2",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "g2_entrance_f": {
+      "auxiliary": false,
+      "key": "g2_entrance_f",
+      "note": "f of the entrance at g_2",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "g2_exit": {
+      "auxiliary": false,
+      "key": "g2_exit",
+      "note": "Unique exit below g_2",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "g2_exit_d": {
+      "auxiliary": false,
+      "key": "g2_exit_d",
+      "note": "D of the exit at g_2",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "gate_check_kmax": {
+      "auxiliary": true,
+      "key": "gate_check_kmax",
+      "note": "input_param: levels with a direct gate-lemma check",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "gate_kmax": {
+      "auxiliary": false,
+      "key": "gate_kmax",
+      "note": "input_param: gate orbits followed",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "gate_len1": {
+      "auxiliary": false,
+      "key": "gate_len1",
+      "note": "Cycle length at g_1",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "gate_len15": {
+      "auxiliary": false,
+      "key": "gate_len15",
+      "note": "Cycle length at g_15",
+      "ratio": null,
+      "raw": "399692",
+      "tex": "399{,}692",
+      "word": "three hundred ninety-nine thousand six hundred ninety-two"
+    },
+    "gate_len2": {
+      "auxiliary": false,
+      "key": "gate_len2",
+      "note": "Cycle length at g_2",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "gate_len3": {
+      "auxiliary": false,
+      "key": "gate_len3",
+      "note": "Cycle length at g_3",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "gate_len4": {
+      "auxiliary": false,
+      "key": "gate_len4",
+      "note": "Cycle length at g_4",
+      "ratio": null,
+      "raw": "128",
+      "tex": "128",
+      "word": "one hundred twenty-eight"
+    },
+    "gate_len5": {
+      "auxiliary": false,
+      "key": "gate_len5",
+      "note": "Cycle length at g_5",
+      "ratio": null,
+      "raw": "92",
+      "tex": "92",
+      "word": "ninety-two"
+    },
+    "gate_steps_sci": {
+      "auxiliary": false,
+      "key": "gate_steps_sci",
+      "note": "Total steps over g_1..g_15",
+      "ratio": null,
+      "raw": "1559928",
+      "tex": "1.56 \\times 10^{6}",
+      "word": null
+    },
+    "leak_long_at": {
+      "auxiliary": false,
+      "key": "leak_long_at",
+      "note": "Position of that leak",
+      "ratio": null,
+      "raw": "1994266",
+      "tex": "1{,}994{,}266",
+      "word": null
+    },
+    "leak_long_k": {
+      "auxiliary": false,
+      "key": "leak_long_k",
+      "note": "Pell levels below 2000000",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "leak_long_max": {
+      "auxiliary": false,
+      "key": "leak_long_max",
+      "note": "Largest leak on [1, 2000000]",
+      "ratio": null,
+      "raw": "2258",
+      "tex": "2{,}258",
+      "word": "two thousand two hundred fifty-eight"
+    },
+    "leak_long_n": {
+      "auxiliary": false,
+      "key": "leak_long_n",
+      "note": "input_param: long leak range",
+      "ratio": null,
+      "raw": "2000000",
+      "tex": "2{,}000{,}000",
+      "word": null
+    },
+    "leak_long_ones": {
+      "auxiliary": false,
+      "key": "leak_long_ones",
+      "note": "Integers with leak 1",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "leak_max": {
+      "auxiliary": true,
+      "key": "leak_max",
+      "note": "Cross-check of a value printed verbatim in Proposition 12: largest leak on [1, 100000]",
+      "ratio": null,
+      "raw": "496",
+      "tex": "496",
+      "word": "four hundred ninety-six"
+    },
+    "leak_max_at": {
+      "auxiliary": true,
+      "key": "leak_max_at",
+      "note": "Cross-check of a value printed verbatim in Proposition 12: position of the largest leak",
+      "ratio": null,
+      "raw": "99954",
+      "tex": "99{,}954",
+      "word": "ninety-nine thousand nine hundred fifty-four"
+    },
+    "leak_ones": {
+      "auxiliary": false,
+      "key": "leak_ones",
+      "note": "Integers with leak 1",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "leak_ones_k": {
+      "auxiliary": false,
+      "key": "leak_ones_k",
+      "note": "Pell levels below 100000",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "len_ratio_hi": {
+      "auxiliary": false,
+      "key": "len_ratio_hi",
+      "note": "Largest adjacent ratio",
+      "ratio": null,
+      "raw": "78.03511947863866",
+      "tex": "78.035",
+      "word": null
+    },
+    "len_ratio_lo": {
+      "auxiliary": false,
+      "key": "len_ratio_lo",
+      "note": "Smallest adjacent ratio",
+      "ratio": null,
+      "raw": "0.11097271887179075",
+      "tex": "0.111",
+      "word": null
+    },
+    "log_kmax": {
+      "auxiliary": false,
+      "key": "log_kmax",
+      "note": "input_param: gate orbits in the log",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "log_reach_max": {
+      "auxiliary": false,
+      "key": "log_reach_max",
+      "note": "Largest excursion / sqrt(g_k) for k <= 25",
+      "ratio": null,
+      "raw": "121.2",
+      "tex": "121.2",
+      "word": null
+    },
+    "longest_hi": {
+      "auxiliary": true,
+      "key": "longest_hi",
+      "note": "Cross-check of a value printed verbatim in Proposition 12: maximum of the longest cycle",
+      "ratio": null,
+      "raw": "77256",
+      "tex": "77{,}256",
+      "word": "seventy-seven thousand two hundred fifty-six"
+    },
+    "longest_len": {
+      "auxiliary": true,
+      "key": "longest_len",
+      "note": "Cross-check of a value printed verbatim in Proposition 12: longest cycle length",
+      "ratio": null,
+      "raw": "4392",
+      "tex": "4{,}392",
+      "word": "four thousand three hundred ninety-two"
+    },
+    "longest_lo": {
+      "auxiliary": true,
+      "key": "longest_lo",
+      "note": "Cross-check of a value printed verbatim in Proposition 12: minimum of the longest cycle",
+      "ratio": null,
+      "raw": "65537",
+      "tex": "65{,}537",
+      "word": "sixty-five thousand five hundred thirty-seven"
+    },
+    "pell_g1": {
+      "auxiliary": false,
+      "key": "pell_g1",
+      "note": "Pell level g_1",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "pell_g15": {
+      "auxiliary": false,
+      "key": "pell_g15",
+      "note": "Pell level g_15",
+      "ratio": null,
+      "raw": "76069501249",
+      "tex": "76{,}069{,}501{,}249",
+      "word": null
+    },
+    "pell_g2": {
+      "auxiliary": false,
+      "key": "pell_g2",
+      "note": "Pell level g_2",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "pell_g25": {
+      "auxiliary": false,
+      "key": "pell_g25",
+      "note": "Pell level g_25",
+      "ratio": null,
+      "raw": "3441313796169221281",
+      "tex": "3{,}441{,}313{,}796{,}169{,}221{,}281",
+      "word": null
+    },
+    "pell_g3": {
+      "auxiliary": false,
+      "key": "pell_g3",
+      "note": "Pell level g_3",
+      "ratio": null,
+      "raw": "49",
+      "tex": "49",
+      "word": "forty-nine"
+    },
+    "pell_g4": {
+      "auxiliary": false,
+      "key": "pell_g4",
+      "note": "Pell level g_4",
+      "ratio": null,
+      "raw": "288",
+      "tex": "288",
+      "word": "two hundred eighty-eight"
+    },
+    "pell_g5": {
+      "auxiliary": false,
+      "key": "pell_g5",
+      "note": "Pell level g_5",
+      "ratio": null,
+      "raw": "1681",
+      "tex": "1{,}681",
+      "word": "one thousand six hundred eighty-one"
+    },
+    "pell_g6": {
+      "auxiliary": true,
+      "key": "pell_g6",
+      "note": "Pell level g_6",
+      "ratio": null,
+      "raw": "9800",
+      "tex": "9{,}800",
+      "word": "nine thousand eight hundred"
+    },
+    "pell_g7": {
+      "auxiliary": true,
+      "key": "pell_g7",
+      "note": "Pell level g_7",
+      "ratio": null,
+      "raw": "57121",
+      "tex": "57{,}121",
+      "word": "fifty-seven thousand one hundred twenty-one"
+    },
+    "pell_list": {
+      "auxiliary": false,
+      "key": "pell_list",
+      "note": "Pell levels g_1, ..., g_6",
+      "ratio": null,
+      "raw": "1, 8, 49, 288, 1681, 9800",
+      "tex": "$1$, $8$, $49$, $288$, $1{,}681$, $9{,}800$",
+      "word": null
+    },
+    "pell_m5": {
+      "auxiliary": false,
+      "key": "pell_m5",
+      "note": "m_5",
+      "ratio": null,
+      "raw": "29",
+      "tex": "29",
+      "word": "twenty-nine"
+    },
+    "pell_ratio": {
+      "auxiliary": false,
+      "key": "pell_ratio",
+      "note": "(1 + sqrt 2)^2",
+      "ratio": null,
+      "raw": "5.82842712474619",
+      "tex": "5.828427",
+      "word": null
+    },
+    "pell_s5": {
+      "auxiliary": false,
+      "key": "pell_s5",
+      "note": "s_5",
+      "ratio": null,
+      "raw": "41",
+      "tex": "41",
+      "word": "forty-one"
+    },
+    "pronic_list": {
+      "auxiliary": false,
+      "key": "pronic_list",
+      "note": "First five pronic numbers",
+      "ratio": null,
+      "raw": "0, 2, 6, 12, 20",
+      "tex": "$0$, $2$, $6$, $12$, $20$",
+      "word": null
+    },
+    "rv_k": {
+      "auxiliary": false,
+      "key": "rv_k",
+      "note": "input_param: Rauzy-Veech range in the log",
+      "ratio": null,
+      "raw": "136",
+      "tex": "136",
+      "word": "one hundred thirty-six"
+    },
+    "s1000_digits": {
+      "auxiliary": true,
+      "key": "s1000_digits",
+      "note": "Digits of s_1000",
+      "ratio": null,
+      "raw": "383",
+      "tex": "383",
+      "word": "three hundred eighty-three"
+    },
+    "s1000_sci": {
+      "auxiliary": false,
+      "key": "s1000_sci",
+      "note": "Lower bound for s_1000",
+      "ratio": null,
+      "raw": "29830143474442298001129795174793040151744428847802742169166276817001664681121782120915351803428453748118551925116779805767489527890968849645306147349089263359830312589220741815894109864844474418807750002082487853475867434347137762094092099359890863256272576723592614162865351044825595779184368879043532947321306433685532982297015411679683242382695050673704586852323753879398408655937",
+      "tex": "2.98 \\times 10^{382}",
+      "word": null
+    },
+    "wall1": {
+      "auxiliary": false,
+      "key": "wall1",
+      "note": "Square-triangular wall 1",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "wall2": {
+      "auxiliary": false,
+      "key": "wall2",
+      "note": "Square-triangular wall 2",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "wall3": {
+      "auxiliary": false,
+      "key": "wall3",
+      "note": "Square-triangular wall 3",
+      "ratio": null,
+      "raw": "1225",
+      "tex": "1{,}225",
+      "word": "one thousand two hundred twenty-five"
+    },
+    "wall4": {
+      "auxiliary": false,
+      "key": "wall4",
+      "note": "Square-triangular wall 4",
+      "ratio": null,
+      "raw": "41616",
+      "tex": "41{,}616",
+      "word": "forty-one thousand six hundred sixteen"
+    },
+    "wall5": {
+      "auxiliary": false,
+      "key": "wall5",
+      "note": "Square-triangular wall 5",
+      "ratio": null,
+      "raw": "1413721",
+      "tex": "1{,}413{,}721",
+      "word": null
+    },
+    "widest_ratio": {
+      "auxiliary": true,
+      "key": "widest_ratio",
+      "note": "Cross-check of a value printed verbatim in Proposition 12: largest max/min ratio",
+      "ratio": null,
+      "raw": "23.5",
+      "tex": "23.5",
+      "word": null
+    }
+  }
+}

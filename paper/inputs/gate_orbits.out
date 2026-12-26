@@ -1,0 +1,31 @@
+logs: archived gate-orbit computation logs (levels 1..25)
+ k                      g      length  below g/sqrt g  above g/sqrt g  next level/sqrt g  source
+ 1                      1           4             1.0             5.0                7.0  followed here, equals the log
+ 2                      8          28             3.0            19.5               20.5  followed here, equals the log
+ 3                     49          28             4.3            16.0               34.1  followed here, equals the log
+ 4                    288         128             5.2             6.4               87.1  followed here, equals the log
+ 5                   1681          92             5.1             5.5              198.0  followed here, equals the log
+ 6                   9800         472            13.2            10.3              482.9  followed here, equals the log
+ 7                  57121         548             5.5            10.1             1154.0  followed here, equals the log
+ 8                 332928        1272             9.9            25.8             2790.8  followed here, equals the log
+ 9                1940449        8588            25.3             5.5             6726.0  followed here, equals the log
+10               11309768        6788            13.9            14.0            16242.8  followed here, equals the log
+11               65918161       99556            19.1            39.5            39202.0  followed here, equals the log
+12              384199200       11048            19.1            13.9            94646.8  followed here, equals the log
+13             2239277041      862132            47.9            47.9           228486.0  followed here, equals the log
+14            13051463048      169552            19.1            25.4           551618.8  followed here, equals the log
+15            76069501249      399692            19.1            33.9          1331714.0  followed here, equals the log
+16           443365544448     1577740            33.9            19.1          3215046.8  followed here, equals the log
+17          2584123765441     5212940            33.9            53.3          7761798.0  followed here, equals the log
+18         15061377048200     9846184            25.3            53.3         18738642.8  log
+19         87784138523761    11220860            33.9            47.9         45239074.0  log
+20        511643454094368   208818572            77.9            47.9        109216790.8  log
+21       2982076586042449   164957812            53.3            67.7        263672646.0  log
+22      17380816062160328  1270517140            77.9           121.2        636562082.8  log
+23     101302819786919521  2160957752            95.9            77.9       1536796802.0  log
+24     590436102659356800  6693574256            95.9            47.9       3710155686.8  log
+25    3441313796169221281 13652206968            81.5            47.9       8957108166.0  log
+every level 1..25 closes; so every orbit meeting [0, 3441313796169221280] is a cycle
+next level, not followed: g_26 = 20057446674355970888
+length ratio from one level to the next: 0.111 to 78.035
+wrote gate-orbits.png
