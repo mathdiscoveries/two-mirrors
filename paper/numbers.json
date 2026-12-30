@@ -754,7 +754,7 @@
     },
     {
       "key": "first_log_k",
-      "note": "input_param: first level taken only from the log",
+      "note": "input_param: first period imported from the log",
       "raw": "16"
     },
     {
@@ -784,7 +784,7 @@
     },
     {
       "key": "rv_k",
-      "note": "input_param: Rauzy-Veech range in the log",
+      "note": "input_param: Rauzy-Veech range reported in the paper",
       "raw": "136"
     }
   ],
@@ -994,7 +994,7 @@
     "first_log_k": {
       "auxiliary": false,
       "key": "first_log_k",
-      "note": "input_param: first level taken only from the log",
+      "note": "input_param: first period imported from the log",
       "ratio": null,
       "raw": "16",
       "tex": "16",
@@ -1291,7 +1291,7 @@
     "log_reach_max": {
       "auxiliary": false,
       "key": "log_reach_max",
-      "note": "Largest excursion / sqrt(g_k) for k <= 25",
+      "note": "Largest logged excursion in integer-root units (one decimal)",
       "ratio": null,
       "raw": "121.2",
       "tex": "121.2",
@@ -1453,7 +1453,7 @@
     "rv_k": {
       "auxiliary": false,
       "key": "rv_k",
-      "note": "input_param: Rauzy-Veech range in the log",
+      "note": "input_param: Rauzy-Veech range reported in the paper",
       "ratio": null,
       "raw": "136",
       "tex": "136",

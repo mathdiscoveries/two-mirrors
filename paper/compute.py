@@ -1,30 +1,33 @@
-"""Hermetic exact computation for the two-mirrors paper (Draft 3).
+"""Finite checks, log comparisons and Table 1 for the two-mirrors paper.
 
-Every computed number the manuscript prints is derived here and emitted
-through `ouropen_emit.Emitter`; nothing is read from the manuscript. The
-script reads only the two declared archived logs of external computations:
+Orbit iteration and counts use integers. Normalized displays and the census
+ranking by maximum over positive minimum use floating point. The script
+checks involutions, fixed points and the mod-4 step on [0, 100000), runs
+Box 1, checks the first seven gates, counts cycles meeting [0, 100000] for
+A o D and A o B, and computes leak profiles through 100000 and 2000000.
+The A o C and A o M_4 formula tests stop before 100000.
 
-* `inputs/gate_orbits.out`: the exact C runs that followed every Pell-level
-  gate orbit g_1, ..., g_25 step by step; and
-* `inputs/phase4_examples.out`: the block-cancelling meander reduction at
-  g_1000 and the first six Pell-level 4-cycles.
+Table 1 uses periods and extrema from following the first 15 gate orbits.
+For inputs/gate_orbits.out we compare levels through 26, periods through
+15, the rounded extreme adjacent period ratios and the rounded final gap.
+We test all 25 logged periods modulo four. We read the recorded excursion
+columns without comparing them. The three decimal columns give the
+distances to the minimum, maximum and next gate divided by floor(sqrt(g)),
+despite the square-root labels. At g=8 the distances 6, 39 and 41 give
+3.0, 19.5 and 20.5 in the log. Using sqrt(8) gives 2.1, 13.8 and 14.5.
+The plot and Table 1 use the real square root. The source annotations
+describe the original runs. The heading "Lemma 6" in the second log
+refers to the four-cycles of Theorem 7.
 
-It checks, live and in exact integer arithmetic:
+For inputs/phase4_examples.out we compare the first six Pell 4-cycles and
+the prefixes and digit counts of g_1000 and s_1000. We read the offsets,
+reduction counts and period digit count and check the agreement messages.
+CENSUS_N = 100_000 sets the local census limit. RV_K = 136 records the
+reported induction limit. The paper quotes the larger census limit of
+10^8. This script does not run that census or the induction, repeat the
+distant reductions or count reductions in Lean certificates.
 
-1. that A and D are involutions on [0, 100000), that A fixes exactly the
-   pronic numbers, that D has no fixed point, and that f(n) - n = 3 mod 4;
-2. the Box 1 snippet (gate g_2 = 8 and its 28-cycle), verbatim;
-3. the Pell recurrence, the levels g_1, ..., g_26, g_136 and g_1000, and the
-   unique exit and entrance of the Pell Gate Lemma for k = 1, ..., 7;
-4. every gate orbit g_1, ..., g_15 (length, minimum, maximum), Table 1, and
-   rows k = 1, ..., 15 of the archived gate log;
-5. the cycle census of A o D on [0, 100000] and the exact leak profile on
-   [1, 100000] and on [1, 2000000];
-6. the Pell-level 4-cycles for k = 1, ..., 6 and the three settled
-   neighbours A o B, A o C and A o M_4 on [0, 100000].
-
-Run standalone (`python3 compute.py`), it writes `numbers.json` and prints a
-deterministic summary ending in `ALL CHECKS PASSED`.
+Run python3 compute.py to write numbers.json and print a check summary.
 """
 
 # Standard Library
@@ -202,7 +205,7 @@ def run_basic(e, log):
 
 
 # ---------------------------------------------------------------------------
-# Section 2: Box 1 (kept verbatim in the manuscript)
+# Section 1: Box 1 (kept verbatim in the manuscript)
 # ---------------------------------------------------------------------------
 
 
@@ -229,7 +232,7 @@ def run_box1(e, log):
 
 
 # ---------------------------------------------------------------------------
-# Section 3: Pell levels and the gate lemma
+# Sections 2 and 3: Pell levels and the gate lemma
 # ---------------------------------------------------------------------------
 
 
@@ -290,7 +293,7 @@ def run_pell(e, log):
     e.emit('s1000_sci', s_far, tex=sci_tex(s_far, 2, floor_it=True),
            note='Lower bound for s_1000')
     g_rv = levels[RV_K - 1][0]
-    e.emit('rv_k', RV_K, note='input_param: Rauzy-Veech range in the log')
+    e.emit('rv_k', RV_K, note='input_param: Rauzy-Veech range reported in the paper')
     e.emit('g136_sci', g_rv, tex=sci_tex(g_rv, 2), note='g_136')
     return levels
 
@@ -372,7 +375,7 @@ def run_gates(e, log, levels):
     e.emit('len_ratio_hi', hi_r, fmt='.3f', note='Largest adjacent ratio')
     reach_max = max(max(r[2], r[3]) for r in gate_rows.values())
     e.emit('log_reach_max', reach_max, fmt='.1f',
-           note='Largest excursion / sqrt(g_k) for k <= 25')
+           note='Largest logged excursion in integer-root units (one decimal)')
     e.emit('g25_len', gate_rows[LOG_KMAX][1], note='Cycle length at g_25')
     g25, g26 = levels[LOG_KMAX - 1][0], levels[NEXT_K - 1][0]
     gap25 = (g26 - g25) / sqrt(g25)
@@ -381,7 +384,7 @@ def run_gates(e, log, levels):
     e.emit('g25_gap_sci', gap25, tex=sci_tex(gap25, 2),
            note='Gap to g_26 over sqrt(g_25), from the exact levels')
     e.emit('first_log_k', GATE_KMAX + 1,
-           note='input_param: first level taken only from the log')
+           note='input_param: first period imported from the log')
 
     body = []
     for k, g, length, _, _, reach, gap in rows:
@@ -392,7 +395,7 @@ def run_gates(e, log, levels):
 
 
 # ---------------------------------------------------------------------------
-# Section 5: census and leak
+# Section 4: census and leak
 # ---------------------------------------------------------------------------
 
 
@@ -482,7 +485,7 @@ def run_leak(e, log, levels):
 
 
 # ---------------------------------------------------------------------------
-# Section 6: Pell-level 4-cycles and the settled neighbours
+# Sections 1 and 4: Pell-level 4-cycles and the settled neighbours
 # ---------------------------------------------------------------------------
 
 
@@ -550,7 +553,7 @@ def run_meander(e, log):
 
 
 def run_neighbours(e, log, levels):
-    """Settled neighbours A o B, A o C and A o M_4 on [0, CENSUS_N]."""
+    """Count A o B through CENSUS_N. Test A o C and A o M_4 below it."""
     walls = []
     for g, s, m in levels[:5]:
         w = (s * m)**2
