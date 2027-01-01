@@ -626,11 +626,11 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "TwoMirrors/Sanity.lean",
   "source_files": 16,
-  "sources_sha256": "1ef0c18f6a8f66e3f0557f748febc9517784a3f66acb6f402ad20164170c1c87",
+  "sources_sha256": "b2d2fbf5e4e9ad9feb3a25e39eb0df1f8fc8c4a2988c55b131eb6f8c051e8157",
   "per_file_sha256": {
     "TwoMirrors.lean": "747b482d5ee77718e1a2781559753c7d0be2f386fe5d939d0eed63dca03effae",
     "TwoMirrors/Defs.lean": "700f62c9f9505b01eb275dbf97d4678c8b70617ef0aaa801b243adcbbb05574a",
-    "TwoMirrors/MaxLean.lean": "e24a48a7dc3e99a4e5d68e10566eafeedb90ddd61f9e49176c4ac6b2aa572fea",
+    "TwoMirrors/MaxLean.lean": "62fe2151ee871f8536824005ed5edc59c343aa521c45e86400923cce7444ba6d",
     "TwoMirrors/MaxLeanCensus.lean": "115fea134fb639b227de7acc3ee2052b666f6812403a4e9b7a083f69b39a4752",
     "TwoMirrors/MaxLeanCensusCert.lean": "0c91bd235ff5da8211af71193764115f8a68923135551b05f35311a5133e96ac",
     "TwoMirrors/MaxLeanGates.lean": "050096ef8caad90317570ca9105df1c4c4d77ad8f08d3c410557aceb5f6f4f0b",
@@ -640,16 +640,16 @@
     "TwoMirrors/MaxLeanMeander.lean": "c4389d5de33c9466d038ea9b33e9bd1fa6e51efa3e57b04d6cef4edb68d2a742",
     "TwoMirrors/MaxLeanMeanderEngine.lean": "9ed6053302a943d58d8c7bc481f3033f08ba708d81c9316130bfb4f4a2ed6952",
     "TwoMirrors/Neighbours.lean": "8c28e54c243cfc396d49afbea4e0da617235a9d6c603cbe67d03c1861c28d733",
-    "TwoMirrors/PellGate.lean": "3cd4cde95b2740b08f99f6c390f3e8ccaa67a964240773f5529d3c230750e31a",
+    "TwoMirrors/PellGate.lean": "9281ad6e4ec51fc7c18f92a32bc9d31399dfe61fb844b1324fd24613cc14ea1d",
     "TwoMirrors/Sanity.lean": "c2d5c26da815fa89c2de9802e11dfc08a6ecc74032d3a83c9a2d4ea2f355e260",
-    "TwoMirrors/Verify.lean": "9117c083095c01cf0699748c02fc06e342c08f9c904e6ffe39b8ff6429534cd4",
-    "TwoMirrors/VerifyDraft2.lean": "9117c083095c01cf0699748c02fc06e342c08f9c904e6ffe39b8ff6429534cd4"
+    "TwoMirrors/Verify.lean": "2b077c05f89f460b31db6e3f1df34a807162b245dd624bc691ac266b5e08b6e2",
+    "TwoMirrors/VerifyDraft2.lean": "2b077c05f89f460b31db6e3f1df34a807162b245dd624bc691ac266b5e08b6e2"
   },
   "inputs_sha256": {
-    "TwoMirrors/Verify.lean": "9117c083095c01cf0699748c02fc06e342c08f9c904e6ffe39b8ff6429534cd4",
+    "TwoMirrors/Verify.lean": "2b077c05f89f460b31db6e3f1df34a807162b245dd624bc691ac266b5e08b6e2",
     "TwoMirrors.lean": "747b482d5ee77718e1a2781559753c7d0be2f386fe5d939d0eed63dca03effae",
     "TwoMirrors/Defs.lean": "700f62c9f9505b01eb275dbf97d4678c8b70617ef0aaa801b243adcbbb05574a",
-    "TwoMirrors/MaxLean.lean": "e24a48a7dc3e99a4e5d68e10566eafeedb90ddd61f9e49176c4ac6b2aa572fea",
+    "TwoMirrors/MaxLean.lean": "62fe2151ee871f8536824005ed5edc59c343aa521c45e86400923cce7444ba6d",
     "TwoMirrors/MaxLeanCensus.lean": "115fea134fb639b227de7acc3ee2052b666f6812403a4e9b7a083f69b39a4752",
     "TwoMirrors/MaxLeanCensusCert.lean": "0c91bd235ff5da8211af71193764115f8a68923135551b05f35311a5133e96ac",
     "TwoMirrors/MaxLeanGates.lean": "050096ef8caad90317570ca9105df1c4c4d77ad8f08d3c410557aceb5f6f4f0b",
@@ -659,7 +659,7 @@
     "TwoMirrors/MaxLeanMeander.lean": "c4389d5de33c9466d038ea9b33e9bd1fa6e51efa3e57b04d6cef4edb68d2a742",
     "TwoMirrors/MaxLeanMeanderEngine.lean": "9ed6053302a943d58d8c7bc481f3033f08ba708d81c9316130bfb4f4a2ed6952",
     "TwoMirrors/Neighbours.lean": "8c28e54c243cfc396d49afbea4e0da617235a9d6c603cbe67d03c1861c28d733",
-    "TwoMirrors/PellGate.lean": "3cd4cde95b2740b08f99f6c390f3e8ccaa67a964240773f5529d3c230750e31a",
+    "TwoMirrors/PellGate.lean": "9281ad6e4ec51fc7c18f92a32bc9d31399dfe61fb844b1324fd24613cc14ea1d",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "f50478da392b0186a9d36d8778041a9cfedd40fd7929b4603cedf07007a1e9b1"
   },
@@ -2368,6 +2368,7 @@
   },
   "declarations_verified": 347,
   "axioms_stdout_sha256": "486cc07f7b38c416e74b4658dfc24cbd1e3c8fbadb595830ba85e0ab40496b29",
+  "axioms_out": "TwoMirrors/axioms.out",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -5064,6 +5065,5 @@
         "proposition": "∃ (a : ℕ) (_ : ¬TwoMirrors.IsPeriodic TwoMirrors.f a), True"
       }
     }
-  },
-  "axioms_out": "TwoMirrors/axioms.out"
+  }
 }

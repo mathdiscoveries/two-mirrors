@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "sources_sha256": "1ef0c18f6a8f66e3f0557f748febc9517784a3f66acb6f402ad20164170c1c87",
+  "sources_sha256": "b2d2fbf5e4e9ad9feb3a25e39eb0df1f8fc8c4a2988c55b131eb6f8c051e8157",
   "open_problems": [
     {
       "lean_def": "TwoMirrors.Conjecture1GlobalPeriodicity",
@@ -1077,5 +1077,6 @@
       "status": "safe",
       "justification": "8n + 1 ≥ 1 gives ⌊√(8n+1)⌋ ≥ 1, so the − 1 never truncates."
     }
-  ]
+  ],
+  "shipped_source_files": 16
 }

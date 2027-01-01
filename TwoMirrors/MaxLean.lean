@@ -31,7 +31,7 @@ proved claims)** with zero `sorry`, zero `native_decide`, and standard Lean 4 ax
 1. **Item 1 (`MaxLeanGates`, `MaxLeanGatesCert`)**: Exact gate-orbit periods (with exact
    minimality), exact orbit minima/maxima, and exact pronic pairs for all 15 Pell levels
    `g_1..g_15` (Table 1, `gate_orbit_1`..`gate_orbit_15`), plus `all_periodic_lt_g15`
-   (`∀ n < 76,069,501,249, IsPeriodic f n`).
+   (`∀ n < 76,069,501,249, IsPeriodic f n`, by Gate Reduction from the computed `g_15` orbit).
 2. **Item 2 (`MaxLeanCensus`, `MaxLeanCensusCert`)**: Full cycle census on `[0, 100,000]`
    (`census_AD_100000`: exactly `450` cycles, every length divisible by `4` and `≤ 4,392`,
    longest cycle `[65,537, 77,256]` of length `4,392` in `longest_cycle_100000`, unique
@@ -45,7 +45,8 @@ proved claims)** with zero `sorry`, zero `native_decide`, and standard Lean 4 ax
    (`quadSquare_block_confined`), and concrete cross-checks (`f_first_25`, `cycle_of_0`,
    `neighbour_AC_orbit_10`, `sqTri_walls_first_5`, `pell_four_cycles_first_6`).
 5. **Bonus Pure-Kernel Extensions (`two_mirrors_max_lean_extensions`)**:
-   - `all_periodic_lt_g25`: every `n < g_25 = 3,441,313,796,169,221,281` is periodic under `f`.
+   - `all_periodic_lt_g25`: every `n < g_25 = 3,441,313,796,169,221,281` is periodic under `f`
+     (Gate Reduction from the certified periodicity of the gate `g_25`).
    - `leak_profile_2000000_pellG`: exact leak profile on `[1, 2,000,000]` (`1 ≤ leak x ≤ 2,258`,
      maximum at `x = 1,994,266`, `leak x = 1` at precisely the 18 integers `g_k, g_k + 1`
      for `k = 1..9`).
@@ -230,9 +231,11 @@ theorem prop_compute_checks_complete :
     f_first_25, cycle_of_0, neighbour_AC_orbit_10, sqTri_walls_first_5, pell_four_cycles_first_6⟩⟩
 
 /-- **Bonus Pure-Kernel Extensions Beyond Draft 1's Proposition 12**:
-1. Periodicity for every `n < g_25 = 3,441,313,796,169,221,281` (all 25 Pell levels in
-   `gate_orbits.out`, certified via the 1,531-step right-half Euclidean meander certificate and
-   the Right-Only Periodicity Theorem).
+1. Periodicity for every `n < g_25 = 3,441,313,796,169,221,281` (covering all 25 Pell levels
+   in `gate_orbits.out`): the gate `g_25 = pellG 24` itself is certified periodic by the
+   1,531-step right-half Euclidean meander certificate and the Right-Only Periodicity Theorem
+   (`isPeriodic_pellG_24`), and Gate Reduction (`all_below_periodic_iff_gate_periodic`) then
+   proves periodicity throughout `n < g_25` (`all_periodic_lt_g25`).
 2. Exact leak profile on `[1, 2,000,000]` (matching `leak.out`: `1 ≤ leak x ≤ 2,258`, maximum
    at `x = 1,994,266`, and `leak x = 1` at precisely the 18 integers `g_k, g_k + 1` for
    `k = 1..9`). -/

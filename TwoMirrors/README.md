@@ -20,7 +20,7 @@ Let `mirrorA n = 2*s*(s + 1) - n` (`s = Nat.sqrt n`, reversing each square block
    - **Consequence 1 (`at_most_one_infinite_orbit`)**: Any two non-periodic starts lie in the same `ℤ`-orbit of `f`.
    - **Consequence 2 (`all_below_periodic_iff_gate_periodic`, `all_periodic_iff_all_pellG_periodic`)**: `(∀ n < g, IsPeriodic f n) ↔ IsPeriodic f g`, hence `(∀ n, IsPeriodic f n) ↔ (∀ k, IsPeriodic f (pellG k))`.
    - **Consequence 3 (`all_periodic_iff_every_pronic_pairs`, `at_most_one_unpaired_pronic`)**: Every `n : ℕ` is periodic iff every pronic pairs with a second distinct pronic under alternating `D, A, D, ...` swaps (`altStep`), and at most one pronic can fail to pair (Phase-4 Lemmas 1 & 2).
-   - **Concrete Pell-level checks**: Pure-kernel proofs of `IsPeriodic f 1` (period 4), `IsPeriodic f 8` (period 28), `IsPeriodic f 49` (period 28), `IsPeriodic f 288` (period 128), and `IsPeriodic f 1681` (period 92), yielding `all_periodic_lt_288 : ∀ n < 288, IsPeriodic f n` and `all_periodic_lt_1681 : ∀ n < 1681, IsPeriodic f n`.
+   - **Concrete Pell-level checks**: Pure-kernel proofs of `IsPeriodic f 1` (period 4), `IsPeriodic f 8` (period 28), `IsPeriodic f 49` (period 28), `IsPeriodic f 288` (period 128), and `IsPeriodic f 1681` (period 92); Gate Reduction (`all_below_periodic_iff_gate_periodic`) applied to the computed returns at `g = 288` and `g = 1681` then proves `all_periodic_lt_288 : ∀ n < 288, IsPeriodic f n` and `all_periodic_lt_1681 : ∀ n < 1681, IsPeriodic f n`.
 3. **Pell-Level 4-Cycles & Settled Neighbour Pairs (`Neighbours.lean`)**:
    - **Lemma 6 (`pell_level_four_cycle`, `pellG_four_cycle_full`, `pellG_four_cycle`, `pell_four_cycle_g8`)**: At every Pell level `g = min (s^2) (2*m^2)`, the pronics `(g - 1)*g` and `(g + 1)*(g + 2)` pair in three swaps (`altStep 3 ((g - 1)*g) = (g + 1)*(g + 2)`) and form an exact 4-cycle of `f` (`p₀ < D(p₀) < f(p₀) < p₁`, including `56 → 79 → 90 → 65 → 56` at `g = 8`).
    - **Neighbour 1 (`triangular_all_periodic`)**: `mirrorA ∘ mirrorB` (triangular blocks `[t(t+1)/2, (t+1)(t+2)/2 - 1]`) has infinitely many exact square-triangular walls `(pellS k * pellM k)^2 = tri (pellG k)`, so every `n : ℕ` is periodic.
@@ -29,12 +29,12 @@ Let `mirrorA n = 2*s*(s + 1) - n` (`s = Nat.sqrt n`, reversing each square block
 
 ## File Layout
 
-- `lean/TwoMirrors.lean` — Root library file re-exporting all modules.
-- `lean/TwoMirrors/Defs.lean` — Faithful mirror definitions, involutions, fixed-point and irrationality lemmas, `fEquiv`, dihedral conjugation, modulo-4 step and cycle-length theorems, bounded-orbit periodicity, and verified structural-recursion evaluator `isqrtAux` / `checkOrbitFast`.
-- `lean/TwoMirrors/PellGate.lean` — Pell recurrence, Pell Gate Lemma (both sign cases), orbit separation, uniqueness of any infinite orbit, gate reduction, pronic-pairing equivalence, and kernel-checked concrete Pell-level periodicity up to `g = 1681` (the current frontier `all_periodic_lt_g25` lives in `MaxLeanGates.lean`).
-- `lean/TwoMirrors/Neighbours.lean` — Pell-level 4-cycle theorem (Lemma 6) and the three settled neighbour mirror pairs (`mirrorB`, `mirrorC`, `mirror4`).
-- `lean/TwoMirrors/Verify.lean` — Kernel axiom audit (`#print axioms`) on every theorem, lemma, proposition, and corollary.
-- `lean/TwoMirrors/receipt.json` — Fail-closed verification receipt from the build-time axiom check.
+- `TwoMirrors.lean` — Root library file re-exporting all modules.
+- `TwoMirrors/Defs.lean` — Faithful mirror definitions, involutions, fixed-point and irrationality lemmas, `fEquiv`, dihedral conjugation, modulo-4 step and cycle-length theorems, bounded-orbit periodicity, and verified structural-recursion evaluator `isqrtAux` / `checkOrbitFast`.
+- `TwoMirrors/PellGate.lean` — Pell recurrence, Pell Gate Lemma (both sign cases), orbit separation, uniqueness of any infinite orbit, gate reduction, pronic-pairing equivalence, and kernel-checked concrete Pell-level periodicity up to `g = 1681` (the current frontier `all_periodic_lt_g25` lives in `MaxLeanGates.lean`).
+- `TwoMirrors/Neighbours.lean` — Pell-level 4-cycle theorem (Lemma 6) and the three settled neighbour mirror pairs (`mirrorB`, `mirrorC`, `mirror4`).
+- `TwoMirrors/Verify.lean` — Kernel axiom audit: `347` explicitly listed `#print axioms` queries, one for each public `theorem` / `lemma` declared in the 12 `TwoMirrors.*` modules of the `TwoMirrors` import closure. Private helper lemmas, the theorems of `TwoMirrors/Sanity.lean` (outside that closure), and `Challenge.lean` / `Solution.lean` are not queried there.
+- `TwoMirrors/receipt.json` — Fail-closed verification receipt from the build-time axiom check.
 
 ## Theorem-to-Lean Mapping
 

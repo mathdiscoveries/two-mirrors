@@ -2,9 +2,9 @@
 version: "v0.4"
 
 project:
-  name: "Two Mirrors: Pell Gates, Pronic Pairing, and Settled Neighbours for Square and Doubled-Square Block Reversals"
+  name: "Pell Gates and Cycle Lengths in Two Mirrors"
   description: >-
-    Studies the block-reversal bijection f = A o D on N where A reverses square blocks [s^2, (s+1)^2 - 1] and D reverses doubled-square blocks [2m^2, 2(m+1)^2 - 1]. Proves every cycle length is divisible by 4, establishes the Pell Gate Lemma at every Pell level g = min(s^2, 2m^2) (s, m >= 1, s^2 - 2m^2 = +-1), deduces at most one runaway orbit, gate-level periodicity reduction, pronic-pairing equivalence, universal Pell-level 4-cycles, and settles the triangular, pronic, and quad-square neighbours. Verified pure-kernel Euclidean meander and binary leak engines close all 15 gate orbits g_1..g_15 (every n < 76,069,501,249 periodic), the 450-cycle A o D and 727-cycle A o B censuses on [0, 100,000], and the exact leak profile on [1, 100,000], plus extensions to n < g_25 = 3,441,313,796,169,221,281 and leak on [1, 2,000,000]. Pure-kernel Lean 4.35 + Mathlib covering 11/11 proved main results (81 compared theorems, 0 sorry, 0 native_decide, standard axioms only); global periodicity stays open. Unrefereed. Companion paper and verification archive: https://mathdiscoveries.org/results/two-mirrors
+    Studies the block-reversal bijection f = A o D on N where A reverses square blocks [s^2, (s+1)^2 - 1] and D reverses doubled-square blocks [2m^2, 2(m+1)^2 - 1]. Proves every cycle length is divisible by 4, establishes the Pell Gate Lemma at every Pell level g = min(s^2, 2m^2) (s, m >= 1, s^2 - 2m^2 = +-1), deduces at most one runaway orbit, gate-level periodicity reduction, pronic-pairing equivalence, universal Pell-level 4-cycles, and settles the triangular, pronic, and quad-square neighbours. Verified pure-kernel Euclidean meander and binary leak engines close all 15 gate orbits g_1..g_15 (every n < 76,069,501,249 periodic), the 450-cycle A o D and 727-cycle A o B censuses on [0, 100,000], and the exact leak profile on [1, 100,000], plus extensions to n < g_25 = 3,441,313,796,169,221,281 and leak on [1, 2,000,000]. Pure-kernel Lean 4.35 + Mathlib covering 11/11 proved main results (81 compared theorems, 0 sorry in the proved library, 0 native_decide, standard axioms only); global periodicity stays open. Unrefereed. Companion paper and verification archive: https://mathdiscoveries.org/results/two-mirrors
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -16,24 +16,24 @@ classification:
   msc2020: ["11B83", "37E05", "11D09", "05A05"]
 
 sources:
-  - title: "Two Mirrors: Pell Gates, Pronic Pairing, and Settled Neighbours for Square and Doubled-Square Block Reversals"
+  - title: "Pell Gates and Cycle Lengths in Two Mirrors"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/two-mirrors"
+    id: "https://doi.org/10.5281/zenodo.25859472"
     type: paper
-    location: "https://mathdiscoveries.org/results/two-mirrors"
+    location: "https://doi.org/10.5281/zenodo.25859472"
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Companion version 3 preprint. Covers all 11/11 unconditionally proved main results (10 with concrete
-      hypothesis-satisfiability witnesses, plus Corollary 4, at_most_one_infinite_orbit, proved
-      unconditionally as an implication whose antecedent satisfiability is equivalent to
-      not TwoMirrors.Conjecture1GlobalPeriodicity) and all 11/11 abstract claims in pure-kernel Lean 4
+      Companion preprint. Periodicity for n < g_1000 relies on the reported external computation at that gate. The Lean proof covers n < g_25.
+      The formalization covers all 11/11 proved main results (5 witnessed, 5 closed and
+      Corollary 4 proved as an implication) and all 11/11 tracked proved claims in the abstract in pure-kernel Lean 4
       with zero external certificates (81 compared theorems in this repository; #print axioms on the
       347 public theorems and lemmas explicitly listed in TwoMirrors/Verify.lean), plus pure-kernel
       extensions to n < g_25 and leak on [1, 2,000,000]. Conjecture 1 (universal periodicity of
       f = A o D) remains open. Generated and checked by AI systems. No human mathematician has yet
       refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/two-mirrors.
   - title: "Nonlinear rotations on a lattice"
     authors:
       - "Fairuz Alwani"
@@ -120,10 +120,49 @@ sources:
       - "M. Lapointe"
     id: "https://doi.org/10.23638/DMTCS-21-3-17"
     type: paper
-    location: "Discrete Math. Theor. Comput. Sci. 21 (2019), no. 3, paper 17; https://arxiv.org/abs/1810.13000"
+    location: "Discrete Math. Theor. Comput. Sci. 21 (2019), no. 3, article 4951; https://arxiv.org/abs/1810.13000"
     relationship: background
     author_endorsement: not-contacted
     note: "Full text read (arXiv v3 / DMTCS PDF). Symmetric discrete interval exchanges and orbit counts cited as background in the companion paper."
+  - title: "A combinatorial model for reversible rational maps over finite fields"
+    authors:
+      - "John A. G. Roberts"
+      - "Franco Vivaldi"
+    id: "arXiv:0905.4135"
+    type: paper
+    location: "https://arxiv.org/abs/0905.4135"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "The cycle structure of compositions of random involutions"
+    authors:
+      - "Michael Lugo"
+    id: "arXiv:0911.3604"
+    type: paper
+    location: "https://arxiv.org/abs/0911.3604"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Reversible Maps and Products of Involutions in Groups of IETS"
+    authors:
+      - "Nancy Guelman"
+      - "Isabelle Liousse"
+    id: "arXiv:1907.01808"
+    type: paper
+    location: "https://arxiv.org/abs/1907.01808"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Components in meandric systems and the infinite noodle"
+    authors:
+      - "Valentin Féray"
+      - "Paul Thévenin"
+    id: "arXiv:2201.11572"
+    type: paper
+    location: "https://arxiv.org/abs/2201.11572"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 status:
   scope: >-
@@ -132,9 +171,11 @@ status:
     and only standard axioms [propext, Classical.choice, Quot.sound], per #print axioms on the 347
     public theorems and lemmas explicitly listed in TwoMirrors/Verify.lean. sorry_count does not count the sorry bodies of
     the statements in Challenge.lean, which Solution.lean proves. Of the 11 proved main results,
-    10 are witnessed and 1 (Corollary 4, at_most_one_infinite_orbit, along with supporting lemmas
-    infinite_orbit_has_unique_pronic and at_most_one_unpaired_pronic) has a hypothesis equivalent
-    to not Conjecture1GlobalPeriodicity (whose antecedent fails if Conjecture 1 holds). Conjecture 1 remains open.
+    the verification manifest classifies 5 as witnessed and 5 as closed. The three selected witnesses
+    give the return of 0 at step 4, the Pell pair (1, 1) and the instance 0 < 1681. Three results share the Pell witness. Other sanity examples do
+    not enter this tally. Corollary 4 (at_most_one_infinite_orbit) is an implication.
+    Its hypotheses are jointly satisfiable for some inputs exactly when Conjecture 1
+    fails, since the two inputs may coincide. Conjecture 1 remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -144,22 +185,22 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) together with a local kernel-level specification comparison recorded in TwoMirrors/receipt.json. The Palomar Comparator check of Solution.lean against Challenge.lean runs only after registry submission and has not yet been performed on this revision."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) together with a local kernel-level specification comparison recorded in TwoMirrors/receipt.json. Before any registry submission, .github/workflows/palomar-preflight.yml configures Palomar's full mechanical preflight (the pinned PalomarSubmission reusable workflow in mode full, with the Comparator check of Solution.lean against Challenge.lean configured by comparator.json) to run on pushes to main; its reports are advisory and none is recorded in this archive. The Palomar registry run follows registry submission and has not yet been performed on this revision. The only run results documented here are the local checks recorded in TwoMirrors/receipt.json."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "All 11 main results are proved unconditionally in Lean without assuming failure of Conjecture 1; 10 have concrete hypothesis-satisfiability witnesses, while 1 (Corollary 4, TwoMirrors.at_most_one_infinite_orbit, along with supporting lemmas infinite_orbit_has_unique_pronic and at_most_one_unpaired_pronic) is an unconditionally proved implication whose antecedent satisfiability (existence of a non-periodic point) is equivalent to not TwoMirrors.Conjecture1GlobalPeriodicity (whose antecedent fails if Conjecture 1 holds). All 81 compared theorems in TwoMirrors/fidelity.json are graded exact (81/81 exact, 0 weaker): TwoMirrors.pellG_four_cycle_full states all 8 conjuncts of Theorem 6 at pellG k alongside the backward-compatible 2-conjunct core TwoMirrors.pellG_four_cycle. Zero external certificates; Conjecture 1 on global periodicity of f = A o D remains open."
+  divergences: "All 11 main results are proved unconditionally in Lean without assuming failure of Conjecture 1. Five are witnessed, five are closed and Corollary 4 is an implication. The hypotheses of TwoMirrors.at_most_one_infinite_orbit are jointly satisfiable for some inputs exactly when global periodicity fails. All 81 compared theorems in TwoMirrors/fidelity.json are graded exact (81/81 exact, 0 weaker): TwoMirrors.pellG_four_cycle_full states all 8 conjuncts of Theorem 7 at pellG k alongside the backward-compatible 2-conjunct core TwoMirrors.pellG_four_cycle. Zero external certificates; Conjecture 1 on global periodicity of f = A o D remains open."
 
 review:
   status: unchecked
   reviewers: []
-  notes: "Checked via TwoMirrors/Verify.lean (zero sorry, zero native_decide, standard axioms only). No separate automated or human review is claimed beyond mechanical Lean verification. No human mathematician has yet refereed the proof."
+  notes: "Checked via TwoMirrors/Verify.lean (zero sorry, zero native_decide, standard axioms only). The internal automated statement checks are described above. No independent external review is claimed. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "TwoMirrors"

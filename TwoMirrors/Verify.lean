@@ -10,11 +10,18 @@ public import TwoMirrors
 /-!
 # Unified Pure-Kernel Axiom Verification Audit for `TwoMirrors` (Draft 2)
 
-Prints the Lean 4 kernel axioms used by every public theorem and lemma across
-the complete Draft 2 import closure (`TwoMirrors` + `TwoMirrors.MaxLean`,
-346/346 listed declarations). A clean audit must show ONLY Lean 4 standard
-axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axioms — NEVER
-`sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or custom axioms.
+Prints the Lean 4 kernel axioms for 347 explicitly listed public theorem and
+lemma queries: one `#print axioms` for each public `theorem` / `lemma` declared
+in the 12 `TwoMirrors.*` modules of the `TwoMirrors` import closure (`Defs`,
+`PellGate`, `Neighbours`, `MaxLean`, and the `MaxLean*` modules it imports;
+`MaxLeanMeanderEngine` declares none). The list below groups 341 queries by
+source module and puts the 6 bijection inverse lemmas (2 each from `Defs`,
+`Neighbours` and `MaxLeanMeander`) in a final group. Not queried here: private
+helper lemmas, the theorems of `TwoMirrors/Sanity.lean` (which imports
+`TwoMirrors` and sits outside this closure), and the Palomar `Challenge.lean` /
+`Solution.lean` pair. A clean audit must show standard axioms only
+(`propext`, `Classical.choice`, `Quot.sound`) — zero custom or non-standard
+axioms (NEVER `sorryAx`, `Lean.ofReduceBool`, or `Lean.trustCompiler`).
 -/
 
 -- TwoMirrors/Defs.lean (35 declarations)

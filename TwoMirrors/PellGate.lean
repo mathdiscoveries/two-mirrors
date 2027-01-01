@@ -26,8 +26,9 @@ Formalizes Section 6 and the Phase-4 Lemmas 1 & 2 of `XO01` (Two Mirrors):
 - `all_periodic_iff_every_pronic_pairs` and `at_most_one_unpaired_pronic`: Every orbit is
   periodic iff every pronic pairs with a second pronic under alternating `D, A, D, ...`,
   and at most one pronic can fail to pair.
-- Unconditional concrete periodicity certificates for `g = 1, 8, 49, 288, 1681` (and hence
-  `∀ n < 288, IsPeriodic f n` and `∀ n < 1681, IsPeriodic f n`).
+- Unconditional concrete periodicity certificates for `g = 1, 8, 49, 288, 1681` (gate
+  returns computed in the kernel, such as `f^[92] 1681 = 1681`), from which Gate Reduction
+  proves `∀ n < 288, IsPeriodic f n` and `∀ n < 1681, IsPeriodic f n`.
 -/
 
 @[expose] public section
