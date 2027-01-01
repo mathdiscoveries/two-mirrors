@@ -373,6 +373,9 @@ def run_gates(e, log, levels):
     e.check('gate_log_ratio_line', (f'{lo_r:.3f}', f'{hi_r:.3f}') == ratio_txt)
     e.emit('len_ratio_lo', lo_r, fmt='.3f', note='Smallest adjacent ratio')
     e.emit('len_ratio_hi', hi_r, fmt='.3f', note='Largest adjacent ratio')
+    # This macro reads the rounded integer-root columns. The archived
+    # extrema in make_hero_two_mirrors.py give the same peak to one
+    # decimal place with a real square root (121.20500774... at k=22).
     reach_max = max(max(r[2], r[3]) for r in gate_rows.values())
     e.emit('log_reach_max', reach_max, fmt='.1f',
            note='Largest logged excursion in integer-root units (one decimal)')
